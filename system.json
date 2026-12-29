@@ -1,0 +1,241 @@
+{
+  "id": "peregrinosruina",
+  "title": "Peregrinos de la Ruina",
+  "type": "system",
+  "description": "Sistema para Peregrinos de la Ruina, el juego de rol de Condenación o Redención (Panic Engine). Creación guiada, tiradas de d100 con Pesar y desesperación, combate con tabla de Heridas, plegarias, ángeles y exorcismos, viaje, descanso y el bestiario del manual.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "peregrinosruina.mjs"
+  ],
+  "styles": [
+    "styles/peregrinosruina.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "peregrino": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "criatura": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "empleado": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "clase": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "habilidad": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "vicio": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "arma": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "armadura": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "equipo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "tatuaje": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "plegaria": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "reliquia": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "santuario": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "protesis": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "poder": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "estado": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "clases",
+      "label": "Clases y habilidades",
+      "path": "packs/clases",
+      "type": "Item",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipo",
+      "label": "Armas y equipo",
+      "path": "packs/equipo",
+      "type": "Item",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "fe",
+      "label": "Fe: plegarias, reliquias y tatuajes",
+      "path": "packs/fe",
+      "type": "Item",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "poderes",
+      "label": "Poderes demoníacos",
+      "path": "packs/poderes",
+      "type": "Item",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario",
+      "label": "Bestiario",
+      "path": "packs/bestiario",
+      "type": "Actor",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "empleados",
+      "label": "Mercenarios y empleados",
+      "path": "packs/empleados",
+      "type": "Actor",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "Tablas",
+      "path": "packs/tablas",
+      "type": "RollTable",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Pantalla del Maestresala",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "peregrinosruina",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Peregrinos de la Ruina",
+      "sorting": "m",
+      "color": "#7a2718",
+      "packs": [
+        "clases",
+        "equipo",
+        "fe",
+        "poderes",
+        "bestiario",
+        "empleados",
+        "tablas",
+        "reglas"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "pasos"
+  },
+  "primaryTokenAttribute": "salud",
+  "secondaryTokenAttribute": "heridas",
+  "url": "https://github.com/elfonochasis/foundryvtt_peregrinosruina",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_peregrinosruina/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_peregrinosruina/releases/latest/download/peregrinosruina.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_peregrinosruina/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_peregrinosruina#readme"
+}

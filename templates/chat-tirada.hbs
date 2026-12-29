@@ -1,0 +1,9 @@
+<article class="pr-tarjeta pr-res-{{clase}}" {{#if pinta}}data-pinta="{{pinta}}"{{/if}}>
+  <header><h3>{{titulo}}</h3><p>{{subtitulo}}{{#if bono}} +{{bono}}{{/if}}{{#if mod}} {{numberFormat mod sign=true}}{{/if}}{{#if blanco}} contra {{blanco}}{{/if}}</p></header>
+  <div class="pr-dado"><strong>{{dado}}</strong>{{#if descartado}}<s>{{descartado}}</s>{{/if}}<span class="pr-meta">{{objetivo}} o menos</span><em>{{resultado}}</em></div>
+  {{#if motivos.length}}<p class="pr-motivos">{{#if ventaja}}Ventaja{{else}}{{#if desventaja}}Desventaja{{else}}Se anulan{{/if}}{{/if}}: {{#each motivos}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.</p>{{else}}{{#if ventaja}}<p class="pr-motivos">Con ventaja.</p>{{/if}}{{#if desventaja}}<p class="pr-motivos">Con desventaja.</p>{{/if}}{{/if}}
+  {{#if falla}}<p class="pr-motivos">Falla automáticamente.</p>{{/if}}
+  {{#if ataque}}<div class="pr-golpe"><strong>{{ataque.total}}</strong><span>{{ataque.tipo}}<small>{{ataque.formula}}{{#if ataque.ignora}}. Ignora {{ataque.ignora}} de PA{{/if}}{{#if ataque.critico}}. Crítico: {{ataque.critico}} en la tabla de Heridas{{/if}}</small></span></div>{{/if}}
+  {{#each lineas}}<p>{{this}}</p>{{/each}}
+  {{> "systems/peregrinosruina/templates/chat-botones.hbs"}}
+</article>

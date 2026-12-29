@@ -1,0 +1,7 @@
+{{#if ee}}<p>Faltan <strong>{{ee}}</strong> éxitos para expulsarlo.</p>{{else}}<label class="pr-campo"><span>Éxitos necesarios (EE)</span><input type="number" name="ee" min="1" value="2"></label>{{/if}}
+<label class="pr-check"><input type="checkbox" name="libro" {{checked libro}}> Libro de destierro: imprescindible</label>
+<label class="pr-check"><input type="checkbox" name="nombre"> Conoce su verdadero nombre: (V) para exorcizar</label>
+<label class="pr-check"><input type="checkbox" name="incienso" {{checked incienso}}> Incienso purificador: la desesperación se tira con normalidad</label>
+<label class="pr-check"><input type="checkbox" name="ventaja"> El huésped ayuda desde dentro: (V)</label>
+{{#if vestiduras}}<p class="pr-secundario">Las vestiduras de exorcismo dan (V) a las salvaciones de Miedo.</p>{{/if}}
+<p class="pr-secundario">Sin incienso purificador, quien falle una tirada de desesperación acaba poseído.</p>

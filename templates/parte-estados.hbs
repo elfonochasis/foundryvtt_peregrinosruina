@@ -1,0 +1,14 @@
+{{#if (or estados.length condiciones.length)}}
+<section class="pr-bloque pr-estados">
+  <h2>Estados {{#if editable}}{{#if s.sangrado}}<span class="pr-acciones"><button type="button" class="pr-enlace" data-action="dolerse" data-tooltip="Aplicar ahora el sangrado y el fuego">Sangrado ({{s.sangrado}})</button></span>{{/if}}{{/if}}</h2>
+  {{#if condiciones.length}}<p class="pr-condiciones">{{#each condiciones}}<button type="button" data-action="quitarEstado" data-estado="{{k}}" data-tooltip="{{t}} Pulsa para quitarlo." {{#unless ../editable}}disabled{{/unless}}><img src="{{img}}" alt="">{{label}}</button>{{/each}}</p>{{/if}}
+  <ul class="pr-lista">
+    {{#each estados}}<li data-item-id="{{id}}">
+      <span class="pr-img"><img src="{{img}}" alt=""></span>
+      <button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{clase}}{{#if s.gravedad}} ({{s.gravedad}}){{/if}}. {{texto}}{{#if duracion}} {{duracion}}.{{/if}}</small></button>
+      {{#if s.sangrado}}{{#if ../editable}}<button type="button" class="pr-enlace" data-action="atender" data-tooltip="Primeros auxilios para detener el sangrado">Atender</button>{{/if}}{{/if}}
+      <span class="pr-fila-botones"><button type="button" class="pr-icono" data-action="borrar" aria-label="Quitar {{nombre}}"><i class="fa-solid fa-xmark"></i></button></span>
+    </li>{{/each}}
+  </ul>
+</section>
+{{/if}}

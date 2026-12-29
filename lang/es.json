@@ -1,0 +1,6 @@
+{
+  "TYPES": {
+    "Actor": { "peregrino": "Peregrino", "criatura": "Criatura", "empleado": "Empleado" },
+    "Item": { "clase": "Clase", "habilidad": "Habilidad", "vicio": "Vicio", "arma": "Arma", "armadura": "Armadura", "equipo": "Equipo", "tatuaje": "Tatuaje de poder", "plegaria": "Plegaria", "reliquia": "Reliquia", "santuario": "Santuario", "protesis": "Prótesis", "poder": "Poder demoníaco", "estado": "Estado" }
+  }
+}

@@ -1,0 +1,23 @@
+<div class="pr-pagina"><div class="pr-cuerpo pr-una">
+  <section class="pr-bloque"><h2>Peregrinos {{#if resonancia}}<span class="pr-acciones pr-secundario">Resonancia: {{resonancia}}</span>{{/if}}</h2>
+    <ul class="pr-grupo">{{#each grupo}}<li><button type="button" data-action="abrir" data-uuid="{{uuid}}"><img src="{{img}}" alt=""><strong>{{nombre}}</strong></button>
+      <dl><div><dt>Salud</dt><dd>{{s.salud.value}}/{{s.salud.max}}</dd></div><div><dt>Heridas</dt><dd>{{s.heridas.value}}/{{s.heridas.max}}</dd></div><div><dt>PA</dt><dd>{{s.pa.value}}</dd></div><div><dt>Pesar</dt><dd>{{s.pesar.value}}</dd></div><div><dt>Fatiga</dt><dd>{{s.fatiga}}</dd></div>{{#if sangra}}<div class="pr-alerta"><dt>Sangrado</dt><dd>{{sangra}}</dd></div>{{/if}}</dl></li>{{else}}<li class="pr-vacio">Aún no hay peregrinos con dueño. Crea un actor y asígnalo a un jugador.</li>{{/each}}</ul>
+  </section>
+  <section class="pr-bloque"><h2>Pedir una tirada</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>Rasgo</span><select name="rasgo">{{selectOptions rasgos selected=v.rasgo}}</select></label><div class="pr-botonera"><button type="button" class="pr-boton" data-action="pedir">Pedir</button><button type="button" class="pr-boton" data-action="desesperar">Desesperación</button></div></div>
+  </section>
+  <section class="pr-bloque"><h2>Camino</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>Medio del más lento</span><select name="medio">{{selectOptions medios selected=v.medio}}</select></label><label class="pr-campo"><span>Paso</span><select name="paso">{{selectOptions pasos selected=v.paso}}</select></label></div>
+    <div class="pr-tirada-fila"><p><strong>{{km}} km</strong> al día.</p><button type="button" class="pr-boton" data-action="viajar">Emprender la jornada</button></div>
+  </section>
+  <section class="pr-bloque"><h2>Encuentros</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>¿Dónde?</span><select name="donde">{{selectOptions dondes selected=v.donde}}</select></label><label class="pr-check"><input type="checkbox" name="noche" {{checked v.noche}}> De noche</label><button type="button" class="pr-boton" data-action="hayEncuentro">¿Hay encuentro?</button></div>
+    <div class="pr-campos"><label class="pr-campo"><span>Tipo de lugar</span><select name="lugar">{{selectOptions lugares selected=v.lugar}}</select></label><button type="button" class="pr-boton" data-action="tipoEncuentro">Tirar el tipo</button></div>
+  </section>
+  {{#if gm}}
+  <section class="pr-bloque"><h2>Crear</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>Demonio de nivel</span><select name="nivel">{{selectOptions niveles selected=v.nivel}}</select></label><button type="button" class="pr-boton" data-action="demonio">Crear demonio</button><button type="button" class="pr-boton" data-action="empleado">Crear empleado</button></div>
+  </section>
+  <section class="pr-bloque"><h2>Tablas</h2><div class="pr-botonera">{{#each tablas}}<button type="button" class="pr-boton" data-action="tabla" data-tabla="{{this}}">{{this}}</button>{{/each}}</div></section>
+  {{/if}}
+</div></div>

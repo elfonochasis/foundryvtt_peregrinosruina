@@ -1,0 +1,56 @@
+<div class="pr-pagina">
+  <header class="pr-estampa pr-estampa-baja {{#if muerto}}pr-muerto{{/if}}">
+    <button type="button" class="pr-retrato" data-action="elegirImagen" aria-label="Cambiar la imagen"><img src="{{actor.img}}" alt=""></button>
+    <div class="pr-identidad">
+      <input class="pr-nombre" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
+      <p class="pr-oficio">{{#if empleado}}Empleado{{#if s.contratante}} de {{s.contratante}}{{/if}}. Paga: {{s.paga}} al mes.{{else}}{{categoria}}{{#if titulo}}. {{titulo}}, nivel {{s.nivel}}{{/if}}{{/if}}</p>
+    </div>
+    {{#if editable}}<nav class="pr-herramientas">{{#unless empleado}}<button type="button" data-action="reponer" data-tooltip="Recupera Salud, Heridas, PA y EE"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Reponer</button>{{/unless}}<button type="button" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{#if edicion}}Listo{{else}}Editar{{/if}}</button></nav>{{/if}}
+  </header>
+
+  <section class="pr-vital pr-vital-criatura" aria-label="Estado">
+    {{#unless empleado}}<div class="pr-medida pr-salud" style="--pct:{{saludPct}}%"><span class="pr-etiqueta">Salud</span><div class="pr-cifra"><input type="text" inputmode="numeric" value="{{s.salud.value}}" data-relativo="system.salud.value" data-max="{{s.salud.max}}" aria-label="Salud actual" {{#unless editable}}disabled{{/unless}}><span>de {{s.salud.max}}</span></div><i class="pr-barra" aria-hidden="true"></i></div>{{/unless}}
+    <div class="pr-medida pr-heridas"><span class="pr-etiqueta">Heridas</span><div class="pr-velas">{{#each heridas}}<button type="button" class="pr-vela {{#if viva}}viva{{/if}}" data-action="heridas" data-n="{{n}}" aria-label="Herida {{n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div></div>
+    {{#unless empleado}}<div class="pr-medida pr-pa"><span class="pr-etiqueta">PA</span><div class="pr-cifra"><input type="text" inputmode="numeric" value="{{s.pa.value}}" data-relativo="system.pa.value" aria-label="Protección de Armadura" {{#unless editable}}disabled{{/unless}}><span>de {{s.pa.max}}</span></div></div>
+    {{#if s.ee.max}}<div class="pr-medida pr-ee"><span class="pr-etiqueta">Exorcismo</span><div class="pr-cifra"><input type="text" inputmode="numeric" value="{{s.ee.value}}" data-relativo="system.ee.value" data-max="{{s.ee.max}}" aria-label="Éxitos de exorcismo restantes" {{#unless editable}}disabled{{/unless}}><span>de {{s.ee.max}}</span></div></div>{{/if}}{{/unless}}
+  </section>
+
+  <div class="pr-cuerpo pr-una">
+    <ul class="pr-rasgos pr-rasgos-fila">
+      <li><button type="button" class="pr-rasgo" data-action="rasgo" data-k="combate"><span>Combate</span><strong>{{s.combate}}</strong></button></li>
+      <li><button type="button" class="pr-rasgo" data-action="rasgo" data-k="instinto"><span>Instinto</span><strong>{{s.instinto}}</strong></button></li>
+      {{#if empleado}}<li><button type="button" class="pr-rasgo" data-action="rasgo" data-k="lealtad"><span>Lealtad</span><strong>{{s.lealtad}}</strong></button></li>{{/if}}
+    </ul>
+
+    {{#if edicion}}<section class="pr-bloque"><h2>Datos</h2><div class="pr-campos">
+      <label class="pr-campo"><span>Combate</span><input type="number" min="0" name="system.combate" value="{{fuente.combate}}"></label><label class="pr-campo"><span>Instinto</span><input type="number" min="0" name="system.instinto" value="{{fuente.instinto}}"></label>
+      <label class="pr-campo"><span>Heridas máximas</span><input type="number" min="1" name="system.heridas.max" value="{{fuente.heridas.max}}"></label>
+      {{#if empleado}}
+      <label class="pr-campo"><span>Lealtad</span><input type="number" min="0" name="system.lealtad" value="{{fuente.lealtad}}"></label><label class="pr-campo"><span>Paga mensual</span><input type="number" min="0" name="system.paga" value="{{fuente.paga}}"></label><label class="pr-campo"><span>Contratante</span><input type="text" name="system.contratante" value="{{fuente.contratante}}"></label><label class="pr-campo pr-ancho"><span>Motivación o secreto</span><input type="text" name="system.motivacion" value="{{fuente.motivacion}}"></label>
+      {{else}}
+      <label class="pr-campo"><span>Salud por Herida</span><input type="number" min="1" name="system.salud.max" value="{{fuente.salud.max}}"></label><label class="pr-campo"><span>PA máxima</span><input type="number" min="0" name="system.pa.max" value="{{fuente.pa.max}}"></label><label class="pr-campo"><span>Éxitos de exorcismo</span><input type="number" min="0" name="system.ee.max" value="{{fuente.ee.max}}"></label>
+      <label class="pr-campo"><span>Categoría</span><select name="system.categoria">{{selectOptions categorias selected=fuente.categoria}}</select></label><label class="pr-campo"><span>Nivel de demonio</span><input type="number" min="0" max="7" name="system.nivel" value="{{fuente.nivel}}"></label><label class="pr-campo"><span>Fe para verlo</span><input type="number" min="0" name="system.feVer" value="{{fuente.feVer}}"></label>
+      <label class="pr-check"><input type="checkbox" name="system.invulnerable" {{checked fuente.invulnerable}}> Invulnerable a las armas comunes</label><label class="pr-check"><input type="checkbox" name="system.primero" {{checked fuente.primero}}> Siempre actúa primero</label>
+      {{/if}}
+    </div></section>{{/if}}
+
+    {{#unless empleado}}
+    <section class="pr-bloque">
+      <h2>Ataques {{#if edicion}}<span class="pr-acciones"><button type="button" class="pr-icono" data-action="fila" data-que="ataques" aria-label="Añadir ataque"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
+      <ul class="pr-lista">
+        {{#each ataques}}<li>{{#if ../edicion}}<div class="pr-edita-fila"><input type="text" name="system.ataques.{{i}}.nombre" value="{{nombre}}" aria-label="Nombre"><input type="text" name="system.ataques.{{i}}.formula" value="{{formula}}" aria-label="Daño" placeholder="1d10"><select name="system.ataques.{{i}}.tipo" aria-label="Tipo de daño">{{selectOptions ../tipos selected=tipo}}</select><label class="pr-check"><input type="checkbox" name="system.ataques.{{i}}.arma" {{checked arma}}> Como arma</label><input type="text" name="system.ataques.{{i}}.nota" value="{{nota}}" aria-label="Nota" placeholder="Nota"><button type="button" class="pr-icono" data-action="quitarFila" data-que="ataques" data-i="{{i}}" aria-label="Quitar {{nombre}}"><i class="fa-solid fa-trash"></i></button></div>{{else}}<button type="button" class="pr-nombre-item" data-action="ataque" data-i="{{i}}"><strong>{{nombre}}</strong><small>{{#unless arma}}{{tipoLabel}}. {{/unless}}{{nota}}</small></button><button type="button" class="pr-dano" data-action="ataque" data-i="{{i}}">{{texto}}</button>{{/if}}</li>{{else}}<li class="pr-vacio">No ataca con armas ni garras.</li>{{/each}}
+      </ul>
+    </section>
+    <section class="pr-bloque">
+      <h2>Especiales {{#if edicion}}<span class="pr-acciones"><button type="button" class="pr-icono" data-action="fila" data-que="especiales" aria-label="Añadir especial"><i class="fa-solid fa-plus"></i></button></span>{{else}}{{#if s.ee.max}}{{#if editable}}<span class="pr-acciones"><button type="button" class="pr-enlace" data-action="contraataque">Contraataque en exorcismo</button></span>{{/if}}{{/if}}{{/if}}</h2>
+      <ul class="pr-especiales">
+        {{#each especiales}}<li>{{#if ../edicion}}<div class="pr-edita-fila pr-edita-especial"><input type="text" name="system.especiales.{{i}}.nombre" value="{{nombre}}" aria-label="Nombre"><select name="system.especiales.{{i}}.salva" aria-label="Tirada para resistir">{{selectOptions ../rasgos selected=salva}}</select><input type="text" name="system.especiales.{{i}}.dano" value="{{dano}}" aria-label="Daño" placeholder="Daño"><button type="button" class="pr-icono" data-action="quitarFila" data-que="especiales" data-i="{{i}}" aria-label="Quitar {{nombre}}"><i class="fa-solid fa-trash"></i></button><textarea name="system.especiales.{{i}}.texto" rows="2" aria-label="Efecto">{{texto}}</textarea></div>{{else}}<p><strong>{{nombre}}.</strong> {{texto}}</p>{{#if tira}}<button type="button" class="pr-enlace" data-action="poder" data-i="{{i}}">Usar</button>{{/if}}{{/if}}</li>{{else}}<li class="pr-vacio">Sin poderes.</li>{{/each}}
+      </ul>
+    </section>
+    {{#if s.angel.dominio}}<section class="pr-bloque"><h2>Aparición</h2><p>{{s.angel.dominio}}. Fe de los espectadores: {{s.angel.fe}}.{{#if s.angel.duracion}} Duración: {{s.angel.duracion}}.{{/if}}</p></section>{{/if}}
+    {{else}}{{#if s.motivacion}}<section class="pr-bloque"><h2>Motivación o secreto</h2><p>{{s.motivacion}}</p></section>{{/if}}{{/unless}}
+
+    {{> "systems/peregrinosruina/templates/parte-estados.hbs"}}
+    <section class="pr-bloque"><h2>Notas</h2>{{#if s.pagina}}<p class="pr-secundario">Manual, pág. {{s.pagina}}.</p>{{/if}}{{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}</section>
+  </div>
+</div>

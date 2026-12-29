@@ -1,0 +1,179 @@
+<div class="pr-pagina" data-pinta="{{s.clase}}" style="--avance:{{avance}}">
+  <header class="pr-estampa {{#if muerto}}pr-muerto{{/if}}">
+    <div class="pr-paisaje" aria-hidden="true"></div>
+    <i class="pr-muerte" aria-hidden="true"></i>
+    <button type="button" class="pr-retrato" data-action="elegirImagen" aria-label="Cambiar el retrato"><img src="{{actor.img}}" alt=""></button>
+    <div class="pr-identidad">
+      <input class="pr-nombre" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
+      <p class="pr-oficio">{{clase.label}}{{#if s.oficio}}, antes {{s.oficio}}{{/if}}. Nivel {{s.nivel}}.</p>
+      {{#if s.santo}}<p class="pr-santo">Santo patrón: {{s.santo}}</p>{{/if}}
+    </div>
+    {{#if editable}}
+    <nav class="pr-herramientas" aria-label="Acciones">
+      <button type="button" data-action="descansar" data-que="dormir"><i class="fa-solid fa-fire" aria-hidden="true"></i> Descansar</button>
+      <button type="button" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> {{#if edicion}}Listo{{else}}Editar{{/if}}</button>
+    </nav>
+    {{/if}}
+  </header>
+
+  {{#if sinCrear}}{{#if editable}}
+  <aside class="pr-aviso-crear"><p>Este peregrino aún no tiene historia.</p><button type="button" class="pr-boton pr-principal" data-action="crear"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Crear peregrino</button></aside>
+  {{/if}}{{/if}}
+
+  <section class="pr-vital" aria-label="Estado">
+    <div class="pr-medida pr-salud" style="--pct:{{salud.pct}}%">
+      <span class="pr-etiqueta">Salud</span>
+      <div class="pr-cifra"><input type="text" inputmode="numeric" value="{{salud.value}}" data-relativo="system.salud.value" data-max="{{salud.max}}" aria-label="Salud actual" data-tooltip="Escribe -5 para restar o +5 para sumar" {{#unless editable}}disabled{{/unless}}><span>de {{salud.max}}</span></div>
+      <i class="pr-barra" aria-hidden="true"></i>
+    </div>
+    <div class="pr-medida pr-heridas">
+      <span class="pr-etiqueta">Heridas</span>
+      <div class="pr-velas">{{#each heridas}}<button type="button" class="pr-vela {{#if viva}}viva{{/if}}" data-action="fijar" data-que="heridas" data-n="{{n}}" aria-label="Herida {{n}}{{#if viva}}, sin recibir{{else}}, recibida{{/if}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+    </div>
+    <div class="pr-medida pr-pa"><span class="pr-etiqueta">Protección</span><div class="pr-cifra"><strong>{{s.pa.value}}</strong></div></div>
+    <div class="pr-medida pr-pesar">
+      <span class="pr-etiqueta">Pesar <button type="button" class="pr-enlace" data-action="desesperar" data-tooltip="Tirada de desesperación: 1d20 contra el Pesar" {{#unless editable}}disabled{{/unless}}>Desesperar ({{pesar.riesgo}} %)</button></span>
+      <div class="pr-muescas"><strong>{{pesar.value}}</strong>{{#each pesar.muescas}}<button type="button" class="{{#if puesta}}puesta{{/if}} {{#if minimo}}minimo{{/if}}" data-action="fijar" data-que="pesar" data-n="{{n}}" aria-label="Pesar {{n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+    </div>
+    <div class="pr-medida pr-fatiga">
+      <span class="pr-etiqueta">Fatiga</span>
+      <div class="pr-huellas">{{#each fatiga}}<button type="button" class="{{#if puesta}}puesta{{/if}}" data-action="fijar" data-que="fatiga" data-n="{{n}}" aria-label="Fatiga {{n}}" data-tooltip="(D) a {{t}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+    </div>
+  </section>
+
+  <div class="pr-cuerpo">
+    <div class="pr-columna pr-izquierda">
+      <section class="pr-bloque">
+        <h2>Atributos</h2>
+        {{#if edicion}}<p class="pr-cabecera-tabla" aria-hidden="true"><span></span><span>Base</span><span>Clase</span><span>Otro</span><span>Perd.</span></p>{{/if}}
+        <ul class="pr-rasgos">
+          {{#each atributos}}<li>
+            <button type="button" class="pr-rasgo" data-action="rasgo" data-k="{{k}}" {{#if motivos}}data-tooltip="{{motivos}}"{{/if}}><span>{{label}}</span>{{#if perdido}}<small>-{{perdido}}</small>{{/if}}{{#if v}}<em class="v">V</em>{{/if}}{{#if d}}<em class="d">D</em>{{/if}}<strong>{{total}}</strong></button>
+            {{#if mejora}}<button type="button" class="pr-mas" data-action="mejorar" data-g="{{g}}" data-k="{{k}}" aria-label="Subir {{label}} por 1 PM" data-tooltip="+1 por 1 PM"><i class="fa-solid fa-plus"></i></button>{{/if}}
+            {{#if ../edicion}}<div class="pr-numeros"><input type="number" name="system.{{g}}.{{k}}.base" value="{{base}}" aria-label="{{label}}: base"><input type="number" name="system.{{g}}.{{k}}.clase" value="{{clase}}" aria-label="{{label}}: clase"><input type="number" name="system.{{g}}.{{k}}.otro" value="{{otro}}" aria-label="{{label}}: otro"><input type="number" min="0" name="system.{{g}}.{{k}}.perdido" value="{{perdido}}" aria-label="{{label}}: perdido"></div>{{/if}}
+          </li>{{/each}}
+        </ul>
+        <h3>Salvaciones</h3>
+        <ul class="pr-rasgos">
+          {{#each salvaciones}}<li>
+            <button type="button" class="pr-rasgo" data-action="rasgo" data-k="{{k}}" {{#if motivos}}data-tooltip="{{motivos}}"{{/if}}><span>{{label}}</span>{{#if perdido}}<small>-{{perdido}}</small>{{/if}}{{#if v}}<em class="v">V</em>{{/if}}{{#if d}}<em class="d">D</em>{{/if}}<strong>{{total}}</strong></button>
+            {{#if mejora}}<button type="button" class="pr-mas" data-action="mejorar" data-g="{{g}}" data-k="{{k}}" aria-label="Subir {{label}} por 1 PM" data-tooltip="+1 por 1 PM"><i class="fa-solid fa-plus"></i></button>{{/if}}
+            {{#if ../edicion}}<div class="pr-numeros"><input type="number" name="system.{{g}}.{{k}}.base" value="{{base}}" aria-label="{{label}}: base"><input type="number" name="system.{{g}}.{{k}}.clase" value="{{clase}}" aria-label="{{label}}: clase"><input type="number" name="system.{{g}}.{{k}}.otro" value="{{otro}}" aria-label="{{label}}: otro"><input type="number" min="0" name="system.{{g}}.{{k}}.perdido" value="{{perdido}}" aria-label="{{label}}: perdido"></div>{{/if}}
+          </li>{{/each}}
+        </ul>
+        <h3>Salvaciones alterables</h3>
+        <ul class="pr-rasgos">
+          {{#each alterables}}<li>
+            <button type="button" class="pr-rasgo" data-action="rasgo" data-k="{{k}}" {{#if motivos}}data-tooltip="{{motivos}}"{{/if}}><span>{{label}}</span>{{#if v}}<em class="v">V</em>{{/if}}{{#if d}}<em class="d">D</em>{{/if}}<strong>{{total}}</strong></button>
+            {{#if ../edicion}}<div class="pr-numeros pr-dos"><label>Actual <input type="number" min="0" name="system.{{k}}.value" value="{{value}}"></label><label>Mínimo <input type="number" min="0" name="system.{{k}}.min" value="{{min}}"></label></div>{{/if}}
+          </li>{{/each}}
+        </ul>
+      </section>
+
+      <section class="pr-bloque pr-vicios">
+        <h2>Vicio</h2>
+        {{#each vicios}}<article data-item-id="{{id}}"><button type="button" class="pr-linea-titulo" data-action="vicio" data-tooltip="Tirar para dominarlo"><img src="{{img}}" alt=""><strong>{{nombre}}</strong></button><p>{{reaccion}}</p>{{#if ../edicion}}<button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</article>
+        {{else}}<p class="pr-vacio">Arrastra un vicio desde el compendio.</p>{{/each}}
+      </section>
+
+      <section class="pr-bloque pr-progreso">
+        <h2>Experiencia</h2>
+        <div class="pr-px" style="--pct:{{progreso.pct}}%"><span>{{s.px}} PX{{#if progreso.sig}} de {{progreso.sig}}{{/if}}</span><i class="pr-barra" aria-hidden="true"></i></div>
+        {{#if progreso.puedeSubir}}{{#if editable}}<button type="button" class="pr-boton pr-principal" data-action="subirNivel">Subir de nivel</button>{{/if}}{{/if}}
+        {{#if s.pm}}<p>{{s.pm}} puntos de mejora por gastar.</p>{{/if}}
+        {{#if progreso.salud}}<button type="button" class="pr-boton" data-action="mejorar" data-k="salud">+2 a la Salud máxima (5 PM)</button>{{/if}}
+        {{#if progreso.aprender}}<button type="button" class="pr-boton" data-action="aprender">Aprender una habilidad (10 PM)</button>{{/if}}
+        {{#if edicion}}<div class="pr-numeros pr-dos"><label>Nivel <input type="number" min="1" max="10" name="system.nivel" value="{{fuente.nivel}}"></label><label>PX <input type="number" min="0" name="system.px" value="{{fuente.px}}"></label><label>PM <input type="number" min="0" name="system.pm" value="{{fuente.pm}}"></label><label>Salud máx. <input type="number" min="1" name="system.salud.base" value="{{fuente.salud.base}}"></label><label>Heridas máx. <input type="number" min="1" name="system.heridas.max" value="{{fuente.heridas.max}}"></label><label>Pesar mín. <input type="number" min="0" name="system.pesar.min" value="{{fuente.pesar.min}}"></label></div>{{/if}}
+      </section>
+    </div>
+
+    <div class="pr-columna pr-derecha">
+      {{> "systems/peregrinosruina/templates/parte-estados.hbs"}}
+
+      <section class="pr-bloque">
+        <h2>Armas {{#if editable}}<span class="pr-acciones"><button type="button" class="pr-enlace" data-action="apuntar" aria-pressed="{{#if apuntando}}true{{else}}false{{/if}}" data-tooltip="(V) al próximo ataque a distancia">{{#if apuntando}}Apuntando{{else}}Apuntar{{/if}}</button><button type="button" class="pr-icono" data-action="nuevo" data-tipo="arma" aria-label="Añadir arma"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
+        <ul class="pr-lista">
+          {{#each armas}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.equipada}}guardada{{/unless}}">
+            <button type="button" class="pr-img" data-action="atacar" aria-label="Atacar con {{nombre}}" data-tooltip="Atacar"><img src="{{img}}" alt=""></button>
+            <button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}{{#if (gt s.cantidad 1)}} ({{s.cantidad}}){{/if}}</strong><small>{{tipos}}. {{alcance}}.{{#if s.especial}} {{s.especial}}{{/if}}</small></button>
+            {{#if s.oleo}}<span class="pr-marca" data-tooltip="Óleo matademonios">Óleo</span>{{/if}}{{#if s.sagrada}}<span class="pr-marca" data-tooltip="Hiere a los demonios">Sagrada</span>{{/if}}
+            <button type="button" class="pr-dano" data-action="atacar" data-tooltip="Atacar">{{dano}}</button>
+            <span class="pr-fila-botones"><button type="button" class="pr-icono" data-action="equipar" aria-label="{{#if s.equipada}}Guardar{{else}}Empuñar{{/if}} {{nombre}}" data-tooltip="{{#if s.equipada}}Guardar{{else}}Empuñar{{/if}}"><i class="fa-solid {{#if s.equipada}}fa-hand-fist{{else}}fa-box-archive{{/if}}"></i></button><button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+          </li>{{else}}<li class="pr-vacio">Sin armas. <button type="button" class="pr-enlace" data-action="compendio" data-pack="equipo">Abrir el compendio</button></li>{{/each}}
+        </ul>
+        <h3>Protección {{#if editable}}<span class="pr-acciones"><button type="button" class="pr-icono" data-action="nuevo" data-tipo="armadura" aria-label="Añadir protección"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h3>
+        <ul class="pr-lista">
+          {{#each armaduras}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.equipada}}guardada{{/unless}}">
+            <span class="pr-img"><img src="{{img}}" alt=""></span>
+            <button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}</strong>{{#if s.penaliza}}<small>{{s.penaliza}}</small>{{/if}}</button>
+            <label class="pr-valor">PA <input type="number" min="0" max="{{s.pa.max}}" value="{{s.pa.value}}" data-campo="system.pa.value" aria-label="PA de {{nombre}}"> de {{s.pa.max}}</label>
+            <span class="pr-fila-botones"><button type="button" class="pr-icono" data-action="equipar" aria-label="{{#if s.equipada}}Quitarse{{else}}Ponerse{{/if}} {{nombre}}" data-tooltip="{{#if s.equipada}}Quitarse{{else}}Ponerse{{/if}}"><i class="fa-solid {{#if s.equipada}}fa-shield-halved{{else}}fa-box-archive{{/if}}"></i></button><button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+          </li>{{else}}<li class="pr-vacio">Sin protección.</li>{{/each}}
+        </ul>
+      </section>
+
+      <section class="pr-bloque">
+        <h2>Habilidades {{#if editable}}<span class="pr-acciones"><button type="button" class="pr-enlace" data-action="compendio" data-pack="clases">Compendio</button></span>{{/if}}</h2>
+        <ul class="pr-habilidades">
+          {{#each habilidades}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.aprendida}}pendiente{{/unless}} {{#if s.perdida}}perdida{{/if}}">
+            <button type="button" class="pr-habilidad" data-action="{{#if s.aprendida}}habilidad{{else}}abrir{{/if}}"><img src="{{img}}" alt=""><span>{{nombre}}{{#if s.foco}} ({{s.foco}}){{/if}}</span><strong data-tooltip="{{nivel}}">{{#if s.aprendida}}+{{bono}}{{else}}{{nivel}}{{/if}}</strong></button>
+            {{#if pips}}<button type="button" class="pr-pips" data-action="segmento" {{#unless puede}}disabled{{/unless}} aria-label="Un segmento más de {{nombre}} por 10 PM" data-tooltip="Un segmento por 10 PM">{{#each pips}}<i class="{{#if this}}puesto{{/if}}"></i>{{/each}}</button>{{/if}}
+            {{#if ../edicion}}<button type="button" class="pr-icono" data-action="abrir" aria-label="Abrir {{nombre}}"><i class="fa-solid fa-pen"></i></button><button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          </li>{{else}}<li class="pr-vacio">Sin habilidades.</li>{{/each}}
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="pr-cuerpo pr-parejo">
+    <div class="pr-columna">
+      <section class="pr-bloque pr-fe">
+        <h2>Fe {{#if editable}}<span class="pr-acciones"><button type="button" class="pr-enlace" data-action="invocar">Invocar ángel</button><button type="button" class="pr-enlace" data-action="exorcizar">Exorcizar</button><button type="button" class="pr-enlace" data-action="compendio" data-pack="fe">Compendio</button></span>{{/if}}</h2>
+        <ul class="pr-lista">
+          {{#each sacro}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.activo}}guardada{{/unless}}">
+            <button type="button" class="pr-img" data-action="sacro" aria-label="{{#if recitar}}Recitar{{else}}Usar{{/if}} {{nombre}}" data-tooltip="{{#if recitar}}Recitar{{else}}Usar{{/if}}"><img src="{{img}}" alt=""></button>
+            <button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{tipo}}. {{texto}}</small></button>
+            {{#if s.diario}}<button type="button" class="pr-enlace" data-action="usado" aria-pressed="{{#if s.usado}}true{{else}}false{{/if}}">{{#if s.usado}}Usado hoy{{else}}Disponible{{/if}}</button>{{/if}}
+            <span class="pr-fila-botones">{{#if conmuta}}<button type="button" class="pr-icono" data-action="activar" aria-label="{{#if s.activo}}Desactivar{{else}}Activar{{/if}} {{nombre}}" data-tooltip="{{#if s.activo}}Activo{{else}}Sin efecto{{/if}}"><i class="fa-solid {{#if s.activo}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></button>{{/if}}<button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+          </li>{{else}}<li class="pr-vacio">Arrastra aquí plegarias, reliquias, santuarios y tatuajes.</li>{{/each}}
+        </ul>
+      </section>
+
+    </div>
+    <div class="pr-columna">
+      <section class="pr-bloque">
+        <h2>Equipo {{#if editable}}<span class="pr-acciones"><button type="button" class="pr-icono" data-action="nuevo" data-tipo="equipo" aria-label="Añadir objeto"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
+        <p class="pr-bolsa"><label>Monedas <input type="text" inputmode="numeric" value="{{s.monedas}}" data-relativo="system.monedas" data-tooltip="Escribe -35 para pagar o +35 para cobrar" {{#unless editable}}disabled{{/unless}}></label><span class="{{#if sobrecarga}}pr-alerta{{/if}}" data-tooltip="Objetos grandes que puedes cargar con comodidad: Fuerza entre 10">{{grandes}} de {{s.carga}} objetos grandes</span></p>
+        <ul class="pr-lista">
+          {{#each equipo}}<li data-item-id="{{id}}" draggable="true">
+            {{#if s.uso}}<button type="button" class="pr-img" data-action="usar" aria-label="Usar {{nombre}}" data-tooltip="Usar"><img src="{{img}}" alt=""></button>{{else}}<span class="pr-img"><img src="{{img}}" alt=""></span>{{/if}}
+            <button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}</strong>{{#if s.efecto}}<small>{{s.efecto}}</small>{{/if}}</button>
+            {{#if s.uso}}<button type="button" class="pr-enlace" data-action="usar">Usar</button>{{/if}}
+            <input class="pr-cantidad" type="number" min="0" value="{{s.cantidad}}" data-campo="system.cantidad" aria-label="Cantidad de {{nombre}}">
+            <span class="pr-fila-botones"><button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+          </li>{{else}}<li class="pr-vacio">La bolsa está vacía. <button type="button" class="pr-enlace" data-action="compendio" data-pack="equipo">Abrir el compendio</button></li>{{/each}}
+          {{#each protesis}}<li data-item-id="{{id}}"><span class="pr-img"><img src="{{img}}" alt=""></span><button type="button" class="pr-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{s.efecto}}{{#if s.dano}} {{s.dano}} de daño.{{/if}}</small></button><span class="pr-fila-botones"><button type="button" class="pr-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span></li>{{/each}}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="pr-bloque pr-historia">
+    <h2>Historia</h2>
+    {{#if edicion}}
+    <div class="pr-campos">
+      <label class="pr-campo"><span>Clase</span><select name="system.clase">{{selectOptions clases selected=fuente.clase}}</select></label>
+      <label class="pr-campo"><span>Edad</span><input type="text" name="system.edad" value="{{fuente.edad}}"></label>
+      <label class="pr-campo"><span>Antigua carrera</span><input type="text" name="system.oficio" value="{{fuente.oficio}}"></label>
+      <label class="pr-campo"><span>Santo patrón</span><input type="text" name="system.santo" value="{{fuente.santo}}"></label>
+      <label class="pr-campo pr-ancho"><span>¿Por qué cambiaste de oficio?</span><input type="text" name="system.cambio" value="{{fuente.cambio}}"></label>
+      <label class="pr-campo pr-ancho"><span>Trasfondo</span><input type="text" name="system.trasfondo.texto" value="{{fuente.trasfondo.texto}}"></label>
+      <label class="pr-campo"><span>Beneficio</span><input type="text" name="system.trasfondo.beneficio" value="{{fuente.trasfondo.beneficio}}"></label>
+      <label class="pr-campo"><span>Defecto</span><input type="text" name="system.trasfondo.defecto" value="{{fuente.trasfondo.defecto}}"></label>
+    </div>
+    <button type="button" class="pr-boton" data-action="crear">Rehacer con el asistente</button>
+    {{else}}{{#if s.trasfondo.texto}}<p>{{s.trasfondo.texto}} {{s.cambio}}</p><p class="pr-secundario">{{s.trasfondo.beneficio}}. {{s.trasfondo.defecto}}.{{#if s.edad}} Edad: {{s.edad}}.{{/if}}</p>{{/if}}{{/if}}
+    {{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}
+  </section>
+</div>

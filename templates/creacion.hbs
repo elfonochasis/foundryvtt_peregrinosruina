@@ -1,0 +1,42 @@
+<div class="pr-pagina" data-pinta="{{e.clase}}">
+  <header class="pr-estampa pr-estampa-baja"><div class="pr-paisaje" aria-hidden="true"></div>
+    <div class="pr-identidad"><label class="pr-oficio" for="pr-crea-nombre">¿Quién emprende el camino?</label><input class="pr-nombre" id="pr-crea-nombre" type="text" name="nombre" value="{{nombre}}"></div>
+    <nav class="pr-herramientas"><button type="button" data-action="todo"><i class="fa-solid fa-dice" aria-hidden="true"></i> Tirar todo de nuevo</button></nav>
+  </header>
+  <div class="pr-cuerpo pr-una">
+    <section class="pr-bloque"><h2>Clase</h2>
+      <div class="pr-clases">{{#each clases}}<button type="button" data-action="clase" data-clase="{{k}}" data-pinta="{{k}}" aria-pressed="{{#if puesta}}true{{else}}false{{/if}}"><img src="{{icono}}" alt=""><span>{{label}}</span></button>{{/each}}</div>
+      <p>{{c.texto}} <em>{{porque}}</em> <button type="button" class="pr-enlace" data-action="repetir" data-que="porque">Otro motivo</button></p>
+    </section>
+    <section class="pr-bloque"><h2>Atributos y salvaciones</h2>
+      <table class="pr-tabla"><thead><tr><th></th><th>Tirada</th><th>Clase</th><th>Otro</th><th>Total</th><th></th></tr></thead><tbody>
+      {{#each filas}}<tr><th scope="row">{{label}}</th><td>{{base}}</td><td>{{#if clase}}{{numberFormat clase sign=true}}{{/if}}</td><td>{{#if otro}}{{numberFormat otro sign=true}}{{/if}}</td><td><strong>{{total}}</strong></td><td><button type="button" class="pr-icono" data-action="repetir" data-que="{{k}}" aria-label="Volver a tirar {{label}}"><i class="fa-solid fa-dice"></i></button></td></tr>{{/each}}
+      </tbody></table>
+      {{#if penaliza}}<label class="pr-campo"><span>El guerrero resta 10 a</span><select name="penaliza">{{selectOptions atributos selected=e.penaliza}}</select></label>{{/if}}
+      <dl class="pr-derivados"><div><dt>Salud</dt><dd>{{s.salud.value}}</dd></div><div><dt>Heridas</dt><dd>{{s.heridas.max}}</dd></div><div><dt>Resolución</dt><dd>{{s.resolucion.value}}</dd></div><div><dt>Fe</dt><dd>{{s.fe.value}}</dd></div><div><dt>Pesar</dt><dd>{{s.pesar.value}}</dd></div><div><dt>Monedas</dt><dd>{{s.monedas}}</dd></div></dl>
+    </section>
+    <section class="pr-bloque"><h2>Vida anterior</h2>
+      <div class="pr-tirada-fila"><p><strong>{{oficio.nombre}}.</strong> {{oficioTexto}}.</p><button type="button" class="pr-boton" data-action="repetir" data-que="oficio">Otro oficio</button></div>
+      {{#if oficioElige}}<label class="pr-campo"><span>Atributo que mejora</span><select name="oficioAtributo">{{selectOptions atributos selected=e.oficioAtributo}}</select></label>{{/if}}
+      {{#if oficioHabs}}<label class="pr-campo"><span>Habilidad del oficio</span><select name="oficioHabilidad">{{selectOptions oficioHabs selected=e.oficioHabilidad}}</select></label>{{/if}}
+      <div class="pr-tirada-fila"><p>{{tras.texto}} <span class="pr-secundario">{{tras.beneficio}}. {{tras.defecto}}.</span></p><button type="button" class="pr-boton" data-action="repetir" data-que="trasfondo">Otro trasfondo</button></div>
+      <div class="pr-campos"><label class="pr-campo"><span>Vicio</span><select name="vicio">{{selectOptions vicios selected=e.vicio}}</select></label><label class="pr-campo"><span>Edad</span><input type="text" name="edad" value="{{e.edad}}"></label></div>
+      <p class="pr-secundario">{{vicio.reaccion}}</p>
+      <div class="pr-tirada-fila"><p>Santo patrón: <strong>{{santo.[0]}}</strong>, {{santo.[1]}}.</p><button type="button" class="pr-boton" data-action="repetir" data-que="santo">Otro santo</button></div>
+    </section>
+    <section class="pr-bloque"><h2>Habilidades</h2>
+      {{#if extras}}<label class="pr-campo"><span>Habilidades extra</span><select name="extra">{{selectOptions extras selected=e.extra}}</select></label>{{/if}}
+      <div class="pr-campos">
+      {{#each iniciales}}{{#unless fija}}<label class="pr-campo"><span>Inicial</span><select name="inicial.{{i}}">{{selectOptions op selected=valor}}</select></label>{{/unless}}{{/each}}
+      {{#each elegidas}}<div class="pr-elige"><label class="pr-campo"><span>{{nivel}}{{#if docta}} (docta){{/if}}</span><select name="elegida.{{i}}">{{selectOptions op selected=nombre}}</select></label>{{#if conFoco}}<label class="pr-campo"><span>Foco</span><input type="text" name="foco.{{i}}" value="{{foco}}"></label>{{/if}}</div>{{/each}}
+      </div>
+      <p class="pr-etiquetas">{{#each habilidades}}<span>{{this}}</span>{{/each}}</p>
+    </section>
+    <section class="pr-bloque"><h2>Kit</h2>
+      <label class="pr-check"><input type="checkbox" name="bandido" {{checked e.bandido}}> Usar los kits de bandido, si encajan con su historia</label>
+      <div class="pr-kits">{{#each kits}}<label class="pr-kit"><input type="radio" name="kit" value="{{i}}" {{checked puesto}}><span>{{texto}}</span></label>{{/each}}</div>
+      <button type="button" class="pr-boton" data-action="repetir" data-que="kit">Tirar el kit</button>
+    </section>
+    <button type="button" class="pr-boton pr-principal pr-grande" data-action="terminar">Emprender el camino</button>
+  </div>
+</div>
