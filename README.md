@@ -22,7 +22,7 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 ## La hoja
 
-Una página con desplazamiento vertical. Salud, Heridas, Protección, Pesar y fatiga siguen a la vista al bajar. La Muerte se acerca con cada Herida. Las decisiones están en [`DESIGN.md`](DESIGN.md).
+Una página con desplazamiento vertical. Salud, Heridas, Protección, Pesar y fatiga siguen a la vista al bajar. La danza de la muerte de la *Crónica de Núremberg* entra en la cabecera con cada Herida, y se apaga una vela. Las decisiones están en [`DESIGN.md`](DESIGN.md).
 
 - **Clic en un atributo, salvación o habilidad** para tirar. **Mayús+clic** tira sin diálogo.
 - **Salud y monedas:** escribe `-5` para restar, `+5` para sumar o un número para fijarlas.

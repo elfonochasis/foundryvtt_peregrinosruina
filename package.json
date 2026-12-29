@@ -5,7 +5,7 @@
   "description": "Sistema de Peregrinos de la Ruina para Foundry VTT",
   "scripts": {
     "packs": "node tools/compilar-packs.mjs",
-    "iconos": "node tools/iconos.mjs && node tools/arte.mjs",
+    "iconos": "node tools/iconos.mjs",
     "check": "for f in peregrinosruina.mjs $(find module tools -name '*.mjs'); do node --check \"$f\" || exit 1; done && node tools/comprobar.mjs",
     "test": "node --test tests/*.test.mjs"
   },

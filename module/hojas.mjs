@@ -115,6 +115,17 @@ export class HojaPeregrino extends HojaBase {
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/peregrino.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [".pr-pagina"] } };
 
+  /** Foundry sustituye la hoja entera al actualizarla: se parte del avance anterior para que la procesión ande en vez de saltar. */
+  async _onRender(ctx, o) {
+    await super._onRender(ctx, o);
+    const antes = this._avance, { style } = this.element.querySelector(".pr-pagina");
+    this._avance = ctx.avance;
+    if (antes === undefined || antes === ctx.avance) return;
+    style.setProperty("--avance", antes);
+    this.element.querySelector(".pr-muerte").getBoundingClientRect(); // fija el punto de partida
+    style.setProperty("--avance", ctx.avance);
+  }
+
   /** Atributo que se propone para una habilidad: el más alto, que se puede cambiar tirando desde el atributo. */
   static atributoDe(actor, h) {
     const fijo = { "Tiro con arco": "combate", "Entrenamiento con armas": "combate", Puntería: "combate", "Entrenamiento militar": "combate", Regatear: "presencia", Cortesía: "presencia", Diplomacia: "presencia", Liderazgo: "presencia", Arte: "presencia", "Manejar animales": "presencia", Soltura: "agilidad", Artesanía: "agilidad", Herrería: "fuerza", Bandidaje: "agilidad", Pilotar: "agilidad" };
