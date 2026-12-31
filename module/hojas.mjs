@@ -113,7 +113,7 @@ export class HojaPeregrino extends HojaBase {
       herida() { return HojaPeregrino.#herida(this.actor); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/peregrino.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [".pr-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/peregrino.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [""] } };
 
   /** Foundry sustituye la hoja entera al actualizarla: se parte del avance anterior para que la procesión ande en vez de saltar. */
   async _onRender(ctx, o) {
@@ -254,7 +254,7 @@ export class HojaCriatura extends HojaBase {
       reponer() { const s = this.actor.system; return Promise.all([this.actor.update({ "system.heridas.value": s.heridas.max, "system.salud.value": s.salud.max, "system.pa.value": s.pa.max, "system.ee.value": s.ee.max }), this.actor.toggleStatusEffect("dead", { active: false })]); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/criatura.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [".pr-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/criatura.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [""] } };
 
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o);
@@ -306,7 +306,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [".pr-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
 
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o);

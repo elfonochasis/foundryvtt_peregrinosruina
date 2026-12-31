@@ -22,7 +22,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
       tabla: async (ev, el) => { const t = game.packs.get(`${ID}.tablas`); const doc = (await t.getDocuments({ name: el.dataset.tabla }))[0]; return doc?.draw(); }
     }
   };
-  static PARTS = { hoja: { template: `${C.RUTA}/templates/mesa.hbs`, scrollable: [".pr-pagina"] } };
+  static PARTS = { hoja: { template: `${C.RUTA}/templates/mesa.hbs`, scrollable: [""] } };
 
   v = { medio: "pie", paso: "normal", lugar: "cavernas", donde: "camino", noche: false, rasgo: "miedo", nivel: 1 };
 

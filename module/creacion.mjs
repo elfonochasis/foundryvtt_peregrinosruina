@@ -16,7 +16,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: [C.ID, "pr-hoja", "pr-creacion"], tag: "form", window: { title: "Nuevo peregrino", icon: "fa-solid fa-person-walking", resizable: true }, position: { width: 760, height: 820 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: { todo: Creacion.#todo, repetir: Creacion.#repetir, clase: Creacion.#clase, terminar: Creacion.#terminar }
   };
-  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [".pr-pagina"] } };
+  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [""] } };
 
   e = null;
 
