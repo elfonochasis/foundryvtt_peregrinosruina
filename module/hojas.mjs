@@ -10,6 +10,7 @@ import { aviso, pregunta, tira } from "./tarjetas.mjs";
 import { MODS } from "./datos.mjs";
 import { t as tr, registraDatos } from "./i18n.mjs";
 
+import { delFormulario, listaViva } from "./guardado.mjs";
 const { ID, RUTA } = C;
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -31,6 +32,8 @@ export function relativo(texto, actual) {
 }
 
 class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "pr-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
@@ -285,12 +288,14 @@ export class HojaCriatura extends HojaBase {
 
   static #fila(ev, el) {
     const k = el.dataset.que, nueva = k === "ataques" ? { nombre: tr("peregrinosruina.UI.Ataque"), formula: "1d10", tipo: "contundente" } : { nombre: tr("peregrinosruina.UI.Especial"), texto: "" };
-    return this.actor.update({ [`system.${k}`]: [...this.actor.toObject().system[k], nueva] });
+    return this.actor.update({ [`system.${k}`]: [...listaViva(this, `system.${k}`), nueva] });
   }
-  static #quitarFila(ev, el) { return this.actor.update({ [`system.${el.dataset.que}`]: this.actor.toObject().system[el.dataset.que].filter((_, i) => i !== Number(el.dataset.i)) }); }
+  static #quitarFila(ev, el) { return this.actor.update({ [`system.${el.dataset.que}`]: listaViva(this, `system.${el.dataset.que}`).filter((_, i) => i !== Number(el.dataset.i)) }); }
 }
 
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "pr-hoja", "pr-objeto"], position: { width: 500, height: 560 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
