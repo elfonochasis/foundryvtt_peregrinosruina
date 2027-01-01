@@ -8,6 +8,7 @@ import { descansar } from "./descanso.mjs";
 import { Creacion, retratoDeClase } from "./creacion.mjs";
 import { aviso, pregunta, tira } from "./tarjetas.mjs";
 import { MODS } from "./datos.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 const { ID, RUTA } = C;
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -39,7 +40,7 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
       async borrar(ev, el) {
         const i = this.item(el);
         if (!i) return;
-        const ok = ev.shiftKey || i.type === "estado" || await DialogV2.confirm({ window: { title: `Eliminar ${C.TIPOS_ITEM[i.type].toLowerCase()}` }, classes: [ID, "pr-dialogo"], rejectClose: false, content: `<p>¿Eliminar «${esc(i.name)}» de ${esc(this.actor.name)}?</p>` });
+        const ok = ev.shiftKey || i.type === "estado" || await DialogV2.confirm({ window: { title: tr("peregrinosruina.UI.EliminarP", { p: C.TIPOS_ITEM[i.type].toLowerCase() }) }, classes: [ID, "pr-dialogo"], rejectClose: false, content: `<p>${tr("peregrinosruina.UI.EliminarNameDeName2", { name: esc(i.name), name2: esc(this.actor.name) })}</p>` });
         if (ok) return i.delete();
       },
       atender(ev, el) { return atender(this.actor, this.item(el)); },
@@ -155,7 +156,7 @@ export class HojaPeregrino extends HojaBase {
       alterables: Object.entries(C.ALTERABLES).map(([k, label]) => { const f = a.fuentes(k).filter(x => x.puesto), g = R.sentido(f.map(x => x.signo)); return { k, label, total: s.total[k], value: s[k].value, min: s[k].min, v: g > 0, d: g < 0, motivos: f.map(x => `${x.signo > 0 ? "(V)" : "(D)"} ${x.motivo}`).join(" · ") }; }),
       salud: { ...s.salud, pct: Math.round(s.salud.value / s.salud.max * 100) }, heridas,
       pesar: { ...s.pesar, muescas: Array.from({ length: 20 }, (_, i) => ({ n: i + 1, puesta: i < s.pesar.value, minimo: i < s.pesar.min })), riesgo: Math.min(100, Math.max(0, (s.pesar.value - 1) * 5)) },
-      fatiga: Array.from({ length: 7 }, (_, i) => ({ n: i + 1, puesta: i < s.fatiga, t: i < 6 ? C.FATIGA[i].map(etiqueta).join(" y ") : "Exhausto: todo" })),
+      fatiga: Array.from({ length: 7 }, (_, i) => ({ n: i + 1, puesta: i < s.fatiga, t: i < 6 ? C.FATIGA[i].map(etiqueta).join(" y ") : tr("peregrinosruina.UI.ExhaustoTodo") })),
       armas: de("arma").map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system, dano: i.system.dano + (i.system.lanzada ? ` / ${i.system.lanzada}` : ""), tipos: Object.keys(i.system.tipos).filter(t => i.system.tipos[t]).map(t => C.TIPOS_DANO[t]).join(" o "), alcance: i.system.alcance.min === i.system.alcance.max ? C.ALCANCES[i.system.alcance.min][0] : `${C.ALCANCES[i.system.alcance.min][0]} a ${C.ALCANCES[i.system.alcance.max][0].replace("A tiro", "tiro").toLowerCase()}` })),
       armaduras: de("armadura").map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system })),
       habilidades: de("habilidad").map(i => { const n = i.system, tope = C.NIVELES[n.aprendida ? R.siguienteNivel(n.nivel) ?? "maestro" : n.nivel].segmentos; const sube = !n.aprendida || (C.CON_FOCO.includes(i.name) && R.siguienteNivel(n.nivel)); return { id: i.id, nombre: i.name, img: i.img, s: n, bono: i.bono, nivel: C.NIVELES[n.nivel].label, pips: sube && (!n.aprendida || n.segmentos || mejora) ? Array.from({ length: tope }, (_, j) => j < n.segmentos) : null, puede: sube && s.pm >= 10 && this.isEditable }; }).sort((x, y) => y.s.aprendida - x.s.aprendida || y.bono - x.bono || x.nombre.localeCompare(y.nombre, "es")),
@@ -171,7 +172,7 @@ export class HojaPeregrino extends HojaBase {
   async _onDropItem(ev, item) {
     if (!this.isEditable || !item) return null;
     if (item.type === "clase") {
-      const ok = await DialogV2.confirm({ window: { title: `Clase: ${item.name}` }, classes: [ID, "pr-dialogo"], rejectClose: false, content: `<p>¿Cambiar la clase de ${esc(this.actor.name)} a ${esc(item.name)}? Se sustituye la columna «Clase» de los atributos y salvaciones. Resolución, Fe, Heridas y habilidades no cambian.</p>` });
+      const ok = await DialogV2.confirm({ window: { title: tr("peregrinosruina.UI.ClaseName", { name: item.name }) }, classes: [ID, "pr-dialogo"], rejectClose: false, content: `<p>${tr("peregrinosruina.UI.CambiarLaClaseDeNameA", { name: esc(this.actor.name), name2: esc(item.name) })}</p>` });
       if (!ok) return null;
       const c = C.CLASES[item.system.clave], cambios = { "system.clase": item.system.clave };
       for (const g of ["atributos", "salvaciones"]) for (const k of Object.keys(this.actor.system[g])) cambios[`system.${g}.${k}.clase`] = c.mods[k] ?? 0;
@@ -198,7 +199,7 @@ export class HojaPeregrino extends HojaBase {
   }
 
   static async #herida(actor) {
-    const v = await pregunta({ titulo: "Tabla de Heridas", ok: "Tirar", icono: "fa-solid fa-droplet", contenido: `<label class="pr-campo"><span>Tipo de daño</span><select name="tipo">${Object.entries(C.TIPOS_DANO).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label><label class="pr-campo"><span>Resultado (vacío para tirar)</span><input type="number" name="d" min="1" max="10"></label>` });
+    const v = await pregunta({ titulo: tr("peregrinosruina.UI.TablaDeHeridas"), ok: "Tirar", icono: "fa-solid fa-droplet", contenido: `<label class="pr-campo"><span>${tr("peregrinosruina.UI.TipoDeDano")}</span><select name="tipo">${Object.entries(C.TIPOS_DANO).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label><label class="pr-campo"><span>${tr("peregrinosruina.UI.ResultadoVacioParaTirar")}</span><input type="number" name="d" min="1" max="10"></label>` });
     return v && actor.heridaDeTabla(v.tipo, { resultado: Number(v.d) || null });
   }
 
@@ -207,7 +208,7 @@ export class HojaPeregrino extends HojaBase {
     const s = this.actor.system, nivel = R.nivelDe(s.px);
     const pm = R.pmEntre(s.nivel, nivel);
     await this.actor.update({ "system.nivel": nivel, "system.pm": s.pm + pm, "system.mejoras": Object.fromEntries(Object.keys(C.FIJAS).map(k => [k, 0])) });
-    return aviso(this.actor, `Nivel ${nivel}`, `Recibe ${pm} puntos de mejora.`, { pag: 47 });
+    return aviso(this.actor, tr("peregrinosruina.UI.NivelNivel2", { nivel }), tr("peregrinosruina.UI.RecibePmPuntosDeMejora", { pm }), { pag: 47 });
   }
 
   static #mejorar(ev, el) {
@@ -222,7 +223,7 @@ export class HojaPeregrino extends HojaBase {
     const tiene = this.actor.itemTypes.habilidad.filter(h => h.system.aprendida).map(h => h.name);
     const enCurso = this.actor.itemTypes.habilidad.map(h => h.name);
     const libres = C.HABILIDADES.filter(h => (C.CON_FOCO.includes(h.nombre) || !enCurso.includes(h.nombre)) && R.cumpleRequisito(h.nombre, tiene));
-    const v = await pregunta({ titulo: "Aprender una habilidad", ok: "Empezar", contenido: `<p>Cada segmento cuesta 10 PM. Aprendiz y oficial piden 2 segmentos; maestro, 4. Solo salen las que cumplen el requisito.</p><label class="pr-campo"><span>Habilidad</span><select name="n">${Object.entries(C.NIVELES).map(([k, n]) => `<optgroup label="${n.label}">${libres.filter(h => h.nivel === k).map(h => `<option>${h.nombre}</option>`).join("")}</optgroup>`).join("")}</select></label><label class="pr-campo"><span>Foco, si lo tiene</span><input type="text" name="foco"></label>` });
+    const v = await pregunta({ titulo: tr("peregrinosruina.UI.AprenderUnaHabilidad"), ok: "Empezar", contenido: `<p>${tr("peregrinosruina.UI.CadaSegmentoCuesta10PmAprendiz")}</p><label class="pr-campo"><span>${tr("peregrinosruina.UI.Habilidad")}</span><select name="n">${Object.entries(C.NIVELES).map(([k, n]) => `<optgroup label="${n.label}">${libres.filter(h => h.nivel === k).map(h => `<option>${h.nombre}</option>`).join("")}</optgroup>`).join("")}</select></label><label class="pr-campo"><span>${tr("peregrinosruina.UI.FocoSiLoTiene")}</span><input type="text" name="foco"></label>` });
     if (!v?.n) return;
     const d = O.habilidad({ nombre: v.n, foco: v.foco });
     d.system.aprendida = false;
@@ -232,12 +233,12 @@ export class HojaPeregrino extends HojaBase {
   static #segmento(ev, el) { return HojaPeregrino.#avanza(this.actor, this.item(el)); }
   static async #avanza(actor, i) {
     const s = i.system, meta = s.aprendida ? R.siguienteNivel(s.nivel) : s.nivel;
-    if (!meta || actor.system.pm < 10) return ui.notifications.warn("Hacen falta 10 puntos de mejora.");
+    if (!meta || actor.system.pm < 10) return ui.notifications.warn(tr("peregrinosruina.UI.HacenFalta10PuntosDeMejora"));
     await actor.update({ "system.pm": actor.system.pm - 10 });
     const n = s.segmentos + 1;
     if (n < C.NIVELES[meta].segmentos) return i.update({ "system.segmentos": n });
     await i.update({ "system.segmentos": 0, "system.aprendida": true, "system.nivel": meta });
-    return aviso(actor, i.name, `Ya es ${C.NIVELES[meta].label.toLowerCase()} (+${C.NIVELES[meta].bono}).`, { pag: 47 });
+    return aviso(actor, i.name, tr("peregrinosruina.UI.YaEsPBono", { p: C.NIVELES[meta].label.toLowerCase(), bono: C.NIVELES[meta].bono }), { pag: 47 });
   }
 }
 
@@ -261,9 +262,9 @@ export class HojaCriatura extends HojaBase {
     const a = this.actor, s = a.system;
     return Object.assign(ctx, {
       actor: a, s, fuente: a._source.system, editable: this.isEditable, edicion: this.isEditable && this._edicion, empleado: a.type === "empleado",
-      categoria: C.CATEGORIAS[s.categoria], categorias: C.CATEGORIAS, titulo: C.TITULOS[(s.nivel ?? 0) - 1], tipos: C.TIPOS_DANO, rasgos: { "": "Sin tirada", ...C.RASGOS }, muerto: a.statuses.has("dead"),
+      categoria: C.CATEGORIAS[s.categoria], categorias: C.CATEGORIAS, titulo: C.TITULOS[(s.nivel ?? 0) - 1], tipos: C.TIPOS_DANO, rasgos: { "": tr("peregrinosruina.UI.SinTirada"), ...C.RASGOS }, muerto: a.statuses.has("dead"),
       heridas: Array.from({ length: s.heridas.max }, (_, i) => ({ n: i + 1, viva: i < s.heridas.value })), saludPct: s.salud ? Math.round(s.salud.value / Math.max(1, s.salud.max) * 100) : 0,
-      ataques: (s.ataques ?? []).map((x, i) => ({ ...x, i, tipoLabel: C.TIPOS_DANO[x.tipo], texto: x.arma ? `daño del arma${x.formula ? ` + ${x.formula}` : ""}` : x.formula })), especiales: (s.especiales ?? []).map((x, i) => ({ ...x, i, tira: x.salva || x.dano || C.EFECTO_PODER[x.nombre] })),
+      ataques: (s.ataques ?? []).map((x, i) => ({ ...x, i, tipoLabel: C.TIPOS_DANO[x.tipo], texto: x.arma ? tr("peregrinosruina.UI.DanoDelArmaP", { p: x.formula ? ` + ${x.formula}` : "" }) : x.formula })), especiales: (s.especiales ?? []).map((x, i) => ({ ...x, i, tira: x.salva || x.dano || C.EFECTO_PODER[x.nombre] })),
       estados: this.estadosItem(), condiciones: this.condiciones(), notasHTML: await enriquecer(a, s.notas)
     });
   }
@@ -283,7 +284,7 @@ export class HojaCriatura extends HojaBase {
   }
 
   static #fila(ev, el) {
-    const k = el.dataset.que, nueva = k === "ataques" ? { nombre: "Ataque", formula: "1d10", tipo: "contundente" } : { nombre: "Especial", texto: "" };
+    const k = el.dataset.que, nueva = k === "ataques" ? { nombre: tr("peregrinosruina.UI.Ataque"), formula: "1d10", tipo: "contundente" } : { nombre: tr("peregrinosruina.UI.Especial"), texto: "" };
     return this.actor.update({ [`system.${k}`]: [...this.actor.toObject().system[k], nueva] });
   }
   static #quitarFila(ev, el) { return this.actor.update({ [`system.${el.dataset.que}`]: this.actor.toObject().system[el.dataset.que].filter((_, i) => i !== Number(el.dataset.i)) }); }
@@ -313,10 +314,12 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     const i = this.item, s = i.system;
     const et = x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.label ?? v[0]]));
     return Object.assign(ctx, {
-      item: i, s, fuente: i._source.system, editable: this.isEditable, tipo: C.TIPOS_ITEM[i.type], es: { [i.type]: true }, niveles: et(C.NIVELES), alcances: et(C.ALCANCES), formas: { hablada: "Hablada", escrita: "Escrita" }, clasesEstado: C.CLASES_ESTADO,
-      tipos: Object.entries(C.TIPOS_DANO).map(([k, label]) => ({ k, label, puesto: s.tipos?.[k] })), agilidades: { "-1": "Desventaja", 0: "Sin efecto", 1: "Ventaja" }, rasgosSalva: { "": "Ninguna", ...C.RASGOS },
+      item: i, s, fuente: i._source.system, editable: this.isEditable, tipo: C.TIPOS_ITEM[i.type], es: { [i.type]: true }, niveles: et(C.NIVELES), alcances: et(C.ALCANCES), formas: { hablada: tr("peregrinosruina.UI.Hablada"), escrita: tr("peregrinosruina.UI.Escrita") }, clasesEstado: C.CLASES_ESTADO,
+      tipos: Object.entries(C.TIPOS_DANO).map(([k, label]) => ({ k, label, puesto: s.tipos?.[k] })), agilidades: { "-1": tr("peregrinosruina.UI.Desventaja"), 0: tr("peregrinosruina.UI.SinEfecto"), 1: tr("peregrinosruina.UI.Ventaja") }, rasgosSalva: { "": "Ninguna", ...C.RASGOS },
       mods: s.mods ? Object.entries(MODS).map(([k, label]) => ({ k, label, v: s.mods[k] })) : null, rasgos: i.type === "estado" ? Object.entries(C.RASGOS).map(([k, label]) => ({ k, label, v: s.ventaja[k], d: s.desventaja[k] })) : null,
       descripcionHTML: await enriquecer(i, s.descripcion)
     });
   }
 }
+
+registraDatos({ NUEVO });

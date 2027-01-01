@@ -1,5 +1,5 @@
-<article class="pr-tarjeta pr-dano-tarjeta {{#if herida}}pr-con-herida{{/if}}"><header><h3>{{#if herida}}{{nombre}} recibe una Herida{{else}}{{nombre}}{{/if}}</h3>{{#if origen}}<p>{{origen}}{{#if tipo}}, {{tipo}}{{/if}}</p>{{/if}}</header>
-{{#if (or neto (eq neto 0))}}<div class="pr-golpe"><strong>-{{neto}}</strong><span>de Salud<small>{{total}} de daño{{#if pa}} menos {{pa}} de PA{{/if}}</small></span></div>{{/if}}
+<article class="pr-tarjeta pr-dano-tarjeta {{#if herida}}pr-con-herida{{/if}}"><header><h3>{{#if herida}}{{localize "peregrinosruina.UI.NombreRecibeUnaHerida" nombre=nombre}}{{else}}{{nombre}}{{/if}}</h3>{{#if origen}}<p>{{origen}}{{#if tipo}}, {{tipo}}{{/if}}</p>{{/if}}</header>
+{{#if (or neto (eq neto 0))}}<div class="pr-golpe"><strong>-{{neto}}</strong><span>{{localize "peregrinosruina.UI.DeSalud"}}<small>{{localize "peregrinosruina.UI.TotalDeDano" total=total}}{{#if pa}} {{localize "peregrinosruina.UI.MenosPaDePa" pa=pa}}{{/if}}</small></span></div>{{/if}}
 {{#each notas}}<p>{{this}}</p>{{/each}}
-{{#if heridas}}<p class="pr-motivos">{{#if salud}}Salud {{salud.value}} de {{salud.max}}. {{/if}}Heridas {{heridas.value}} de {{heridas.max}}.</p>{{/if}}
+{{#if heridas}}<p class="pr-motivos">{{#if salud}}{{localize "peregrinosruina.UI.SaludValueDeMax" value=salud.value max=salud.max}} {{/if}}{{localize "peregrinosruina.UI.HeridasValueDeMax" value=heridas.value max=heridas.max}}</p>{{/if}}
 {{> "systems/peregrinosruina/templates/chat-botones.hbs"}}</article>

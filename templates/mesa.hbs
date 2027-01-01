@@ -1,23 +1,23 @@
 <div class="pr-pagina"><div class="pr-cuerpo pr-una">
-  <section class="pr-bloque"><h2>Peregrinos {{#if resonancia}}<span class="pr-acciones pr-secundario">Resonancia: {{resonancia}}</span>{{/if}}</h2>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.Peregrinos"}} {{#if resonancia}}<span class="pr-acciones pr-secundario">{{localize "peregrinosruina.UI.ResonanciaResonancia" resonancia=resonancia}}</span>{{/if}}</h2>
     <ul class="pr-grupo">{{#each grupo}}<li><button type="button" data-action="abrir" data-uuid="{{uuid}}"><img src="{{img}}" alt=""><strong>{{nombre}}</strong></button>
-      <dl><div><dt>Salud</dt><dd>{{s.salud.value}}/{{s.salud.max}}</dd></div><div><dt>Heridas</dt><dd>{{s.heridas.value}}/{{s.heridas.max}}</dd></div><div><dt>PA</dt><dd>{{s.pa.value}}</dd></div><div><dt>Pesar</dt><dd>{{s.pesar.value}}</dd></div><div><dt>Fatiga</dt><dd>{{s.fatiga}}</dd></div>{{#if sangra}}<div class="pr-alerta"><dt>Sangrado</dt><dd>{{sangra}}</dd></div>{{/if}}</dl></li>{{else}}<li class="pr-vacio">Aún no hay peregrinos con dueño. Crea un actor y asígnalo a un jugador.</li>{{/each}}</ul>
+      <dl><div><dt>{{localize "peregrinosruina.UI.Salud"}}</dt><dd>{{s.salud.value}}/{{s.salud.max}}</dd></div><div><dt>{{localize "peregrinosruina.UI.Heridas"}}</dt><dd>{{s.heridas.value}}/{{s.heridas.max}}</dd></div><div><dt>{{localize "peregrinosruina.UI.Pa"}}</dt><dd>{{s.pa.value}}</dd></div><div><dt>{{localize "peregrinosruina.UI.Pesar"}}</dt><dd>{{s.pesar.value}}</dd></div><div><dt>{{localize "peregrinosruina.UI.Fatiga"}}</dt><dd>{{s.fatiga}}</dd></div>{{#if sangra}}<div class="pr-alerta"><dt>{{localize "peregrinosruina.UI.Sangrado"}}</dt><dd>{{sangra}}</dd></div>{{/if}}</dl></li>{{else}}<li class="pr-vacio">{{localize "peregrinosruina.UI.AunNoHayPeregrinosConDueno"}}</li>{{/each}}</ul>
   </section>
-  <section class="pr-bloque"><h2>Pedir una tirada</h2>
-    <div class="pr-campos"><label class="pr-campo"><span>Rasgo</span><select name="rasgo">{{selectOptions rasgos selected=v.rasgo}}</select></label><div class="pr-botonera"><button type="button" class="pr-boton" data-action="pedir">Pedir</button><button type="button" class="pr-boton" data-action="desesperar">Desesperación</button></div></div>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.PedirUnaTirada"}}</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>{{localize "peregrinosruina.UI.Rasgo"}}</span><select name="rasgo">{{selectOptions rasgos selected=v.rasgo}}</select></label><div class="pr-botonera"><button type="button" class="pr-boton" data-action="pedir">{{localize "peregrinosruina.UI.Pedir"}}</button><button type="button" class="pr-boton" data-action="desesperar">{{localize "peregrinosruina.UI.Desesperacion"}}</button></div></div>
   </section>
-  <section class="pr-bloque"><h2>Camino</h2>
-    <div class="pr-campos"><label class="pr-campo"><span>Medio del más lento</span><select name="medio">{{selectOptions medios selected=v.medio}}</select></label><label class="pr-campo"><span>Paso</span><select name="paso">{{selectOptions pasos selected=v.paso}}</select></label></div>
-    <div class="pr-tirada-fila"><p><strong>{{km}} km</strong> al día.</p><button type="button" class="pr-boton" data-action="viajar">Emprender la jornada</button></div>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.Camino"}}</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>{{localize "peregrinosruina.UI.MedioDelMasLento"}}</span><select name="medio">{{selectOptions medios selected=v.medio}}</select></label><label class="pr-campo"><span>{{localize "peregrinosruina.UI.Paso"}}</span><select name="paso">{{selectOptions pasos selected=v.paso}}</select></label></div>
+    <div class="pr-tirada-fila"><p><strong>{{localize "peregrinosruina.UI.KmKm" km=km}}</strong> {{localize "peregrinosruina.UI.AlDia"}}</p><button type="button" class="pr-boton" data-action="viajar">{{localize "peregrinosruina.UI.EmprenderLaJornada"}}</button></div>
   </section>
-  <section class="pr-bloque"><h2>Encuentros</h2>
-    <div class="pr-campos"><label class="pr-campo"><span>¿Dónde?</span><select name="donde">{{selectOptions dondes selected=v.donde}}</select></label><label class="pr-check"><input type="checkbox" name="noche" {{checked v.noche}}> De noche</label><button type="button" class="pr-boton" data-action="hayEncuentro">¿Hay encuentro?</button></div>
-    <div class="pr-campos"><label class="pr-campo"><span>Tipo de lugar</span><select name="lugar">{{selectOptions lugares selected=v.lugar}}</select></label><button type="button" class="pr-boton" data-action="tipoEncuentro">Tirar el tipo</button></div>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.Encuentros"}}</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>{{localize "peregrinosruina.UI.Donde"}}</span><select name="donde">{{selectOptions dondes selected=v.donde}}</select></label><label class="pr-check"><input type="checkbox" name="noche" {{checked v.noche}}> {{localize "peregrinosruina.UI.DeNoche"}}</label><button type="button" class="pr-boton" data-action="hayEncuentro">{{localize "peregrinosruina.UI.HayEncuentro"}}</button></div>
+    <div class="pr-campos"><label class="pr-campo"><span>{{localize "peregrinosruina.UI.TipoDeLugar"}}</span><select name="lugar">{{selectOptions lugares selected=v.lugar}}</select></label><button type="button" class="pr-boton" data-action="tipoEncuentro">{{localize "peregrinosruina.UI.TirarElTipo"}}</button></div>
   </section>
   {{#if gm}}
-  <section class="pr-bloque"><h2>Crear</h2>
-    <div class="pr-campos"><label class="pr-campo"><span>Demonio de nivel</span><select name="nivel">{{selectOptions niveles selected=v.nivel}}</select></label><button type="button" class="pr-boton" data-action="demonio">Crear demonio</button><button type="button" class="pr-boton" data-action="empleado">Crear empleado</button></div>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.Crear"}}</h2>
+    <div class="pr-campos"><label class="pr-campo"><span>{{localize "peregrinosruina.UI.DemonioDeNivel"}}</span><select name="nivel">{{selectOptions niveles selected=v.nivel}}</select></label><button type="button" class="pr-boton" data-action="demonio">{{localize "peregrinosruina.UI.CrearDemonio"}}</button><button type="button" class="pr-boton" data-action="empleado">{{localize "peregrinosruina.UI.CrearEmpleado"}}</button></div>
   </section>
-  <section class="pr-bloque"><h2>Tablas</h2><div class="pr-botonera">{{#each tablas}}<button type="button" class="pr-boton" data-action="tabla" data-tabla="{{this}}">{{this}}</button>{{/each}}</div></section>
+  <section class="pr-bloque"><h2>{{localize "peregrinosruina.UI.Tablas"}}</h2><div class="pr-botonera">{{#each tablas}}<button type="button" class="pr-boton" data-action="tabla" data-tabla="{{this}}">{{this}}</button>{{/each}}</div></section>
   {{/if}}
 </div></div>

@@ -4,6 +4,7 @@ import * as R from "./reglas.mjs";
 import * as O from "./objetos.mjs";
 import { itemVicio } from "./tirada.mjs";
 import { aviso, tira } from "./tarjetas.mjs";
+import { t } from "./i18n.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const FORMULAS = { ...Object.fromEntries(Object.keys(C.ATRIBUTOS).map(k => [k, "3d10 + 10"])), ...Object.fromEntries(Object.keys(C.SALVACIONES).map(k => [k, "2d10 + 10"])) };
@@ -13,7 +14,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super({ ...o, id: `pr-creacion-${actor.id}` }); this.actor = actor; }
 
   static DEFAULT_OPTIONS = {
-    classes: [C.ID, "pr-hoja", "pr-creacion"], tag: "form", window: { title: "Nuevo peregrino", icon: "fa-solid fa-person-walking", resizable: true }, position: { width: 760, height: 820 }, form: { submitOnChange: false, closeOnSubmit: false },
+    classes: [C.ID, "pr-hoja", "pr-creacion"], tag: "form", window: { title: "peregrinosruina.UI.NuevoPeregrino", icon: "fa-solid fa-person-walking", resizable: true }, position: { width: 760, height: 820 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: { todo: Creacion.#todo, repetir: Creacion.#repetir, clase: Creacion.#clase, terminar: Creacion.#terminar }
   };
   static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [""] } };
@@ -74,8 +75,8 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
       e, c, s, clases: Object.entries(C.CLASES).map(([k, x]) => ({ k, label: x.label, icono: C.icono(`clase-${k}`), puesta: k === e.clase })),
       filas: [...fila("atributos", 90), ...fila("salvaciones", 80)], atributos: C.ATRIBUTOS, penaliza: c.penaliza,
       iniciales: c.iniciales.map((op, i) => ({ i, op: Object.fromEntries(op.map(o => [o, o])), valor: e.inicial[i], fija: op.length === 1 })),
-      extras: c.extra.length > 1 ? Object.fromEntries(c.extra.map((x, i) => [i, x.map(([n, k]) => `${k} de ${C.NIVELES[n].label.toLowerCase()}`).join(" y ")])) : null,
-      elegidas: e.elegidas.map((x, i) => ({ ...x, i, nivel: C.NIVELES[x.nivel].label, conFoco: [...C.CON_FOCO, "Pilotar", "Lenguas", "Herrería"].includes(x.nombre), op: Object.fromEntries(C.HABILIDADES.filter(h => h.nivel === x.nivel && (!x.docta || h.docta)).map(h => [h.nombre, h.nombre])) })),
+      extras: c.extra.length > 1 ? Object.fromEntries(c.extra.map((x, i) => [i, x.map(([n, k]) => t("peregrinosruina.UI.KDeP", { k, p: C.NIVELES[n].label.toLowerCase() })).join(" y ")])) : null,
+      elegidas: e.elegidas.map((x, i) => ({ ...x, i, nivel: C.NIVELES[x.nivel].label, conFoco: [...C.CON_FOCO, "Pilotar", "Lenguas", t("peregrinosruina.Datos._.Herreria")].includes(x.nombre), op: Object.fromEntries(C.HABILIDADES.filter(h => h.nivel === x.nivel && (!x.docta || h.docta)).map(h => [h.nombre, h.nombre])) })),
       vicios: Object.fromEntries(C.VICIOS.map((v, i) => [i, v.nombre])), vicio: C.VICIOS[e.vicio],
       oficio, oficioHabs: oficio.habilidades.length > 1 ? Object.fromEntries(oficio.habilidades.map(o => [o, o])) : null, oficioElige: oficio.atributo === "elegir",
       oficioTexto: `+5 a ${oficio.atributo === "elegir" ? C.ATRIBUTOS[e.oficioAtributo] : { ...C.RASGOS, salud: "Salud" }[oficio.atributo]} y ${C.RASGOS[oficio.salvacion]}`,
@@ -111,13 +112,13 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #terminar() {
     const e = this.e, r = this.resultado, actor = this.actor;
     const nombres = e.elegidas.map(x => `${x.nombre}|${x.foco}`);
-    if (new Set(nombres).size < nombres.length) return ui.notifications.warn("Has elegido dos veces la misma habilidad. Cambia una o dale otro foco.");
+    if (new Set(nombres).size < nombres.length) return ui.notifications.warn(t("peregrinosruina.UI.HasElegidoDosVecesLaMisma"));
     const viejos = actor.items.map(i => i.id);
     if (viejos.length) await actor.deleteEmbeddedDocuments("Item", viejos);
     await actor.createEmbeddedDocuments("Item", [...r.habilidades.map(O.habilidad), itemVicio(C.VICIOS[r.vicio]), ...O.objetosDeKit(e.bandido ? "bandido" : e.clase, e.kit)]);
     const deIcono = actor.img.startsWith(C.RUTA) || actor.img.includes("mystery-man");
     await actor.update({ ...(this.nombre ? { name: this.nombre, "prototypeToken.name": this.nombre } : {}), ...(deIcono ? retratoDeClase(e.clase) : {}), system: r.system });
-    await aviso(actor, `${actor.name} emprende el camino`, `${C.CLASES[e.clase].label}. ${r.system.cambio}`, { pag: 3 });
+    await aviso(actor, t("peregrinosruina.UI.NameEmprendeElCamino", { name: actor.name }), `${C.CLASES[e.clase].label}. ${r.system.cambio}`, { pag: 3 });
     return this.close();
   }
 }

@@ -1,4 +1,5 @@
 import * as C from "./config.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 const f = foundry.data.fields;
 const n = (initial = 0, extra = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...extra });
@@ -108,7 +109,7 @@ export const ITEMS = {
   plegaria: objeto(() => ({ ...efecto(), forma: de({ escrita: 1, hablada: 1 }, "hablada"), clave: s(), efecto: s(), longitud: s(), duracion: s() })),
   reliquia: objeto(() => ({ ...efecto(), santo: s(), poder: s(), resonancia: pos(1), cura: s() })),
   santuario: objeto(() => ({ ...efecto(), santo: s(), ritual: s(), bono: pos(0, { max: 10 }), poder: s() })),
-  protesis: objeto(() => ({ calidad: s("Básica"), dano: s(), tipo: s(), efecto: s() })),
+  protesis: objeto(() => ({ calidad: s(tr("peregrinosruina.UI.Basica")), dano: s(), tipo: s(), efecto: s() })),
   poder: objeto(() => ({ efecto: s(), salva: s(), dano: s() })),
   estado: objeto(() => ({
     ...efecto(), clase: de(C.CLASES_ESTADO, "otro"), gravedad: s(), duracion: s(), asaltos: pos(), sangrado: pos(),
@@ -116,3 +117,5 @@ export const ITEMS = {
   }))
 };
 export { MODS };
+
+registraDatos({ MODS });

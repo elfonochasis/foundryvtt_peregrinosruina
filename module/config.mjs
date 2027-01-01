@@ -1,3 +1,4 @@
+import { t as tr, registraDatos, D } from "./i18n.mjs";
 /** Datos de reglas de Peregrinos de la Ruina. Los números entre paréntesis son páginas del manual. */
 export const ID = "peregrinosruina";
 export const RUTA = `systems/${ID}`;
@@ -16,54 +17,54 @@ export const NIVELES = { aprendiz: { label: "Aprendiz", bono: 10, segmentos: 2 }
 
 /** [nombre, nivel, requisitos (basta uno), docta, qué cubre, icono] (12-15) */
 export const HABILIDADES = [
-  ["Matemáticas", "aprendiz", [], 0, "Aritmética para cuentas, inventarios, economía doméstica y pronósticos.", "abacus"],
-  ["Regatear", "aprendiz", [], 0, "Negociar, sobre todo en compras y ventas.", "shaking-hands"],
-  ["Saber local", "aprendiz", [], 0, "Historia, relatos y cuentos de la zona.", "village"],
-  ["Cartografía", "aprendiz", [], 0, "Trazar, interpretar y usar mapas.", "treasure-map"],
-  ["Pilotar", "aprendiz", [], 0, "Conducir o gobernar un vehículo por tierra o por agua. Indica cuál en el foco.", "old-wagon"],
-  ["Cazar y pescar", "aprendiz", [], 0, "Rastros y hábitos de la fauna, y cómo matarla y limpiarla.", "fishing"],
-  ["Agricultura", "aprendiz", [], 0, "Plantar, cuidar y cosechar; nociones de ganadería.", "wheat"],
-  ["Herbología", "aprendiz", [], 0, "Encontrar, recolectar y emplear plantas medicinales.", "herbs-bundle"],
-  ["Primeros auxilios", "aprendiz", [], 0, "Limpiar y tratar heridas, y parar el sangrado.", "bandage-roll"],
-  ["Leer y escribir", "aprendiz", [], 0, "La lengua de la región, leída y escrita.", "quill-ink"],
-  ["Herrería", "aprendiz", [], 0, "Martillo, forja y yunque. El foco indica el tipo de trabajo del metal.", "anvil"],
-  ["Tiro con arco", "aprendiz", [], 0, "Disparar flechas y manejar arcos.", "high-shot"],
-  ["Entrenamiento con armas", "aprendiz", [], 0, "Armas y combate cuerpo a cuerpo.", "sword-clash"],
-  ["Manejar animales", "aprendiz", [], 0, "Hábitos y necesidades de los animales domésticos.", "horse-head"],
-  ["Cortesía", "aprendiz", [], 0, "Sutilezas de la corte y trato con nobles y realeza.", "crown"],
-  ["Manitas", "aprendiz", [], 0, "Engranajes, mecanismos y pequeñas construcciones.", "gears"],
-  ["Soltura", "aprendiz", [], 0, "Destreza, contorsión y maniobras ágiles.", "contortionist"],
-  ["Arte", "aprendiz", [], 0, "Un arte concreto de su historia laboral, indicado en el foco. Sube a oficial y a maestro.", "lyre"],
-  ["Artesanía", "aprendiz", [], 0, "Un oficio manual concreto, indicado en el foco. Sube a oficial y a maestro.", "hammer-nails"],
-  ["Matemáticas avanzadas", "oficial", ["Matemáticas"], 0, "Trigonometría y geometría para problemas complejos.", "compass"],
-  ["Tasar", "oficial", ["Regatear", "Matemáticas"], 0, "Saber lo que valen las cosas y negociar tratos mayores.", "scales"],
-  ["Historia", "oficial", ["Saber local"], 0, "Hechos y gentes de un área mayor.", "scroll-unfurled"],
-  ["Orientación", "oficial", ["Cartografía", "Pilotar"], 0, "Usar mapas y herramientas para ubicarse y elegir rumbo.", "compass"],
-  ["Supervivencia", "oficial", ["Cazar y pescar", "Agricultura"], 0, "Presas, plantas, clima y refugios.", "campfire"],
-  ["Sabiduría antigua", "oficial", ["Herbología"], 0, "Conexiones ocultas del mundo natural y lo sobrenatural.", "sundial"],
-  ["Botica", "oficial", ["Herbología"], 0, "Mezclar químicos y hierbas para crear pociones médicas.", "pestle-mortar"],
-  ["Medicina", "oficial", ["Herbología", "Primeros auxilios"], 0, "Diagnosticar enfermedades y proponer remedios.", "caduceus"],
-  ["Religión", "oficial", ["Leer y escribir"], 0, "Enseñanzas, estructura, dogma y ramas de la Iglesia.", "church"],
-  ["Metalurgia", "oficial", ["Herrería"], 0, "Metales, aleaciones y cómo producirlos.", "metal-bar"],
-  ["Puntería", "oficial", ["Tiro con arco"], 0, "Entrenamiento avanzado con arcos y otras armas a distancia.", "archery-target"],
-  ["Entrenamiento militar", "oficial", ["Entrenamiento con armas", "Tiro con arco"], 0, "Estilos de combate y escaramuzas.", "crossed-swords"],
-  ["Lenguas", "oficial", ["Leer y escribir"], 0, "Leer y hablar una lengua extranjera o antigua, indicada en el foco.", "talk"],
-  ["Diplomacia", "oficial", ["Cortesía"], 0, "Relaciones interpersonales e internacionales.", "discussion"],
-  ["Construcción", "oficial", ["Manitas"], 0, "Proyectos a gran escala: edificios y armas de asedio.", "stone-wall"],
-  ["Bandidaje", "oficial", ["Soltura"], 0, "Robar, atracar y colocar mercancía robada.", "robber-mask"],
-  ["Ingeniería", "maestro", ["Matemáticas avanzadas", "Construcción"], 1, "Materiales, formas de construcción y matemáticas.", "arch-bridge"],
-  ["Gremio de mercaderes", "maestro", ["Tasar"], 0, "Ser miembro de un gremio y conocer sus reglas.", "trade"],
-  ["Historia del mundo", "maestro", ["Historia"], 1, "Pueblos, lugares y eventos del pasado.", "world"],
-  ["Astronomía", "maestro", ["Orientación"], 1, "Estrellas, cuerpos celestes y sus movimientos.", "spyglass"],
-  ["Esoterismo místico", "maestro", ["Sabiduría antigua", "Religión"], 0, "Leer portentos y presagios por la astronomía y otros medios mágicos.", "all-seeing-eye"],
-  ["Alquimia", "maestro", ["Botica", "Metalurgia"], 1, "Propiedades secretas de los materiales y sus combinaciones.", "round-bottom-flask"],
-  ["Cirugía", "maestro", ["Medicina"], 1, "Abrir el cuerpo para arreglar y curar males internos.", "scalpel"],
-  ["Teología", "maestro", ["Religión"], 1, "Historia religiosa, lo divino, los santos y los ángeles.", "holy-symbol"],
-  ["Tácticas de guerra", "maestro", ["Entrenamiento militar"], 0, "Estrategia a gran escala: unidades, posiciones y terreno.", "rally-the-troops"],
-  ["Lenguas antiguas", "maestro", ["Lenguas"], 1, "Una lengua olvidada que ya no se habla.", "stone-tablet"],
-  ["Liderazgo", "maestro", ["Diplomacia"], 0, "Tratar con la gente e inspirarla, de un par de personas a un ejército.", "vertical-banner"],
-  ["Derecho", "maestro", ["Diplomacia"], 1, "Leyes seculares y canónicas, tribunales y gobierno.", "gavel"],
-  ["Mundo criminal", "maestro", ["Diplomacia", "Bandidaje"], 0, "Organizaciones criminales, sus contactos y las artes del latrocinio.", "hooded-assassin"]
+  [D("peregrinosruina.Datos._.Matematicas", "Matemáticas"), "aprendiz", [], 0, D("peregrinosruina.Datos._.AritmeticaParaCuentasInventariosEconomia", "Aritmética para cuentas, inventarios, economía doméstica y pronósticos."), "abacus"],
+  ["Regatear", "aprendiz", [], 0, D("peregrinosruina.Datos._.NegociarSobreTodoEnComprasY", "Negociar, sobre todo en compras y ventas."), "shaking-hands"],
+  [D("peregrinosruina.Datos._.SaberLocal", "Saber local"), "aprendiz", [], 0, D("peregrinosruina.Datos._.HistoriaRelatosYCuentosDeLa", "Historia, relatos y cuentos de la zona."), "village"],
+  [D("peregrinosruina.Datos._.Cartografia", "Cartografía"), "aprendiz", [], 0, D("peregrinosruina.Datos._.TrazarInterpretarYUsarMapas", "Trazar, interpretar y usar mapas."), "treasure-map"],
+  ["Pilotar", "aprendiz", [], 0, D("peregrinosruina.Datos._.ConducirOGobernarUnVehiculoPor", "Conducir o gobernar un vehículo por tierra o por agua. Indica cuál en el foco."), "old-wagon"],
+  [D("peregrinosruina.Datos._.CazarYPescar", "Cazar y pescar"), "aprendiz", [], 0, D("peregrinosruina.Datos._.RastrosYHabitosDeLaFauna", "Rastros y hábitos de la fauna, y cómo matarla y limpiarla."), "fishing"],
+  ["Agricultura", "aprendiz", [], 0, D("peregrinosruina.Datos._.PlantarCuidarYCosecharNocionesDe", "Plantar, cuidar y cosechar; nociones de ganadería."), "wheat"],
+  [D("peregrinosruina.Datos._.Herbologia", "Herbología"), "aprendiz", [], 0, D("peregrinosruina.Datos._.EncontrarRecolectarYEmplearPlantasMedici", "Encontrar, recolectar y emplear plantas medicinales."), "herbs-bundle"],
+  [D("peregrinosruina.Datos._.PrimerosAuxilios", "Primeros auxilios"), "aprendiz", [], 0, D("peregrinosruina.Datos._.LimpiarYTratarHeridasYParar", "Limpiar y tratar heridas, y parar el sangrado."), "bandage-roll"],
+  [D("peregrinosruina.Datos._.LeerYEscribir", "Leer y escribir"), "aprendiz", [], 0, D("peregrinosruina.Datos._.LaLenguaDeLaRegionLeida", "La lengua de la región, leída y escrita."), "quill-ink"],
+  [D("peregrinosruina.Datos._.Herreria", "Herrería"), "aprendiz", [], 0, D("peregrinosruina.Datos._.MartilloForjaYYunqueElFoco", "Martillo, forja y yunque. El foco indica el tipo de trabajo del metal."), "anvil"],
+  [D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco"), "aprendiz", [], 0, D("peregrinosruina.Datos._.DispararFlechasYManejarArcos", "Disparar flechas y manejar arcos."), "high-shot"],
+  [D("peregrinosruina.Datos._.EntrenamientoConArmas", "Entrenamiento con armas"), "aprendiz", [], 0, D("peregrinosruina.Datos._.ArmasYCombateCuerpoACuerpo", "Armas y combate cuerpo a cuerpo."), "sword-clash"],
+  [D("peregrinosruina.Datos._.ManejarAnimales", "Manejar animales"), "aprendiz", [], 0, D("peregrinosruina.Datos._.HabitosYNecesidadesDeLosAnimales", "Hábitos y necesidades de los animales domésticos."), "horse-head"],
+  [D("peregrinosruina.Datos._.Cortesia", "Cortesía"), "aprendiz", [], 0, D("peregrinosruina.Datos._.SutilezasDeLaCorteYTrato", "Sutilezas de la corte y trato con nobles y realeza."), "crown"],
+  ["Manitas", "aprendiz", [], 0, D("peregrinosruina.Datos._.EngranajesMecanismosYPequenasConstruccio", "Engranajes, mecanismos y pequeñas construcciones."), "gears"],
+  ["Soltura", "aprendiz", [], 0, D("peregrinosruina.Datos._.DestrezaContorsionYManiobrasAgiles", "Destreza, contorsión y maniobras ágiles."), "contortionist"],
+  ["Arte", "aprendiz", [], 0, D("peregrinosruina.Datos._.UnArteConcretoDeSuHistoria", "Un arte concreto de su historia laboral, indicado en el foco. Sube a oficial y a maestro."), "lyre"],
+  [D("peregrinosruina.Datos._.Artesania", "Artesanía"), "aprendiz", [], 0, D("peregrinosruina.Datos._.UnOficioManualConcretoIndicadoEn", "Un oficio manual concreto, indicado en el foco. Sube a oficial y a maestro."), "hammer-nails"],
+  [D("peregrinosruina.Datos._.MatematicasAvanzadas", "Matemáticas avanzadas"), "oficial", [D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], 0, D("peregrinosruina.Datos._.TrigonometriaYGeometriaParaProblemasComp", "Trigonometría y geometría para problemas complejos."), "compass"],
+  ["Tasar", "oficial", [D("peregrinosruina.Datos._.Regatear", "Regatear"), D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], 0, D("peregrinosruina.Datos._.SaberLoQueValenLasCosas", "Saber lo que valen las cosas y negociar tratos mayores."), "scales"],
+  ["Historia", "oficial", [D("peregrinosruina.Datos._.SaberLocal", "Saber local")], 0, D("peregrinosruina.Datos._.HechosYGentesDeUnArea", "Hechos y gentes de un área mayor."), "scroll-unfurled"],
+  [D("peregrinosruina.Datos._.Orientacion", "Orientación"), "oficial", [D("peregrinosruina.Datos._.Cartografia", "Cartografía"), D("peregrinosruina.Datos._.Pilotar", "Pilotar")], 0, D("peregrinosruina.Datos._.UsarMapasYHerramientasParaUbicarse", "Usar mapas y herramientas para ubicarse y elegir rumbo."), "compass"],
+  ["Supervivencia", "oficial", [D("peregrinosruina.Datos._.CazarYPescar", "Cazar y pescar"), D("peregrinosruina.Datos._.Agricultura", "Agricultura")], 0, D("peregrinosruina.Datos._.PresasPlantasClimaYRefugios", "Presas, plantas, clima y refugios."), "campfire"],
+  [D("peregrinosruina.Datos._.SabiduriaAntigua", "Sabiduría antigua"), "oficial", [D("peregrinosruina.Datos._.Herbologia", "Herbología")], 0, D("peregrinosruina.Datos._.ConexionesOcultasDelMundoNaturalY", "Conexiones ocultas del mundo natural y lo sobrenatural."), "sundial"],
+  ["Botica", "oficial", [D("peregrinosruina.Datos._.Herbologia", "Herbología")], 0, D("peregrinosruina.Datos._.MezclarQuimicosYHierbasParaCrear", "Mezclar químicos y hierbas para crear pociones médicas."), "pestle-mortar"],
+  ["Medicina", "oficial", [D("peregrinosruina.Datos._.Herbologia", "Herbología"), D("peregrinosruina.Datos._.PrimerosAuxilios", "Primeros auxilios")], 0, D("peregrinosruina.Datos._.DiagnosticarEnfermedadesYProponerRemedio", "Diagnosticar enfermedades y proponer remedios."), "caduceus"],
+  [D("peregrinosruina.Datos._.Religion", "Religión"), "oficial", [D("peregrinosruina.Datos._.LeerYEscribir", "Leer y escribir")], 0, D("peregrinosruina.Datos._.EnsenanzasEstructuraDogmaYRamasDe", "Enseñanzas, estructura, dogma y ramas de la Iglesia."), "church"],
+  ["Metalurgia", "oficial", [D("peregrinosruina.Datos._.Herreria", "Herrería")], 0, D("peregrinosruina.Datos._.MetalesAleacionesYComoProducirlos", "Metales, aleaciones y cómo producirlos."), "metal-bar"],
+  [D("peregrinosruina.Datos._.Punteria", "Puntería"), "oficial", [D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco")], 0, D("peregrinosruina.Datos._.EntrenamientoAvanzadoConArcosYOtras", "Entrenamiento avanzado con arcos y otras armas a distancia."), "archery-target"],
+  [D("peregrinosruina.Datos._.EntrenamientoMilitar", "Entrenamiento militar"), "oficial", [D("peregrinosruina.Datos._.EntrenamientoConArmas", "Entrenamiento con armas"), D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco")], 0, D("peregrinosruina.Datos._.EstilosDeCombateYEscaramuzas", "Estilos de combate y escaramuzas."), "crossed-swords"],
+  ["Lenguas", "oficial", [D("peregrinosruina.Datos._.LeerYEscribir", "Leer y escribir")], 0, D("peregrinosruina.Datos._.LeerYHablarUnaLenguaExtranjera", "Leer y hablar una lengua extranjera o antigua, indicada en el foco."), "talk"],
+  ["Diplomacia", "oficial", [D("peregrinosruina.Datos._.Cortesia", "Cortesía")], 0, D("peregrinosruina.Datos._.RelacionesInterpersonalesEInternacionale", "Relaciones interpersonales e internacionales."), "discussion"],
+  [D("peregrinosruina.Datos._.Construccion", "Construcción"), "oficial", ["Manitas"], 0, D("peregrinosruina.Datos._.ProyectosAGranEscalaEdificiosY", "Proyectos a gran escala: edificios y armas de asedio."), "stone-wall"],
+  ["Bandidaje", "oficial", ["Soltura"], 0, D("peregrinosruina.Datos._.RobarAtracarYColocarMercanciaRobada", "Robar, atracar y colocar mercancía robada."), "robber-mask"],
+  [D("peregrinosruina.Datos._.Ingenieria", "Ingeniería"), "maestro", [D("peregrinosruina.Datos._.MatematicasAvanzadas", "Matemáticas avanzadas"), D("peregrinosruina.Datos._.Construccion", "Construcción")], 1, D("peregrinosruina.Datos._.MaterialesFormasDeConstruccionYMatematic", "Materiales, formas de construcción y matemáticas."), "arch-bridge"],
+  [D("peregrinosruina.Datos._.GremioDeMercaderes", "Gremio de mercaderes"), "maestro", ["Tasar"], 0, D("peregrinosruina.Datos._.SerMiembroDeUnGremioY", "Ser miembro de un gremio y conocer sus reglas."), "trade"],
+  [D("peregrinosruina.Datos._.HistoriaDelMundo", "Historia del mundo"), "maestro", ["Historia"], 1, D("peregrinosruina.Datos._.PueblosLugaresYEventosDelPasado", "Pueblos, lugares y eventos del pasado."), "world"],
+  [D("peregrinosruina.Datos._.Astronomia", "Astronomía"), "maestro", [D("peregrinosruina.Datos._.Orientacion", "Orientación")], 1, D("peregrinosruina.Datos._.EstrellasCuerposCelestesYSusMovimientos", "Estrellas, cuerpos celestes y sus movimientos."), "spyglass"],
+  [D("peregrinosruina.Datos._.EsoterismoMistico", "Esoterismo místico"), "maestro", [D("peregrinosruina.Datos._.SabiduriaAntigua", "Sabiduría antigua"), D("peregrinosruina.Datos._.Religion", "Religión")], 0, D("peregrinosruina.Datos._.LeerPortentosYPresagiosPorLa", "Leer portentos y presagios por la astronomía y otros medios mágicos."), "all-seeing-eye"],
+  ["Alquimia", "maestro", [D("peregrinosruina.Datos._.Botica", "Botica"), D("peregrinosruina.Datos._.Metalurgia", "Metalurgia")], 1, D("peregrinosruina.Datos._.PropiedadesSecretasDeLosMaterialesY", "Propiedades secretas de los materiales y sus combinaciones."), "round-bottom-flask"],
+  [D("peregrinosruina.Datos._.Cirugia", "Cirugía"), "maestro", ["Medicina"], 1, D("peregrinosruina.Datos._.AbrirElCuerpoParaArreglarY", "Abrir el cuerpo para arreglar y curar males internos."), "scalpel"],
+  [D("peregrinosruina.Datos._.Teologia", "Teología"), "maestro", [D("peregrinosruina.Datos._.Religion", "Religión")], 1, D("peregrinosruina.Datos._.HistoriaReligiosaLoDivinoLosSantos", "Historia religiosa, lo divino, los santos y los ángeles."), "holy-symbol"],
+  [D("peregrinosruina.Datos._.TacticasDeGuerra", "Tácticas de guerra"), "maestro", [D("peregrinosruina.Datos._.EntrenamientoMilitar", "Entrenamiento militar")], 0, D("peregrinosruina.Datos._.EstrategiaAGranEscalaUnidadesPosiciones", "Estrategia a gran escala: unidades, posiciones y terreno."), "rally-the-troops"],
+  [D("peregrinosruina.Datos._.LenguasAntiguas", "Lenguas antiguas"), "maestro", ["Lenguas"], 1, D("peregrinosruina.Datos._.UnaLenguaOlvidadaQueYaNo", "Una lengua olvidada que ya no se habla."), "stone-tablet"],
+  ["Liderazgo", "maestro", ["Diplomacia"], 0, D("peregrinosruina.Datos._.TratarConLaGenteEInspirarla", "Tratar con la gente e inspirarla, de un par de personas a un ejército."), "vertical-banner"],
+  ["Derecho", "maestro", ["Diplomacia"], 1, D("peregrinosruina.Datos._.LeyesSecularesYCanonicasTribunalesY", "Leyes seculares y canónicas, tribunales y gobierno."), "gavel"],
+  [D("peregrinosruina.Datos._.MundoCriminal", "Mundo criminal"), "maestro", [D("peregrinosruina.Datos._.Diplomacia", "Diplomacia"), D("peregrinosruina.Datos._.Bandidaje", "Bandidaje")], 0, D("peregrinosruina.Datos._.OrganizacionesCriminalesSusContactosYLas", "Organizaciones criminales, sus contactos y las artes del latrocinio."), "hooded-assassin"]
 ].map(([nombre, nivel, requisitos, docta, texto, glifo]) => ({ nombre, nivel, requisitos, docta: !!docta, texto, glifo }));
 export const habilidad = n => HABILIDADES.find(h => h.nombre === n);
 /** Se puede tener varias veces con focos distintos y subir de nivel (12). */
@@ -90,35 +91,35 @@ export const CLASES = {
 
 /** Vicios (11). `tira`: rasgo que se salva cuando asoma el vicio. */
 export const VICIOS = [
-  ["Lujuria", "Tiras todas las salvaciones con desventaja cuando te tientan en situaciones amatorias.", null],
-  ["Pereza", "Cuando el grupo descansa, salvación de Resolución o decides no hacer nada.", "resolucion"],
-  ["Ira", "No puedes destrabarte de un combate sin una salvación de Resolución.", "resolucion"],
-  ["Blasfemia", "Cuando te desesperas, los compañeros que puedan oírte hacen salvaciones de Fe.", "fe"],
-  ["Soberbia", "Con un fallo crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella.", "resolucion"],
-  ["Envidia", "Cuando un compañero tiene un éxito crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella.", "resolucion"],
-  ["Avaricia", "Cuando gastas dinero o entregas algo de valor, salvación de Resolución o pierdes 1 punto de ella.", "resolucion"],
-  ["Adicción", "Cuando usas drogas o bebes alcohol, salvación de Resolución o te tomas otra dosis.", "resolucion"],
-  ["Gula", "Cuando estás comiendo, salvación de Resolución o consumes una ración extra.", "resolucion"],
-  ["Cobardía", "No puedes trabarte en combate si no pasas una salvación de Resolución.", "resolucion"]
+  ["Lujuria", D("peregrinosruina.Datos._.TirasTodasLasSalvacionesConDesventaja", "Tiras todas las salvaciones con desventaja cuando te tientan en situaciones amatorias."), null],
+  ["Pereza", D("peregrinosruina.Datos._.CuandoElGrupoDescansaSalvacionDe", "Cuando el grupo descansa, salvación de Resolución o decides no hacer nada."), "resolucion"],
+  ["Ira", D("peregrinosruina.Datos._.NoPuedesDestrabarteDeUnCombate", "No puedes destrabarte de un combate sin una salvación de Resolución."), "resolucion"],
+  ["Blasfemia", D("peregrinosruina.Datos._.CuandoTeDesesperasLosCompanerosQue", "Cuando te desesperas, los compañeros que puedan oírte hacen salvaciones de Fe."), "fe"],
+  ["Soberbia", D("peregrinosruina.Datos._.ConUnFalloCriticoEnUna", "Con un fallo crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella."), "resolucion"],
+  ["Envidia", D("peregrinosruina.Datos._.CuandoUnCompaneroTieneUnExito", "Cuando un compañero tiene un éxito crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella."), "resolucion"],
+  ["Avaricia", D("peregrinosruina.Datos._.CuandoGastasDineroOEntregasAlgo", "Cuando gastas dinero o entregas algo de valor, salvación de Resolución o pierdes 1 punto de ella."), "resolucion"],
+  [D("peregrinosruina.Datos._.Adiccion", "Adicción"), D("peregrinosruina.Datos._.CuandoUsasDrogasOBebesAlcohol", "Cuando usas drogas o bebes alcohol, salvación de Resolución o te tomas otra dosis."), "resolucion"],
+  ["Gula", D("peregrinosruina.Datos._.CuandoEstasComiendoSalvacionDeResolucion", "Cuando estás comiendo, salvación de Resolución o consumes una ración extra."), "resolucion"],
+  [D("peregrinosruina.Datos._.Cobardia", "Cobardía"), D("peregrinosruina.Datos._.NoPuedesTrabarteEnCombateSi", "No puedes trabarte en combate si no pasas una salvación de Resolución."), "resolucion"]
 ].map(([nombre, reaccion, tira]) => ({ nombre, reaccion, tira }));
 /** Vicios que restan 1 de Resolución al fallar su salvación. */
 export const VICIO_RESTA = ["Soberbia", "Envidia", "Avaricia"];
 
 const F = "fuerza", A = "agilidad", I = "intelecto", C = "combate", P = "presencia", CU = "cuerpo", M = "miedo", CO = "cordura", R = "resolucion", FE = "fe", S = "salud", X = "elegir";
-const AR = "Artesanía", EA = "Entrenamiento con armas", LE = "Leer y escribir";
+const AR = D("peregrinosruina.Datos._.Artesania", "Artesanía"), EA = D("peregrinosruina.Datos._.EntrenamientoConArmas", "Entrenamiento con armas"), LE = D("peregrinosruina.Datos._.LeerYEscribir", "Leer y escribir");
 /** Oficio previo, 1d100 de 00 a 99 (16-17): [trabajo, habilidades (a elegir una), atributo, salvación, foco] */
 export const OFICIOS = [
-  ["Verdugo", [EA], F, CU], ["Herrero", [AR], F, R], ["Tejedor", [AR], A, CO], ["Cazador", ["Tiro con arco"], A, M], ["Panadero", [AR], S, R], ["Artista", ["Arte"], P, CO], ["Guardia", [EA], C, CU], ["Curtidor", [AR], F, CU], ["Notario", [LE], I, CO], ["Carretero", [AR], A, CU],
-  ["Alfarero", [AR], A, R], ["Caballero", ["Entrenamiento militar"], C, M], ["Barquero", ["Pilotar"], F, M, "agua"], ["Minero", [AR], F, CU], ["Fabricante de armaduras", [AR], F, R], ["Molinero", [AR], F, CU], ["Granjero", ["Agricultura"], S, CO], ["Techador", ["Soltura"], A, M], ["Vidriero", [AR], A, R], ["Carnicero", ["Soltura"], S, CU],
-  ["Comerciante", ["Regatear", "Matemáticas"], P, CO], ["Barbero", ["Primeros auxilios"], A, R], ["Tendero", ["Regatear"], P, R], ["Escudero", ["Cortesía"], A, R], ["Escriba", [LE], I, CO], ["Marinero", ["Pilotar"], F, CU, "agua"], ["Herborista", ["Herbología"], I, CU], ["Armero", ["Herrería"], F, R], ["Zapatero", [AR], A, R], ["Pastor", ["Manejar animales"], F, M],
-  ["Cordelero", [AR], A, CO], ["Abogado", [LE], I, R], ["Vinatero", [AR], I, CU], ["Astrólogo", ["Sabiduría antigua"], I, CO], ["Cervecero", [AR], F, CU], ["Fabricante de arcos", [AR], F, R], ["Boticario", ["Herbología"], I, CO], ["Prestamista", ["Matemáticas"], I, M], ["Intermediario", ["Matemáticas"], P, M], ["Carpintero", [AR], A, CU],
-  ["Pescador", ["Cazar y pescar"], S, M], ["Cantero", [AR], F, CU], ["Fabricante de velas", [AR], A, CU], ["Mayordomo", ["Cortesía"], P, R], ["Médico", ["Medicina"], I, R], ["Sastre", [AR], A, CO], ["Tonelero", [AR], F, CU], ["Orfebre", [AR], A, M], ["Bufón", ["Arte"], A, CO], ["Tintorero", [AR], A, CU],
-  ["Cartógrafo", ["Arte"], A, M], ["Mercenario", [EA], C, M], ["Paje", ["Cortesía"], P, CO], ["Guardabosques", ["Supervivencia"], F, R], ["Soldado", [EA], C, CO], ["Cerrajero", [AR], A, M], ["Posadero", ["Matemáticas"], P, R], ["Contrabandista", ["Bandidaje"], C, CU], ["Actor", ["Arte"], P, CU], ["Poeta", ["Arte"], I, M],
-  ["Malabarista", ["Soltura"], A, CU], ["Acróbata", ["Soltura"], A, M], ["Músico", ["Arte"], A, CO, "música"], ["Entrenador de animales", ["Manejar animales"], P, CU], ["Cantante", ["Arte"], P, M, "cantar"], ["Lutier", ["Arte"], A, CO], ["Abad", ["Religión"], P, FE], ["Halconero", ["Manejar animales"], A, R], ["Mozo de cuadra", ["Manejar animales"], F, CU], ["Anacoreta", ["Religión"], I, CU],
-  ["Cocinero", [AR], F, CU], ["Preboste", ["Matemáticas"], I, CO], ["Dramaturgo", [LE], I, M], ["Fraile", ["Religión"], I, FE], ["Monje", [LE], F, FE], ["Cantor", ["Arte"], P, FE, "cantar"], ["Sacristán", ["Regatear"], I, FE], ["Obispo", ["Religión", "Cortesía"], P, FE], ["Vicario", [LE], P, FE], ["Arquero", ["Tiro con arco"], C, CU],
-  ["Grabador", [LE], A, CO], ["Portaantorchas", ["Saber local"], A, CU], ["Carbonero", ["Saber local"], F, CU], ["Fundidor", ["Manitas"], F, CU], ["Arquitecto", ["Arte"], I, CO], ["Cazador de ratas", ["Soltura"], A, CU], ["Pregonero", ["Saber local"], P, M], ["Conductor de carromato", ["Pilotar"], A, CU, "tierra"], ["Alguacil", [EA], P, M], ["Herrero de reliquias", ["Herrería"], A, R],
-  ["Grabador de reliquias", [AR], A, FE], ["Desarticulador de reliquias", [AR], F, FE], ["Guardia de caravana", [EA, "Tiro con arco"], C, CU], ["Peregrino", ["Saber local"], X, R], ["Quesero", [AR], F, R], ["Inscriptor de oraciones", [AR], I, FE], ["Flagelante", ["Primeros auxilios"], S, FE], ["Sacerdote guerrero", [EA], C, FE], ["Perseguidor de demonios", ["Religión"], I, R], ["Inquisidor", ["Religión"], X, FE]
-].map(([nombre, habilidades, atributo, salvacion, foco], i) => ({ n: i, nombre, habilidades, atributo, salvacion, foco: foco ?? (["Arte", AR, "Herrería"].includes(habilidades[0]) ? nombre.toLowerCase() : "") }));
+  ["Verdugo", [EA], F, CU], ["Herrero", [AR], F, R], ["Tejedor", [AR], A, CO], ["Cazador", [D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco")], A, M], ["Panadero", [AR], S, R], ["Artista", ["Arte"], P, CO], ["Guardia", [EA], C, CU], ["Curtidor", [AR], F, CU], ["Notario", [LE], I, CO], ["Carretero", [AR], A, CU],
+  ["Alfarero", [AR], A, R], ["Caballero", [D("peregrinosruina.Datos._.EntrenamientoMilitar", "Entrenamiento militar")], C, M], ["Barquero", ["Pilotar"], F, M, "agua"], ["Minero", [AR], F, CU], [D("peregrinosruina.Datos._.FabricanteDeArmaduras", "Fabricante de armaduras"), [AR], F, R], ["Molinero", [AR], F, CU], ["Granjero", ["Agricultura"], S, CO], ["Techador", ["Soltura"], A, M], ["Vidriero", [AR], A, R], ["Carnicero", ["Soltura"], S, CU],
+  ["Comerciante", [D("peregrinosruina.Datos._.Regatear", "Regatear"), D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], P, CO], ["Barbero", [D("peregrinosruina.Datos._.PrimerosAuxilios", "Primeros auxilios")], A, R], ["Tendero", ["Regatear"], P, R], ["Escudero", [D("peregrinosruina.Datos._.Cortesia", "Cortesía")], A, R], ["Escriba", [LE], I, CO], ["Marinero", ["Pilotar"], F, CU, "agua"], ["Herborista", [D("peregrinosruina.Datos._.Herbologia", "Herbología")], I, CU], ["Armero", [D("peregrinosruina.Datos._.Herreria", "Herrería")], F, R], ["Zapatero", [AR], A, R], ["Pastor", [D("peregrinosruina.Datos._.ManejarAnimales", "Manejar animales")], F, M],
+  ["Cordelero", [AR], A, CO], ["Abogado", [LE], I, R], ["Vinatero", [AR], I, CU], [D("peregrinosruina.Datos._.Astrologo", "Astrólogo"), [D("peregrinosruina.Datos._.SabiduriaAntigua", "Sabiduría antigua")], I, CO], ["Cervecero", [AR], F, CU], [D("peregrinosruina.Datos._.FabricanteDeArcos", "Fabricante de arcos"), [AR], F, R], ["Boticario", [D("peregrinosruina.Datos._.Herbologia", "Herbología")], I, CO], ["Prestamista", [D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], I, M], ["Intermediario", [D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], P, M], ["Carpintero", [AR], A, CU],
+  ["Pescador", [D("peregrinosruina.Datos._.CazarYPescar", "Cazar y pescar")], S, M], ["Cantero", [AR], F, CU], [D("peregrinosruina.Datos._.FabricanteDeVelas", "Fabricante de velas"), [AR], A, CU], ["Mayordomo", [D("peregrinosruina.Datos._.Cortesia", "Cortesía")], P, R], [D("peregrinosruina.Datos._.Medico", "Médico"), ["Medicina"], I, R], ["Sastre", [AR], A, CO], ["Tonelero", [AR], F, CU], ["Orfebre", [AR], A, M], [D("peregrinosruina.Datos._.Bufon", "Bufón"), ["Arte"], A, CO], ["Tintorero", [AR], A, CU],
+  [D("peregrinosruina.Datos._.Cartografo", "Cartógrafo"), ["Arte"], A, M], ["Mercenario", [EA], C, M], ["Paje", [D("peregrinosruina.Datos._.Cortesia", "Cortesía")], P, CO], ["Guardabosques", ["Supervivencia"], F, R], ["Soldado", [EA], C, CO], ["Cerrajero", [AR], A, M], ["Posadero", [D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], P, R], ["Contrabandista", ["Bandidaje"], C, CU], ["Actor", ["Arte"], P, CU], ["Poeta", ["Arte"], I, M],
+  ["Malabarista", ["Soltura"], A, CU], [D("peregrinosruina.Datos._.Acrobata", "Acróbata"), ["Soltura"], A, M], [D("peregrinosruina.Datos._.Musico", "Músico"), ["Arte"], A, CO, D("peregrinosruina.Datos._.Musica", "música")], [D("peregrinosruina.Datos._.EntrenadorDeAnimales", "Entrenador de animales"), [D("peregrinosruina.Datos._.ManejarAnimales", "Manejar animales")], P, CU], ["Cantante", ["Arte"], P, M, "cantar"], ["Lutier", ["Arte"], A, CO], ["Abad", [D("peregrinosruina.Datos._.Religion", "Religión")], P, FE], ["Halconero", [D("peregrinosruina.Datos._.ManejarAnimales", "Manejar animales")], A, R], [D("peregrinosruina.Datos._.MozoDeCuadra", "Mozo de cuadra"), [D("peregrinosruina.Datos._.ManejarAnimales", "Manejar animales")], F, CU], ["Anacoreta", [D("peregrinosruina.Datos._.Religion", "Religión")], I, CU],
+  ["Cocinero", [AR], F, CU], ["Preboste", [D("peregrinosruina.Datos._.Matematicas", "Matemáticas")], I, CO], ["Dramaturgo", [LE], I, M], ["Fraile", [D("peregrinosruina.Datos._.Religion", "Religión")], I, FE], ["Monje", [LE], F, FE], ["Cantor", ["Arte"], P, FE, "cantar"], [D("peregrinosruina.Datos._.Sacristan", "Sacristán"), ["Regatear"], I, FE], ["Obispo", [D("peregrinosruina.Datos._.Religion", "Religión"), D("peregrinosruina.Datos._.Cortesia", "Cortesía")], P, FE], ["Vicario", [LE], P, FE], ["Arquero", [D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco")], C, CU],
+  ["Grabador", [LE], A, CO], ["Portaantorchas", [D("peregrinosruina.Datos._.SaberLocal", "Saber local")], A, CU], ["Carbonero", [D("peregrinosruina.Datos._.SaberLocal", "Saber local")], F, CU], ["Fundidor", ["Manitas"], F, CU], ["Arquitecto", ["Arte"], I, CO], [D("peregrinosruina.Datos._.CazadorDeRatas", "Cazador de ratas"), ["Soltura"], A, CU], ["Pregonero", [D("peregrinosruina.Datos._.SaberLocal", "Saber local")], P, M], [D("peregrinosruina.Datos._.ConductorDeCarromato", "Conductor de carromato"), ["Pilotar"], A, CU, "tierra"], ["Alguacil", [EA], P, M], [D("peregrinosruina.Datos._.HerreroDeReliquias", "Herrero de reliquias"), [D("peregrinosruina.Datos._.Herreria", "Herrería")], A, R],
+  [D("peregrinosruina.Datos._.GrabadorDeReliquias", "Grabador de reliquias"), [AR], A, FE], [D("peregrinosruina.Datos._.DesarticuladorDeReliquias", "Desarticulador de reliquias"), [AR], F, FE], [D("peregrinosruina.Datos._.GuardiaDeCaravana", "Guardia de caravana"), [EA, D("peregrinosruina.Datos._.TiroConArco", "Tiro con arco")], C, CU], ["Peregrino", [D("peregrinosruina.Datos._.SaberLocal", "Saber local")], X, R], ["Quesero", [AR], F, R], [D("peregrinosruina.Datos._.InscriptorDeOraciones", "Inscriptor de oraciones"), [AR], I, FE], ["Flagelante", [D("peregrinosruina.Datos._.PrimerosAuxilios", "Primeros auxilios")], S, FE], [D("peregrinosruina.Datos._.SacerdoteGuerrero", "Sacerdote guerrero"), [EA], C, FE], [D("peregrinosruina.Datos._.PerseguidorDeDemonios", "Perseguidor de demonios"), [D("peregrinosruina.Datos._.Religion", "Religión")], I, R], ["Inquisidor", [D("peregrinosruina.Datos._.Religion", "Religión")], X, FE]
+].map(([nombre, habilidades, atributo, salvacion, foco], i) => ({ n: i, nombre, habilidades, atributo, salvacion, foco: foco ?? (["Arte", AR, tr("peregrinosruina.Datos._.Herreria")].includes(habilidades[0]) ? nombre.toLowerCase() : "") }));
 
 /** Trasfondo, 1d20 (18). */
 export const TRASFONDOS = [
@@ -148,41 +149,41 @@ export const TRASFONDOS = [
 const a = (n, dano, como) => ({ a: n, dano, como }), p = (n, pa) => ({ p: n, pa }), o = (n, cantidad = 1) => ({ o: n, cantidad });
 export const KITS = {
   guerrero: [
-    [a("Espada (cortante)"), p("Escudo", 1), p("Armadura de cuero", 3), o("Odre (agua)"), o("Mirrosh")],
-    [a("Arco largo"), p("Armadura de cuero", 3), o("Vendas", 3), a("Daga"), o("Mochila")],
-    [a("Lanza"), a("Honda"), p("Cota de malla", 5), o("Capa encerada"), o("Libro andrajoso")],
-    [a("Hacha de batalla"), p("Cota de malla", 5), o("Capa encerada"), o("Antorcha", 2), o("Anillo de plata")],
-    [a("Maza"), p("Armadura de cuero", 3), p("Escudo", 1), o("Relicario (sencillo)")]],
+    [a(D("peregrinosruina.Datos._.EspadaCortante", "Espada (cortante)")), p("Escudo", 1), p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), o(D("peregrinosruina.Datos._.OdreAgua", "Odre (agua)")), o("Mirrosh")],
+    [a(D("peregrinosruina.Datos._.ArcoLargo", "Arco largo")), p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), o("Vendas", 3), a("Daga"), o("Mochila")],
+    [a("Lanza"), a("Honda"), p(D("peregrinosruina.Datos._.CotaDeMalla", "Cota de malla"), 5), o(D("peregrinosruina.Datos._.CapaEncerada", "Capa encerada")), o(D("peregrinosruina.Datos._.LibroAndrajoso", "Libro andrajoso"))],
+    [a(D("peregrinosruina.Datos._.HachaDeBatalla", "Hacha de batalla")), p(D("peregrinosruina.Datos._.CotaDeMalla", "Cota de malla"), 5), o(D("peregrinosruina.Datos._.CapaEncerada", "Capa encerada")), o("Antorcha", 2), o(D("peregrinosruina.Datos._.AnilloDePlata", "Anillo de plata"))],
+    [a("Maza"), p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), p("Escudo", 1), o(D("peregrinosruina.Datos._.RelicarioSencillo", "Relicario (sencillo)"))]],
   mercader: [
-    [p("Chaleco de calidad", 1), o("Carrillo de mano"), o("Gorra de cuero", 4), o("Guantes de cuero", 5)],
-    [p("Ropa de lino", 1), o("Burro"), o("Mochila"), o("Gancho metálico decorativo", 14)],
-    [p("Armadura de cuero", 3), o("Carro"), o("Burro"), o("Urna de barro grande", 4), o("Cofre pequeño")],
-    [p("Ropa de viaje", 1), o("Estatuilla de santo de hueso", 11), o("Mochila"), o("Saco")],
-    [p("Túnicas", 1), o("Flauta de madera"), a("Bastón"), o("Vasija de cobre", 8), o("Mochila")]],
+    [p(D("peregrinosruina.Datos._.ChalecoDeCalidad", "Chaleco de calidad"), 1), o(D("peregrinosruina.Datos._.CarrilloDeMano", "Carrillo de mano")), o(D("peregrinosruina.Datos._.GorraDeCuero", "Gorra de cuero"), 4), o(D("peregrinosruina.Datos._.GuantesDeCuero", "Guantes de cuero"), 5)],
+    [p(D("peregrinosruina.Datos._.RopaDeLino", "Ropa de lino"), 1), o("Burro"), o("Mochila"), o(D("peregrinosruina.Datos._.GanchoMetalicoDecorativo", "Gancho metálico decorativo"), 14)],
+    [p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), o("Carro"), o("Burro"), o(D("peregrinosruina.Datos._.UrnaDeBarroGrande", "Urna de barro grande"), 4), o(D("peregrinosruina.Datos._.CofrePequeno", "Cofre pequeño"))],
+    [p(D("peregrinosruina.Datos._.RopaDeViaje", "Ropa de viaje"), 1), o(D("peregrinosruina.Datos._.EstatuillaDeSantoDeHueso", "Estatuilla de santo de hueso"), 11), o("Mochila"), o("Saco")],
+    [p(D("peregrinosruina.Datos._.Tunicas", "Túnicas"), 1), o(D("peregrinosruina.Datos._.FlautaDeMadera", "Flauta de madera")), a(D("peregrinosruina.Datos._.Baston", "Bastón")), o(D("peregrinosruina.Datos._.VasijaDeCobre", "Vasija de cobre"), 8), o("Mochila")]],
   erudito: [
-    [p("Túnica de calidad", 1), o("Lupa"), o("Cuaderno de bocetos"), o("Lápiz")],
-    [p("Túnica de viaje", 1), o("Balanza y pesas"), o("Libro de poemas")],
-    [p("Ropa raída", 1), o("Esfera armilar"), o("Telescopio")],
-    [p("Ropa de lana", 1), o("Catalejo"), o("Pergaminos en blanco"), o("Vela", 3)],
-    [p("Ropa bonita", 1), o("Cuadrante"), o("Tinta y pluma"), o("Cuaderno")]],
+    [p(D("peregrinosruina.Datos._.TunicaDeCalidad", "Túnica de calidad"), 1), o("Lupa"), o(D("peregrinosruina.Datos._.CuadernoDeBocetos", "Cuaderno de bocetos")), o(D("peregrinosruina.Datos._.Lapiz", "Lápiz"))],
+    [p(D("peregrinosruina.Datos._.TunicaDeViaje", "Túnica de viaje"), 1), o(D("peregrinosruina.Datos._.BalanzaYPesas", "Balanza y pesas")), o(D("peregrinosruina.Datos._.LibroDePoemas", "Libro de poemas"))],
+    [p(D("peregrinosruina.Datos._.RopaRaida", "Ropa raída"), 1), o(D("peregrinosruina.Datos._.EsferaArmilar", "Esfera armilar")), o("Telescopio")],
+    [p(D("peregrinosruina.Datos._.RopaDeLana", "Ropa de lana"), 1), o("Catalejo"), o(D("peregrinosruina.Datos._.PergaminosEnBlanco", "Pergaminos en blanco")), o("Vela", 3)],
+    [p(D("peregrinosruina.Datos._.RopaBonita", "Ropa bonita"), 1), o("Cuadrante"), o(D("peregrinosruina.Datos._.TintaYPluma", "Tinta y pluma")), o("Cuaderno")]],
   clerigo: [
-    [p("Túnica de viaje", 1), o("Agua bendita"), o("Relicario (sencillo)")],
-    [p("Vestimentas", 1), o("Libro de destierro"), o("Incienso purificador", 3)],
-    [p("Hábito", 1), o("Burro"), a("Bastón"), o("Filosueño"), o("Incensario (sencillo)")],
-    [p("Vestimentas", 1), o("Incensario (sencillo)"), a("Bastón"), o("Mirrosh")],
-    [p("Túnicas de calidad", 1), o("Libro de cánticos"), o("Incienso ceremonial", 3)]],
+    [p(D("peregrinosruina.Datos._.TunicaDeViaje", "Túnica de viaje"), 1), o(D("peregrinosruina.Datos._.AguaBendita", "Agua bendita")), o(D("peregrinosruina.Datos._.RelicarioSencillo", "Relicario (sencillo)"))],
+    [p("Vestimentas", 1), o(D("peregrinosruina.Datos._.LibroDeDestierro", "Libro de destierro")), o(D("peregrinosruina.Datos._.InciensoPurificador", "Incienso purificador"), 3)],
+    [p(D("peregrinosruina.Datos._.Habito", "Hábito"), 1), o("Burro"), a(D("peregrinosruina.Datos._.Baston", "Bastón")), o(D("peregrinosruina.Datos._.Filosueno", "Filosueño")), o(D("peregrinosruina.Datos._.IncensarioSencillo", "Incensario (sencillo)"))],
+    [p("Vestimentas", 1), o(D("peregrinosruina.Datos._.IncensarioSencillo", "Incensario (sencillo)")), a(D("peregrinosruina.Datos._.Baston", "Bastón")), o("Mirrosh")],
+    [p(D("peregrinosruina.Datos._.TunicasDeCalidad", "Túnicas de calidad"), 1), o(D("peregrinosruina.Datos._.LibroDeCanticos", "Libro de cánticos")), o(D("peregrinosruina.Datos._.InciensoCeremonial", "Incienso ceremonial"), 3)]],
   campesino: [
-    [o("Vasija de encurtidos", 2), o("Cuerda (15 m)"), p("Túnica de cáñamo", 1), a("Látigo")],
-    [o("Patatas (3 kg)"), p("Delantal de cuero", 3), a("Pala", "1d5", "Garrote"), o("Yesca y pedernal")],
-    [o("Nabos (2 kg)"), a("Pala", "1d5", "Garrote"), p("Ropa tosca", 1), a("Daga")],
-    [o("Rueda de queso (5 kg)"), p("Chaleco de lana", 2), a("Azada", "1d10", "Garrote")],
-    [o("Salchicha seca", 10), a("Bastón"), p("Ropa de lana", 1)]],
+    [o(D("peregrinosruina.Datos._.VasijaDeEncurtidos", "Vasija de encurtidos"), 2), o(D("peregrinosruina.Datos._.Cuerda15M", "Cuerda (15 m)")), p(D("peregrinosruina.Datos._.TunicaDeCanamo", "Túnica de cáñamo"), 1), a(D("peregrinosruina.Datos._.Latigo", "Látigo"))],
+    [o(D("peregrinosruina.Datos._.Patatas3Kg", "Patatas (3 kg)")), p(D("peregrinosruina.Datos._.DelantalDeCuero", "Delantal de cuero"), 3), a("Pala", "1d5", "Garrote"), o(D("peregrinosruina.Datos._.YescaYPedernal", "Yesca y pedernal"))],
+    [o(D("peregrinosruina.Datos._.Nabos2Kg", "Nabos (2 kg)")), a("Pala", "1d5", "Garrote"), p(D("peregrinosruina.Datos._.RopaTosca", "Ropa tosca"), 1), a("Daga")],
+    [o(D("peregrinosruina.Datos._.RuedaDeQueso5Kg", "Rueda de queso (5 kg)")), p(D("peregrinosruina.Datos._.ChalecoDeLana", "Chaleco de lana"), 2), a("Azada", "1d10", "Garrote")],
+    [o(D("peregrinosruina.Datos._.SalchichaSeca", "Salchicha seca"), 10), a(D("peregrinosruina.Datos._.Baston", "Bastón")), p(D("peregrinosruina.Datos._.RopaDeLana", "Ropa de lana"), 1)]],
   bandido: [
-    [p("Armadura de cuero", 3), o("Ganzúas"), a("Ballesta"), o("Polvo de carbón")],
-    [p("Armadura de cuero", 3), o("Gancho de escalada"), o("Cuerda (15 m)"), a("Daga")],
-    [p("Cota de malla", 5), o("Herramientas de ladrón"), o("Saco", 3), a("Daga"), a("Garrote")],
-    [p("Ropa negra", 1), o("Kit de disfraz"), a("Espada (cortante)"), o("Túnica de sacerdote")],
-    [p("Ropa negra", 1), o("Lima de metal"), a("Palanca", "1d5", "Garrote"), o("Kit de trampas")]]
+    [p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), o(D("peregrinosruina.Datos._.Ganzuas", "Ganzúas")), a("Ballesta"), o(D("peregrinosruina.Datos._.PolvoDeCarbon", "Polvo de carbón"))],
+    [p(D("peregrinosruina.Datos._.ArmaduraDeCuero", "Armadura de cuero"), 3), o(D("peregrinosruina.Datos._.GanchoDeEscalada", "Gancho de escalada")), o(D("peregrinosruina.Datos._.Cuerda15M", "Cuerda (15 m)")), a("Daga")],
+    [p(D("peregrinosruina.Datos._.CotaDeMalla", "Cota de malla"), 5), o(D("peregrinosruina.Datos._.HerramientasDeLadron", "Herramientas de ladrón")), o("Saco", 3), a("Daga"), a("Garrote")],
+    [p(D("peregrinosruina.Datos._.RopaNegra", "Ropa negra"), 1), o(D("peregrinosruina.Datos._.KitDeDisfraz", "Kit de disfraz")), a(D("peregrinosruina.Datos._.EspadaCortante", "Espada (cortante)")), o(D("peregrinosruina.Datos._.TunicaDeSacerdote", "Túnica de sacerdote"))],
+    [p(D("peregrinosruina.Datos._.RopaNegra", "Ropa negra"), 1), o(D("peregrinosruina.Datos._.LimaDeMetal", "Lima de metal")), a("Palanca", "1d5", "Garrote"), o(D("peregrinosruina.Datos._.KitDeTrampas", "Kit de trampas"))]]
 };
 
 export const TIPOS_DANO = { contundente: "Contundente", cortante: "Cortante", perforante: "Perforante", fuego: "Fuego y explosivos", masivo: "Masivo" };
@@ -214,11 +215,11 @@ export const ARMAS = [
 /** Tabla de Heridas y críticos (31). d: desventaja en esos rasgos; s: sangrado; p: Pesar; f: fuego. */
 const h = (t, x = {}) => ({ t, ...x });
 export const HERIDAS = {
-  contundente: [h("Derribado.", { e: "derribado" }), h("Sin aliento: (D) a las acciones hasta pasar una salvación de Cuerpo.", { d: TODAS }), h("Moratones: (D) al usar esa extremidad 1d5 días."), h("Dedo(s) roto(s)."), h("Mano o pie roto."), h("Extremidad rota."), h("Contusión: (D) en tiradas mentales.", { d: MENTALES }), h("Costillas rotas y órganos dañados."), h("Hemorragia interna."), h("Fractura de columna o cráneo.")],
-  cortante: [h("La sangre resbala: se te caen los objetos de las manos."), h("Cegado por la sangre: (D) en combate hasta limpiarse.", { d: ["combate"] }), h("Laceración: sangrado (1).", { s: 1 }), h("Laceración: sangrado (2).", { s: 2 }), h("Laceración: sangrado (2).", { s: 2 }), h("Mano o pie cercenado: sangrado (3).", { s: 3 }), h("Laceración y fractura: sangrado (4).", { s: 4 }), h("Extremidad cercenada: sangrado (5).", { s: 5 }), h("Laceración arterial: sangrado (6).", { s: 6 }), h("Laceración en pecho o cabeza.")],
-  perforante: [h("Derribado.", { e: "derribado" }), h("Punción: sangrado (1).", { s: 1 }), h("Punción: sangrado (2).", { s: 2 }), h("Punción en el ojo: sangrado (2).", { s: 2 }), h("Punción: sangrado (3) y fragmentos.", { s: 3 }), h("Punción sucia: sangrado (3) e infección.", { s: 3, e: "infectado" }), h("Punción y extremidad fracturada: sangrado (4).", { s: 4 }), h("Punción profunda y costillas rotas: sangrado (5).", { s: 5 }), h("Punción pulmonar: sangrado (6).", { s: 6 }), h("Punción en corazón o cráneo.")],
-  fuego: [h("Derribado.", { e: "derribado" }), h("Quemadura de 1.er grado: +1 Pesar.", { p: 1 }), h("Quemadura de 2.º grado: +2 Pesar.", { p: 2 }), h("Quemadura de 2.º grado en extremidad: (D) al usarla 1d5 días."), h("Quemadura de 3.er grado del 25 %: (D) a las tiradas de Cuerpo y Agilidad hasta curarte.", { d: ["cuerpo", "agilidad"] }), h("Quemadura de 3.er grado del 50 %: (D) a las acciones físicas hasta curarte.", { d: FISICAS }), h("Quemadura de 3.er grado del 75 %: (D) a las acciones físicas hasta curarte.", { d: FISICAS }), h("En llamas: 2d10.", { f: "2d10" }), h("En llamas: 3d10.", { f: "3d10" }), h("Quemaduras de 3.er grado en el 100 %.")],
-  masivo: [h("Náuseas: (D) en la siguiente acción.", { d: TODAS }), h("Esguince: (D) al usar esa extremidad 1d5+2 días."), h("Dedo roto y sangrado (2).", { s: 2 }), h("Extremidad rota y sangrado (3).", { s: 3 }), h("Extremidad rota y sangrado (4).", { s: 4 }), h("Daño interno: sangrado (5).", { s: 5 }), h("Extremidad cercenada: sangrado (6).", { s: 6 }), h("Empalamiento: sangrado (7).", { s: 7 }), h("Evisceración: sangrado (8).", { s: 8 }), h("Daño corporal masivo: ¡muerto!", { e: "dead" })]
+  contundente: [h("Derribado.", { e: "derribado" }), h(D("peregrinosruina.Datos._.SinAlientoDALasAcciones", "Sin aliento: (D) a las acciones hasta pasar una salvación de Cuerpo."), { d: TODAS }), h(D("peregrinosruina.Datos._.MoratonesDAlUsarEsaExtremidad", "Moratones: (D) al usar esa extremidad 1d5 días.")), h("Dedo(s) roto(s)."), h(D("peregrinosruina.Datos._.ManoOPieRoto", "Mano o pie roto.")), h(D("peregrinosruina.Datos._.ExtremidadRota", "Extremidad rota.")), h(D("peregrinosruina.Datos._.ContusionDEnTiradasMentales", "Contusión: (D) en tiradas mentales."), { d: MENTALES }), h(D("peregrinosruina.Datos._.CostillasRotasYOrganosDanados", "Costillas rotas y órganos dañados.")), h(D("peregrinosruina.Datos._.HemorragiaInterna", "Hemorragia interna.")), h(D("peregrinosruina.Datos._.FracturaDeColumnaOCraneo", "Fractura de columna o cráneo."))],
+  cortante: [h(D("peregrinosruina.Datos._.LaSangreResbalaSeTeCaen", "La sangre resbala: se te caen los objetos de las manos.")), h(D("peregrinosruina.Datos._.CegadoPorLaSangreDEn", "Cegado por la sangre: (D) en combate hasta limpiarse."), { d: ["combate"] }), h(D("peregrinosruina.Datos._.LaceracionSangrado1", "Laceración: sangrado (1)."), { s: 1 }), h(D("peregrinosruina.Datos._.LaceracionSangrado2", "Laceración: sangrado (2)."), { s: 2 }), h(D("peregrinosruina.Datos._.LaceracionSangrado2", "Laceración: sangrado (2)."), { s: 2 }), h(D("peregrinosruina.Datos._.ManoOPieCercenadoSangrado3", "Mano o pie cercenado: sangrado (3)."), { s: 3 }), h(D("peregrinosruina.Datos._.LaceracionYFracturaSangrado4", "Laceración y fractura: sangrado (4)."), { s: 4 }), h(D("peregrinosruina.Datos._.ExtremidadCercenadaSangrado5", "Extremidad cercenada: sangrado (5)."), { s: 5 }), h(D("peregrinosruina.Datos._.LaceracionArterialSangrado6", "Laceración arterial: sangrado (6)."), { s: 6 }), h(D("peregrinosruina.Datos._.LaceracionEnPechoOCabeza", "Laceración en pecho o cabeza."))],
+  perforante: [h("Derribado.", { e: "derribado" }), h(D("peregrinosruina.Datos._.PuncionSangrado1", "Punción: sangrado (1)."), { s: 1 }), h(D("peregrinosruina.Datos._.PuncionSangrado2", "Punción: sangrado (2)."), { s: 2 }), h(D("peregrinosruina.Datos._.PuncionEnElOjoSangrado2", "Punción en el ojo: sangrado (2)."), { s: 2 }), h(D("peregrinosruina.Datos._.PuncionSangrado3YFragmentos", "Punción: sangrado (3) y fragmentos."), { s: 3 }), h(D("peregrinosruina.Datos._.PuncionSuciaSangrado3EInfeccion", "Punción sucia: sangrado (3) e infección."), { s: 3, e: "infectado" }), h(D("peregrinosruina.Datos._.PuncionYExtremidadFracturadaSangrado4", "Punción y extremidad fracturada: sangrado (4)."), { s: 4 }), h(D("peregrinosruina.Datos._.PuncionProfundaYCostillasRotasSangrado", "Punción profunda y costillas rotas: sangrado (5)."), { s: 5 }), h(D("peregrinosruina.Datos._.PuncionPulmonarSangrado6", "Punción pulmonar: sangrado (6)."), { s: 6 }), h(D("peregrinosruina.Datos._.PuncionEnCorazonOCraneo", "Punción en corazón o cráneo."))],
+  fuego: [h("Derribado.", { e: "derribado" }), h(D("peregrinosruina.Datos._.QuemaduraDe1ErGrado1", "Quemadura de 1.er grado: +1 Pesar."), { p: 1 }), h(D("peregrinosruina.Datos._.QuemaduraDe2Grado2Pesar", "Quemadura de 2.º grado: +2 Pesar."), { p: 2 }), h(D("peregrinosruina.Datos._.QuemaduraDe2GradoEnExtremidad", "Quemadura de 2.º grado en extremidad: (D) al usarla 1d5 días.")), h(D("peregrinosruina.Datos._.QuemaduraDe3ErGradoDel", "Quemadura de 3.er grado del 25 %: (D) a las tiradas de Cuerpo y Agilidad hasta curarte."), { d: ["cuerpo", "agilidad"] }), h(D("peregrinosruina.Datos._.QuemaduraDe3ErGradoDel2", "Quemadura de 3.er grado del 50 %: (D) a las acciones físicas hasta curarte."), { d: FISICAS }), h(D("peregrinosruina.Datos._.QuemaduraDe3ErGradoDel3", "Quemadura de 3.er grado del 75 %: (D) a las acciones físicas hasta curarte."), { d: FISICAS }), h(D("peregrinosruina.Datos._.EnLlamas2d10", "En llamas: 2d10."), { f: "2d10" }), h(D("peregrinosruina.Datos._.EnLlamas3d10", "En llamas: 3d10."), { f: "3d10" }), h(D("peregrinosruina.Datos._.QuemadurasDe3ErGradoEn", "Quemaduras de 3.er grado en el 100 %."))],
+  masivo: [h(D("peregrinosruina.Datos._.NauseasDEnLaSiguienteAccion", "Náuseas: (D) en la siguiente acción."), { d: TODAS }), h(D("peregrinosruina.Datos._.EsguinceDAlUsarEsaExtremidad", "Esguince: (D) al usar esa extremidad 1d5+2 días.")), h(D("peregrinosruina.Datos._.DedoRotoYSangrado2", "Dedo roto y sangrado (2)."), { s: 2 }), h(D("peregrinosruina.Datos._.ExtremidadRotaYSangrado3", "Extremidad rota y sangrado (3)."), { s: 3 }), h(D("peregrinosruina.Datos._.ExtremidadRotaYSangrado4", "Extremidad rota y sangrado (4)."), { s: 4 }), h(D("peregrinosruina.Datos._.DanoInternoSangrado5", "Daño interno: sangrado (5)."), { s: 5 }), h(D("peregrinosruina.Datos._.ExtremidadCercenadaSangrado6", "Extremidad cercenada: sangrado (6)."), { s: 6 }), h(D("peregrinosruina.Datos._.EmpalamientoSangrado7", "Empalamiento: sangrado (7)."), { s: 7 }), h(D("peregrinosruina.Datos._.EvisceracionSangrado8", "Evisceración: sangrado (8)."), { s: 8 }), h(D("peregrinosruina.Datos._.DanoCorporalMasivoMuerto", "Daño corporal masivo: ¡muerto!"), { e: "dead" })]
 };
 /** La celda «Menor» abarca del 2 al 4 y «Mayor», del 5 al 7. */
 export const GRAVEDAD = ["N/A", "Menor", "Menor", "Menor", "Mayor", "Mayor", "Mayor", "Letal", "Letal", "Mortal"];
@@ -315,23 +316,23 @@ export const DISTANCIA_BOCA = ["1,5 km", "8 km", "16 km", "24 km", "40 km", "56 
 
 /** Poderes demoníacos (66-67): [nombre, efecto, salvación, daño, glifo] */
 export const PODERES = [
-  ["Adormecer", "Salvación de Cuerpo o pierdes 1d10 de Agilidad. Objetivo adicional por cada nivel impar.", "cuerpo", "", "knocked-out-stars"],
-  ["Azote", "Látigo, cola o tentáculo. Tirada de Agilidad o dejas caer el arma o escudo (brazo) o te derriba (pierna).", "agilidad", "", "tentacle-strike"],
-  ["Bola de fuego", "2d10 de daño a todos los que estén a tiro de piedra. Salvación de Cuerpo o prendes en llamas.", "cuerpo", "2d10", "fireball"],
-  ["Congelar", "1d10 de daño, la mitad con una salvación de Cuerpo. +1d5 por nivel del demonio y objetivo adicional por cada nivel impar.", "cuerpo", "1d10", "frozen-body"],
-  ["Grito", "A adyacentes y a tiro de piedra: 1d10 de daño, la mitad con una salvación de Miedo, y +1d5 de Pesar.", "miedo", "1d10", "screaming"],
-  ["Enjambre", "Moscas, arañas o escarabajos: 1d5 de daño por asalto y (D) a Combate y Agilidad. Objetivo adicional por cada nivel impar.", "", "1d5", "fly"],
-  ["Envolver", "1d5 de daño a PA y Salud por asalto (+1d5 por nivel). Tirada de Fuerza para escapar. Objetivo adicional por cada nivel impar.", "fuerza", "1d5", "octopus"],
-  ["Estigmatizar", "Salvación de Fe o pierdes 1d10 de Presencia. Objetivo adicional por cada nivel impar.", "fe", "", "iron-mask"],
-  ["Fundir", "Contra metales: pierdes 1d5 de PA o el daño de un arma se reduce en 1d5. Objetivo adicional por cada nivel impar.", "", "", "melting-metal"],
-  ["Herir", "Toque que absorbe la vitalidad. Salvación de Fe o recibes una Herida (1d5+2 en la tabla).", "fe", "", "life-tap"],
-  ["Hervir", "1d10 de daño, la mitad con una salvación de Cuerpo. Objetivo adicional por cada nivel impar.", "cuerpo", "1d10", "cauldron"],
-  ["Llamas", "Chorro por manos, boca u ojos: 2d5 de daño. Uno adicional por cada nivel impar.", "", "2d5", "dragon-breath"],
-  ["Marchitar", "Salvación de Resolución o recibes 1d5 de daño y pierdes 1d10 de Fuerza. Objetivo adicional por cada nivel impar.", "resolucion", "1d5", "dead-wood"],
-  ["Mentiras", "Tirada de Intelecto o les das crédito. Tira 1d10: con 1-5 te marchas, con 6-10 atacas a los aliados.", "intelecto", "", "snake-tongue"],
-  ["Pesadilla", "Salvación de Cordura o te pierdes 2d10 minutos en una pesadilla: solo gritas, lloras o pides clemencia.", "cordura", "", "evil-moon"],
-  ["Ráfaga", "Ola de aire caliente: 1d5 de daño (+1d5 por nivel) y tirada de Agilidad o te derriba un asalto.", "agilidad", "1d5", "wind-slap"],
-  ["Tragar", "1d5 de daño. Salvación de Resolución para actuar tragado; 1d10 de daño cada asalto hasta salir.", "resolucion", "1d5", "swallow"]
+  ["Adormecer", D("peregrinosruina.Datos._.SalvacionDeCuerpoOPierdes1d10", "Salvación de Cuerpo o pierdes 1d10 de Agilidad. Objetivo adicional por cada nivel impar."), "cuerpo", "", "knocked-out-stars"],
+  ["Azote", D("peregrinosruina.Datos._.LatigoColaOTentaculoTiradaDe", "Látigo, cola o tentáculo. Tirada de Agilidad o dejas caer el arma o escudo (brazo) o te derriba (pierna)."), "agilidad", "", "tentacle-strike"],
+  [D("peregrinosruina.Datos._.BolaDeFuego", "Bola de fuego"), D("peregrinosruina.Datos._.N2d10DeDanoATodosLos", "2d10 de daño a todos los que estén a tiro de piedra. Salvación de Cuerpo o prendes en llamas."), "cuerpo", "2d10", "fireball"],
+  ["Congelar", D("peregrinosruina.Datos._.N1d10DeDanoLaMitadCon", "1d10 de daño, la mitad con una salvación de Cuerpo. +1d5 por nivel del demonio y objetivo adicional por cada nivel impar."), "cuerpo", "1d10", "frozen-body"],
+  ["Grito", D("peregrinosruina.Datos._.AAdyacentesYATiroDe", "A adyacentes y a tiro de piedra: 1d10 de daño, la mitad con una salvación de Miedo, y +1d5 de Pesar."), "miedo", "1d10", "screaming"],
+  ["Enjambre", D("peregrinosruina.Datos._.MoscasAranasOEscarabajos1d5De", "Moscas, arañas o escarabajos: 1d5 de daño por asalto y (D) a Combate y Agilidad. Objetivo adicional por cada nivel impar."), "", "1d5", "fly"],
+  ["Envolver", D("peregrinosruina.Datos._.N1d5DeDanoAPaY", "1d5 de daño a PA y Salud por asalto (+1d5 por nivel). Tirada de Fuerza para escapar. Objetivo adicional por cada nivel impar."), "fuerza", "1d5", "octopus"],
+  ["Estigmatizar", D("peregrinosruina.Datos._.SalvacionDeFeOPierdes1d10", "Salvación de Fe o pierdes 1d10 de Presencia. Objetivo adicional por cada nivel impar."), "fe", "", "iron-mask"],
+  ["Fundir", D("peregrinosruina.Datos._.ContraMetalesPierdes1d5DePa", "Contra metales: pierdes 1d5 de PA o el daño de un arma se reduce en 1d5. Objetivo adicional por cada nivel impar."), "", "", "melting-metal"],
+  ["Herir", D("peregrinosruina.Datos._.ToqueQueAbsorbeLaVitalidadSalvacion", "Toque que absorbe la vitalidad. Salvación de Fe o recibes una Herida (1d5+2 en la tabla)."), "fe", "", "life-tap"],
+  ["Hervir", D("peregrinosruina.Datos._.N1d10DeDanoLaMitadCon2", "1d10 de daño, la mitad con una salvación de Cuerpo. Objetivo adicional por cada nivel impar."), "cuerpo", "1d10", "cauldron"],
+  ["Llamas", D("peregrinosruina.Datos._.ChorroPorManosBocaUOjos", "Chorro por manos, boca u ojos: 2d5 de daño. Uno adicional por cada nivel impar."), "", "2d5", "dragon-breath"],
+  ["Marchitar", D("peregrinosruina.Datos._.SalvacionDeResolucionORecibes1d5", "Salvación de Resolución o recibes 1d5 de daño y pierdes 1d10 de Fuerza. Objetivo adicional por cada nivel impar."), "resolucion", "1d5", "dead-wood"],
+  ["Mentiras", D("peregrinosruina.Datos._.TiradaDeIntelectoOLesDas", "Tirada de Intelecto o les das crédito. Tira 1d10: con 1-5 te marchas, con 6-10 atacas a los aliados."), "intelecto", "", "snake-tongue"],
+  ["Pesadilla", D("peregrinosruina.Datos._.SalvacionDeCorduraOTePierdes", "Salvación de Cordura o te pierdes 2d10 minutos en una pesadilla: solo gritas, lloras o pides clemencia."), "cordura", "", "evil-moon"],
+  [D("peregrinosruina.Datos._.Rafaga", "Ráfaga"), D("peregrinosruina.Datos._.OlaDeAireCaliente1d5De", "Ola de aire caliente: 1d5 de daño (+1d5 por nivel) y tirada de Agilidad o te derriba un asalto."), "agilidad", "1d5", "wind-slap"],
+  ["Tragar", D("peregrinosruina.Datos._.N1d5DeDanoSalvacionDeResolucion", "1d5 de daño. Salvación de Resolución para actuar tragado; 1d10 de daño cada asalto hasta salir."), "resolucion", "1d5", "swallow"]
 ].map(([nombre, efecto, salva, dano, glifo]) => ({ nombre, efecto, salva, dano, glifo }));
 
 /** Ataques del demonio durante un exorcismo, 1d5 (48). */
@@ -392,3 +393,5 @@ export const ESCRITAS = [
   { n: "Protección", k: "proteccion", c: 200, e: "+1 a PA a menos que la cinta sea destruida.", mods: { pa: 1 } }, { n: "Reliquia", k: "reliquia", c: "Gratis", e: "Contiene los poderes de la reliquia por la que se intercambió." },
   { n: "Salud", k: "salud", c: 250, e: "Ventaja en una tirada de enfermedad." }, { n: "Sagrado", k: "sagrado", c: 50, e: "Permite infligir daño a un demonio." }
 ];
+
+registraDatos({ ATRIBUTOS, SALVACIONES, ALTERABLES, NIVELES, HABILIDADES, CON_FOCO, CLASES, VICIOS, VICIO_RESTA, OFICIOS, TRASFONDOS, KITS, TIPOS_DANO, ALCANCES, ARMAS, HERIDAS, GRAVEDAD, DESESPERACION, ESTADOS, VIAJE, PASOS, COMPLICACIONES, ENCUENTROS, ENFERMEDAD, TITULOS, PODERES, ATAQUE_EXORCISMO, EMPLEADOS, SANTOS, RITUALES, BONOS_SANTUARIO, ANGELES, LOCALIZACION, CLASES_ESTADO, CATEGORIAS, TIPOS_ITEM, EFECTO_PODER, HABLADAS, ESCRITAS });

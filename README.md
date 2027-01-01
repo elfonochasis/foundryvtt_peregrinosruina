@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_peregrinosruina/releases/latest/downl
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_peregrinosruina/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Una página con desplazamiento vertical. Salud, Heridas, Protección, Pesar y fatiga siguen a la vista al bajar. La danza de la muerte de la *Crónica de Núremberg* entra en la cabecera con cada Herida, y se apaga una vela. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -77,6 +79,10 @@ El sistema no reparte ilustraciones ni las aventuras. Si tienes el PDF, en **Con
 - **Kit de bandido 3:** pone «Cota de malla (1d5)»; se usa PA 5.
 - **Ángel de la Ira:** el manual no da su perfil, así que puede invocarse pero no está en el bestiario.
 - **Salud sin indicar:** en gharra, vhuche, rata gigante, el Demonio y los hombres de la Orden figura 1, con una nota.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_peregrinosruina/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 
