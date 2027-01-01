@@ -149,7 +149,7 @@ export class HojaPeregrino extends HojaBase {
       return { k, label: C.FIJAS[k], ...r, total: s.total[k], signo, v: signo > 0, d: signo < 0, motivos: f.map(x => `${x.signo > 0 ? "(V)" : "(D)"} ${x.motivo}`).join(" · "), g, mejora: mejora && (s.mejoras[k] ?? 0) < 5 && r.base + r.clase + r.otro < (g === "atributos" ? 90 : 80) };
     };
     const sig = C.PROGRESO[s.nivel]?.[0] ?? null;
-    const heridas = Array.from({ length: s.heridas.max }, (_, i) => ({ n: i + 1, viva: i < s.heridas.value }));
+    const heridas = Array.from({ length: Math.min(200, s.heridas.max) }, (_, i) => ({ n: i + 1, viva: i < s.heridas.value }));
     const equipo = de("equipo");
     const grandes = de("arma").filter(i => i.system.equipada).length + de("armadura").filter(i => i.system.equipada && i.system.pa.max > 1).length;
     return Object.assign(ctx, {
@@ -162,7 +162,7 @@ export class HojaPeregrino extends HojaBase {
       fatiga: Array.from({ length: 7 }, (_, i) => ({ n: i + 1, puesta: i < s.fatiga, t: i < 6 ? C.FATIGA[i].map(etiqueta).join(" y ") : tr("peregrinosruina.UI.ExhaustoTodo") })),
       armas: de("arma").map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system, dano: i.system.dano + (i.system.lanzada ? ` / ${i.system.lanzada}` : ""), tipos: Object.keys(i.system.tipos).filter(t => i.system.tipos[t]).map(t => C.TIPOS_DANO[t]).join(" o "), alcance: i.system.alcance.min === i.system.alcance.max ? C.ALCANCES[i.system.alcance.min][0] : `${C.ALCANCES[i.system.alcance.min][0]} a ${C.ALCANCES[i.system.alcance.max][0].replace("A tiro", "tiro").toLowerCase()}` })),
       armaduras: de("armadura").map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system })),
-      habilidades: de("habilidad").map(i => { const n = i.system, tope = C.NIVELES[n.aprendida ? R.siguienteNivel(n.nivel) ?? "maestro" : n.nivel].segmentos; const sube = !n.aprendida || (C.CON_FOCO.includes(i.name) && R.siguienteNivel(n.nivel)); return { id: i.id, nombre: i.name, img: i.img, s: n, bono: i.bono, nivel: C.NIVELES[n.nivel].label, pips: sube && (!n.aprendida || n.segmentos || mejora) ? Array.from({ length: tope }, (_, j) => j < n.segmentos) : null, puede: sube && s.pm >= 10 && this.isEditable }; }).sort((x, y) => y.s.aprendida - x.s.aprendida || y.bono - x.bono || x.nombre.localeCompare(y.nombre, "es")),
+      habilidades: de("habilidad").map(i => { const n = i.system, tope = C.NIVELES[n.aprendida ? R.siguienteNivel(n.nivel) ?? "maestro" : n.nivel].segmentos; const sube = !n.aprendida || (C.CON_FOCO.includes(i.name) && R.siguienteNivel(n.nivel)); return { id: i.id, nombre: i.name, img: i.img, s: n, bono: i.bono, nivel: C.NIVELES[n.nivel].label, pips: sube && (!n.aprendida || n.segmentos || mejora) ? Array.from({ length: Math.min(200, tope) }, (_, j) => j < n.segmentos) : null, puede: sube && s.pm >= 10 && this.isEditable }; }).sort((x, y) => y.s.aprendida - x.s.aprendida || y.bono - x.bono || x.nombre.localeCompare(y.nombre, "es")),
       equipo: equipo.map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system })), protesis: de("protesis").map(i => ({ id: i.id, nombre: i.name, img: i.img, s: i.system })),
       sacro: ["plegaria", "reliquia", "santuario", "tatuaje"].flatMap(t => de(t).map(i => ({ id: i.id, nombre: i.name, img: i.img, tipo: t === "plegaria" ? (i.system.forma === "hablada" ? "Plegaria hablada" : "Plegaria escrita") : C.TIPOS_ITEM[t], s: i.system, texto: i.system.efecto || i.system.poder || i.system.ritual, recitar: t === "plegaria" && i.system.forma === "hablada", conmuta: !(t === "plegaria" && i.system.forma === "hablada") }))),
       vicios: de("vicio").map(i => ({ id: i.id, nombre: i.name, img: i.img, reaccion: i.system.reaccion })), estados: this.estadosItem(), condiciones: this.condiciones(),
@@ -266,7 +266,7 @@ export class HojaCriatura extends HojaBase {
     return Object.assign(ctx, {
       actor: a, s, fuente: a._source.system, editable: this.isEditable, edicion: this.isEditable && this._edicion, empleado: a.type === "empleado",
       categoria: C.CATEGORIAS[s.categoria], categorias: C.CATEGORIAS, titulo: C.TITULOS[(s.nivel ?? 0) - 1], tipos: C.TIPOS_DANO, rasgos: { "": tr("peregrinosruina.UI.SinTirada"), ...C.RASGOS }, muerto: a.statuses.has("dead"),
-      heridas: Array.from({ length: s.heridas.max }, (_, i) => ({ n: i + 1, viva: i < s.heridas.value })), saludPct: s.salud ? Math.round(s.salud.value / Math.max(1, s.salud.max) * 100) : 0,
+      heridas: Array.from({ length: Math.min(200, s.heridas.max) }, (_, i) => ({ n: i + 1, viva: i < s.heridas.value })), saludPct: s.salud ? Math.round(s.salud.value / Math.max(1, s.salud.max) * 100) : 0,
       ataques: (s.ataques ?? []).map((x, i) => ({ ...x, i, tipoLabel: C.TIPOS_DANO[x.tipo], texto: x.arma ? tr("peregrinosruina.UI.DanoDelArmaP", { p: x.formula ? ` + ${x.formula}` : "" }) : x.formula })), especiales: (s.especiales ?? []).map((x, i) => ({ ...x, i, tira: x.salva || x.dano || C.EFECTO_PODER[x.nombre] })),
       estados: this.estadosItem(), condiciones: this.condiciones(), notasHTML: await enriquecer(a, s.notas)
     });
