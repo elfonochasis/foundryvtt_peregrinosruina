@@ -4,6 +4,7 @@
  */
 import { CLASES, ID, RUTA } from "./config.mjs";
 import { pregunta } from "./tarjetas.mjs";
+import { t, registraDatos } from "./i18n.mjs";
 
 const CARPETA = `${ID}-laminas`;
 const PAGINAS = 136;
@@ -18,7 +19,7 @@ export const DIARIOS = [
 ];
 const Archivos = () => foundry.applications.apps.FilePicker.implementation;
 const lienzo = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
-const webp = (c, nombre, q = 0.86) => new Promise((r, no) => c.toBlob(b => (b ? r(new File([b], nombre, { type: "image/webp" })) : no(new Error(`No se pudo crear ${nombre}.`))), "image/webp", q));
+const webp = (c, nombre, q = 0.86) => new Promise((r, no) => c.toBlob(b => (b ? r(new File([b], nombre, { type: "image/webp" })) : no(new Error(t("peregrinosruina.UI.NoSePudoCrearNombre", { nombre })))), "image/webp", q));
 const dos = n => String(n).padStart(3, "0");
 
 /** Pinta páginas del PDF. `pasos`: función que recibe `pagina(n, escala)` → canvas. Devuelve false si no es el manual. */
@@ -58,24 +59,24 @@ export async function montarMapa(pagina) {
 
 export async function importarManual() {
   const v = await pregunta({
-    titulo: "Importar de tu manual", ok: "Importar", icono: "fa-solid fa-book-open", ancho: 460,
-    contenido: `<p>Elige tu PDF del juego básico de Peregrinos de la Ruina. Todo se recorta en este ordenador y se guarda en tu carpeta de datos.</p><label class="pr-campo"><span>Archivo PDF</span><input type="file" name="pdf" accept="application/pdf"></label>
-      <label class="pr-check"><input type="checkbox" name="laminas" checked> Láminas de las cinco clases, para los retratos</label><label class="pr-check"><input type="checkbox" name="mapa" checked> Mapa del mundo, como escena</label><label class="pr-check"><input type="checkbox" name="aventuras" checked> Las nueve aventuras, como diarios para el Maestresala</label><label class="pr-check"><input type="checkbox" name="reglas"> Reglas y bestiario, como diarios</label>`
+    titulo: t("peregrinosruina.UI.ImportarDeTuManual"), ok: "Importar", icono: "fa-solid fa-book-open", ancho: 460,
+    contenido: `<p>${t("peregrinosruina.UI.EligeTuPdfDelJuegoBasico")}</p><label class="pr-campo"><span>${t("peregrinosruina.UI.ArchivoPdf")}</span><input type="file" name="pdf" accept="application/pdf"></label>
+      <label class="pr-check"><input type="checkbox" name="laminas" checked> ${t("peregrinosruina.UI.LaminasDeLasCincoClasesPara")}</label><label class="pr-check"><input type="checkbox" name="mapa" checked> ${t("peregrinosruina.UI.MapaDelMundoComoEscena")}</label><label class="pr-check"><input type="checkbox" name="aventuras" checked> ${t("peregrinosruina.UI.LasNueveAventurasComoDiariosPara")}</label><label class="pr-check"><input type="checkbox" name="reglas"> ${t("peregrinosruina.UI.ReglasYBestiarioComoDiarios")}</label>`
   });
   if (!(v?.pdf instanceof File) || !v.pdf.size) return;
   const FP = Archivos();
   await FP.createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
-  const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`); return r.path; };
+  const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(t("peregrinosruina.UI.NoSePudoGuardarNameComprueba", { name: f.name })); return r.path; };
   const diarios = DIARIOS.filter(([t]) => (t.startsWith("Aventura") ? v.aventuras : v.reglas));
   const total = (v.laminas ? 5 : 0) + (v.mapa ? 2 : 0) + diarios.reduce((s, [, a, b]) => s + b - a + 1, 0);
   let n = 0;
-  const barra = ui.notifications.info("Abriendo el manual", { progress: true });
+  const barra = ui.notifications.info(t("peregrinosruina.UI.AbriendoElManual"), { progress: true });
   const paso = message => barra.update?.({ pct: Math.min(1, ++n / Math.max(1, total)), message });
   try {
     const vale = await conPDF(v.pdf, async pagina => {
       if (v.laminas) {
         const hechas = [];
-        await recortarLaminas(pagina, async (ficheros, nombre) => { for (const f of ficheros) await sube(f); hechas.push(nombre); paso("Láminas"); });
+        await recortarLaminas(pagina, async (ficheros, nombre) => { for (const f of ficheros) await sube(f); hechas.push(nombre); paso(t("peregrinosruina.UI.Laminas")); });
         await game.settings.set(ID, "laminas", hechas);
         for (const a of game.actors.filter(x => x.type === "peregrino" && x._source.img.startsWith(RUTA))) await a.update({ img: `${CARPETA}/clase-${a.system.clase}.webp`, "prototypeToken.texture.src": `${CARPETA}/clase-${a.system.clase}-cara.webp` });
       }
@@ -83,17 +84,17 @@ export async function importarManual() {
         const c = await montarMapa(pagina); paso("Mapa"); paso("Mapa");
         const src = await sube(await webp(c, "mapa.webp"));
         // v14 guarda el fondo en los niveles de la escena; v13, en la propia escena.
-        const fondo = foundry.documents.BaseLevel ? { levels: [{ _id: "defaultLevel0000", name: "Mapa", background: { src } }] } : { background: { src } };
-        await Scene.implementation.create({ name: "Mapa del mundo", width: c.width, height: c.height, padding: 0, grid: { type: 0 }, tokenVision: false, fog: { exploration: false }, ...fondo });
+        const fondo = foundry.documents.BaseLevel ? { levels: [{ _id: "defaultLevel0000", name: t("peregrinosruina.UI.Mapa"), background: { src } }] } : { background: { src } };
+        await Scene.implementation.create({ name: t("peregrinosruina.UI.MapaDelMundo"), width: c.width, height: c.height, padding: 0, grid: { type: 0 }, tokenVision: false, fog: { exploration: false }, ...fondo });
       }
       for (const [titulo, a, b, secreto] of diarios) {
         const pages = [];
-        for (let p = a; p <= b; p++) { const src = await sube(await webp(await pagina(p, 2.2), `pag-${dos(p)}.webp`, 0.8)); pages.push({ name: `Página ${p - 2}`, type: "image", src, title: { show: false }, sort: p * 1000 }); paso(titulo); }
+        for (let p = a; p <= b; p++) { const src = await sube(await webp(await pagina(p, 2.2), `pag-${dos(p)}.webp`, 0.8)); pages.push({ name: t("peregrinosruina.UI.PaginaP", { p: p - 2 }), type: "image", src, title: { show: false }, sort: p * 1000 }); paso(titulo); }
         await JournalEntry.implementation.create({ name: titulo, pages, ownership: { default: secreto ? 0 : 2 } });
       }
     });
-    if (!vale) return ui.notifications.warn(`${v.pdf.name} no parece el manual: se esperaban ${PAGINAS} páginas.`);
-    ui.notifications.info("Manual importado.");
+    if (!vale) return ui.notifications.warn(t("peregrinosruina.UI.NameNoPareceElManualSe", { name: v.pdf.name, PAGINAS }));
+    ui.notifications.info(t("peregrinosruina.UI.ManualImportado"));
   } catch (err) { console.error("Peregrinos de la Ruina |", err); ui.notifications.error(err.message); }
   finally { ui.notifications.remove?.(barra); }
 }
@@ -105,3 +106,5 @@ export async function buscarLaminas() {
   const ya = Object.keys(CLASES).map(k => `clase-${k}`).filter(n => b?.files.some(f => f.endsWith(`/${n}.webp`)));
   if (ya.length) await game.settings.set(ID, "laminas", ya);
 }
+
+registraDatos({ DIARIOS });

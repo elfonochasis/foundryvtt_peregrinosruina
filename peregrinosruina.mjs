@@ -12,9 +12,10 @@ import { abrirMesa, refrescarMesa } from "./module/mesa.mjs";
 import { buscarLaminas, importarManual } from "./module/laminas.mjs";
 import { miPersonaje } from "./module/tarjetas.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { t as tr, D } from "./module/i18n.mjs";
 
 const { ID, RUTA } = C;
-registrarSoporte({ id: ID, tipo: "system", titulo: "Peregrinos de la Ruina", repo: "https://github.com/elfonochasis/foundryvtt_peregrinosruina" });
+registrarSoporte({ id: ID, tipo: "system", titulo: D("peregrinosruina.Datos._.PeregrinosDeLaRuina", "Peregrinos de la Ruina"), repo: "https://github.com/elfonochasis/foundryvtt_peregrinosruina" });
 
 Hooks.once("init", () => {
   game.peregrinosruina = { config: C, tirar, atacar, recitar, usar, descansar, abrirMesa, crear: a => new Creacion(a).render({ force: true }), macro };
@@ -37,17 +38,17 @@ Hooks.once("init", () => {
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   const hoja = (doc, clase, types, label) => DocumentSheetConfig.registerSheet(doc, ID, clase, { types, makeDefault: true, label });
-  hoja(Actor, HojaPeregrino, ["peregrino"], "Peregrinos: peregrino");
-  hoja(Actor, HojaCriatura, ["criatura", "empleado"], "Peregrinos: criatura y empleado");
-  hoja(Item, HojaObjeto, Object.keys(ITEMS), "Peregrinos: objeto");
+  hoja(Actor, HojaPeregrino, ["peregrino"], tr("peregrinosruina.UI.PeregrinosPeregrino"));
+  hoja(Actor, HojaCriatura, ["criatura", "empleado"], tr("peregrinosruina.UI.PeregrinosCriaturaYEmpleado"));
+  hoja(Item, HojaObjeto, Object.keys(ITEMS), tr("peregrinosruina.UI.PeregrinosObjeto"));
 
   const ajuste = (clave, name, hint) => game.settings.register(ID, clave, { scope: "world", config: true, type: Boolean, default: true, name, hint });
-  ajuste("danoAutomatico", "Aplicar el daño a criaturas y empleados", "Cuando un ataque acierta a una ficha marcada, el daño se aplica solo y se puede deshacer desde el chat. Los peregrinos siempre deciden cómo encajar el golpe.");
-  ajuste("sangradoAutomatico", "Aplicar sangrado y fuego cada asalto", "Al empezar cada asalto de combate, quien sangra o arde pierde Salud.");
+  ajuste("danoAutomatico", tr("peregrinosruina.UI.AplicarElDanoACriaturasY"), tr("peregrinosruina.UI.CuandoUnAtaqueAciertaAUna"));
+  ajuste("sangradoAutomatico", tr("peregrinosruina.UI.AplicarSangradoYFuegoCadaAsalto"), tr("peregrinosruina.UI.AlEmpezarCadaAsaltoDeCombate"));
   game.settings.register(ID, "laminas", { scope: "world", config: false, type: Array, default: [] });
   game.settings.registerMenu(ID, "importarManual", {
-    name: "Importar de tu manual", label: "Elegir PDF", icon: "fa-solid fa-book-open", restricted: true,
-    hint: "Saca de tu propio PDF las láminas de las clases, el mapa y las aventuras. El sistema no incluye ninguna ilustración ni las aventuras.",
+    name: tr("peregrinosruina.UI.ImportarDeTuManual"), label: tr("peregrinosruina.UI.ElegirPdf"), icon: "fa-solid fa-book-open", restricted: true,
+    hint: tr("peregrinosruina.UI.SacaDeTuPropioPdfLas"),
     type: class extends foundry.applications.api.ApplicationV2 { async render() { importarManual(); return this; } }
   });
   return foundry.applications.handlebars.loadTemplates(["parte-estados", "chat-botones"].map(t => `${RUTA}/templates/${t}.hbs`));
@@ -65,16 +66,16 @@ for (const h of ["updateActor", "createItem", "updateItem", "deleteItem", "creat
 Hooks.on("getSceneControlButtons", controles => {
   const tokens = controles.tokens;
   if (!tokens?.tools) return;
-  tokens.tools.peregrinosMesa = { name: "peregrinosMesa", title: "Mesa del Maestresala", icon: "fa-solid fa-book-skull", order: 90, button: true, visible: game.user.isGM, onChange: () => abrirMesa() };
-  tokens.tools.peregrinosDescanso = { name: "peregrinosDescanso", title: "Descansar", icon: "fa-solid fa-fire", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : ui.notifications.warn("Selecciona la ficha de tu personaje."); } };
+  tokens.tools.peregrinosMesa = { name: "peregrinosMesa", title: tr("peregrinosruina.UI.MesaDelMaestresala"), icon: "fa-solid fa-book-skull", order: 90, button: true, visible: game.user.isGM, onChange: () => abrirMesa() };
+  tokens.tools.peregrinosDescanso = { name: "peregrinosDescanso", title: tr("peregrinosruina.UI.Descansar"), icon: "fa-solid fa-fire", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje")); } };
 });
 
 /** Usa un objeto desde la barra de macros. */
 function macro(tipo, nombre) {
   const actor = miPersonaje();
-  if (!actor) return ui.notifications.warn("Selecciona la ficha de tu personaje.");
+  if (!actor) return ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje"));
   const item = actor.items.find(i => i.type === tipo && i.name === nombre);
-  if (!item) return ui.notifications.warn(`${actor.name} no tiene «${nombre}».`);
+  if (!item) return ui.notifications.warn(tr("peregrinosruina.UI.NameNoTieneNombre", { name: actor.name, nombre }));
   if (tipo === "arma") return atacar(actor, item);
   if (tipo === "habilidad") return tirar(actor, HojaPeregrino.atributoDe(actor, item), { habilidad: item });
   if (tipo === "plegaria" && item.system.forma === "hablada") return recitar(actor, item);

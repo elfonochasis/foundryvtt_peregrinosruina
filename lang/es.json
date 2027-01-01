@@ -1,6 +1,2103 @@
 {
   "TYPES": {
-    "Actor": { "peregrino": "Peregrino", "criatura": "Criatura", "empleado": "Empleado" },
-    "Item": { "clase": "Clase", "habilidad": "Habilidad", "vicio": "Vicio", "arma": "Arma", "armadura": "Armadura", "equipo": "Equipo", "tatuaje": "Tatuaje de poder", "plegaria": "Plegaria", "reliquia": "Reliquia", "santuario": "Santuario", "protesis": "Prótesis", "poder": "Poder demoníaco", "estado": "Estado" }
+    "Actor": {
+      "peregrino": "Peregrino",
+      "criatura": "Criatura",
+      "empleado": "Empleado"
+    },
+    "Item": {
+      "clase": "Clase",
+      "habilidad": "Habilidad",
+      "vicio": "Vicio",
+      "arma": "Arma",
+      "armadura": "Armadura",
+      "equipo": "Equipo",
+      "tatuaje": "Tatuaje de poder",
+      "plegaria": "Plegaria",
+      "reliquia": "Reliquia",
+      "santuario": "Santuario",
+      "protesis": "Prótesis",
+      "poder": "Poder demoníaco",
+      "estado": "Estado"
+    }
+  },
+  "peregrinosruina": {
+    "UI": {
+      "NombreRecibeUnaHerida": "{nombre} recibe una Herida",
+      "DeSalud": "de Salud",
+      "TotalDeDano": "{total} de daño",
+      "MenosPaDePa": "menos {pa} de PA",
+      "SaludValueDeMax": "Salud {value} de {max}.",
+      "HeridasValueDeMax": "Heridas {value} de {max}.",
+      "Desesperacion": "Desesperación",
+      "Pag28": "Pág. 28",
+      "GolpeCritico": "Golpe crítico",
+      "Herida": "Herida",
+      "GravedadGravedad": "Gravedad: {gravedad}",
+      "NoLeQuedanHeridas": "No le quedan Heridas.",
+      "Pag31": "Pág. 31",
+      "PagPag": "Pág. {pag}",
+      "ContraBlanco": "contra {blanco}",
+      "ObjetivoOMenos": "{objetivo} o menos",
+      "Ventaja": "Ventaja",
+      "Desventaja": "Desventaja",
+      "SeAnulan": "Se anulan",
+      "ConVentaja": "Con ventaja.",
+      "ConDesventaja": "Con desventaja.",
+      "FallaAutomaticamente": "Falla automáticamente.",
+      "IgnoraIgnoraDePa": ". Ignora {ignora} de PA",
+      "CriticoCriticoEnLaTablaDe": ". Crítico: {critico} en la tabla de Heridas",
+      "QuienEmprendeElCamino": "¿Quién emprende el camino?",
+      "TirarTodoDeNuevo": "Tirar todo de nuevo",
+      "Clase": "Clase",
+      "OtroMotivo": "Otro motivo",
+      "AtributosYSalvaciones": "Atributos y salvaciones",
+      "Tirada": "Tirada",
+      "Otro": "Otro",
+      "Total": "Total",
+      "VolverATirarLabel": "Volver a tirar {label}",
+      "ElGuerreroResta10A": "El guerrero resta 10 a",
+      "Salud": "Salud",
+      "Heridas": "Heridas",
+      "Resolucion": "Resolución",
+      "Fe": "Fe",
+      "Pesar": "Pesar",
+      "Monedas": "Monedas",
+      "VidaAnterior": "Vida anterior",
+      "OtroOficio": "Otro oficio",
+      "AtributoQueMejora": "Atributo que mejora",
+      "HabilidadDelOficio": "Habilidad del oficio",
+      "OtroTrasfondo": "Otro trasfondo",
+      "Vicio": "Vicio",
+      "Edad": "Edad",
+      "SantoPatron": "Santo patrón:",
+      "OtroSanto": "Otro santo",
+      "Habilidades": "Habilidades",
+      "HabilidadesExtra": "Habilidades extra",
+      "Inicial": "Inicial",
+      "Docta": "(docta)",
+      "Foco": "Foco",
+      "Kit": "Kit",
+      "UsarLosKitsDeBandidoSi": "Usar los kits de bandido, si encajan con su historia",
+      "TirarElKit": "Tirar el kit",
+      "EmprenderElCamino": "Emprender el camino",
+      "CambiarLaImagen": "Cambiar la imagen",
+      "Nombre": "Nombre",
+      "Empleado": "Empleado",
+      "DeContratante": "de {contratante}",
+      "PagaPagaAlMes": ". Paga: {paga} al mes.",
+      "TituloNivelNivel": ". {titulo}, nivel {nivel}",
+      "RecuperaSaludHeridasPaYEe": "Recupera Salud, Heridas, PA y EE",
+      "Reponer": "Reponer",
+      "Listo": "Listo",
+      "Editar": "Editar",
+      "Estado": "Estado",
+      "SaludActual": "Salud actual",
+      "DeMax": "de {max}",
+      "HeridaN": "Herida {n}",
+      "Pa": "PA",
+      "ProteccionDeArmadura": "Protección de Armadura",
+      "Exorcismo": "Exorcismo",
+      "ExitosDeExorcismoRestantes": "Éxitos de exorcismo restantes",
+      "Combate": "Combate",
+      "Instinto": "Instinto",
+      "Lealtad": "Lealtad",
+      "Datos": "Datos",
+      "HeridasMaximas": "Heridas máximas",
+      "PagaMensual": "Paga mensual",
+      "Contratante": "Contratante",
+      "MotivacionOSecreto": "Motivación o secreto",
+      "SaludPorHerida": "Salud por Herida",
+      "PaMaxima": "PA máxima",
+      "ExitosDeExorcismo": "Éxitos de exorcismo",
+      "Categoria": "Categoría",
+      "NivelDeDemonio": "Nivel de demonio",
+      "FeParaVerlo": "Fe para verlo",
+      "InvulnerableALasArmasComunes": "Invulnerable a las armas comunes",
+      "SiempreActuaPrimero": "Siempre actúa primero",
+      "Ataques": "Ataques",
+      "AnadirAtaque": "Añadir ataque",
+      "Dano": "Daño",
+      "TipoDeDano": "Tipo de daño",
+      "ComoArma": "Como arma",
+      "Nota": "Nota",
+      "QuitarNombre": "Quitar {nombre}",
+      "NoAtacaConArmasNiGarras": "No ataca con armas ni garras.",
+      "Especiales": "Especiales",
+      "AnadirEspecial": "Añadir especial",
+      "ContraataqueEnExorcismo": "Contraataque en exorcismo",
+      "TiradaParaResistir": "Tirada para resistir",
+      "Efecto": "Efecto",
+      "Usar": "Usar",
+      "SinPoderes": "Sin poderes.",
+      "Aparicion": "Aparición",
+      "DominioFeDeLosEspectadoresFe": "{dominio}. Fe de los espectadores: {fe}.",
+      "DuracionDuracion": "Duración: {duracion}.",
+      "Notas": "Notas",
+      "ManualPagPagina": "Manual, pág. {pagina}.",
+      "AQuienLlamas": "¿A quién llamas?",
+      "PerteneceAlCleroSinDesventaja": "Pertenece al clero (sin desventaja)",
+      "Actividad": "Actividad",
+      "EnElCamino": "En el camino",
+      "Dormir": "Dormir",
+      "UnDiaDeCalma1Fatiga": "Un día de calma (-1 fatiga)",
+      "ReducirElPesarDelGrupo": "Reducir el Pesar del grupo",
+      "MejorarLaResolucion": "Mejorar la Resolución",
+      "MejorarLaFe": "Mejorar la Fe",
+      "RepararUnaProteccion": "Reparar una protección",
+      "LazosYAmistad": "Lazos y amistad",
+      "PasarHambre": "Pasar hambre",
+      "EnUnaAbadiaUHospital": "En una abadía u hospital",
+      "RecuperarUnaHerida550": "Recuperar una Herida (550)",
+      "Convalecer100PorSemana": "Convalecer (100 por semana)",
+      "Meditar80": "Meditar (80)",
+      "ProfundoEstudioReligioso300": "Profundo estudio religioso (300)",
+      "HorasDeSueno": "Horas de sueño",
+      "ConTeCompresasOPrimerosAuxilios": "Con té, compresas o primeros auxilios (+1d5)",
+      "CondicionesMalasSalvacionDeCuerpo": "Condiciones malas: salvación de Cuerpo",
+      "ProblemasParaDormirRecuperaLaMitad": "Problemas para dormir: recupera la mitad",
+      "Como": "Cómo",
+      "Proteccion": "Protección",
+      "NombreValueDeMax": "{nombre} ({value} de {max})",
+      "NoHayNingunaProteccionDanada": "No hay ninguna protección dañada.",
+      "HerramientasYTallerAdecuadosSinTirada": "Herramientas y taller adecuados: sin tirada",
+      "Atributo": "Atributo",
+      "Habilidad": "Habilidad",
+      "Ninguna": "Ninguna",
+      "ExigeRenunciarACualquierOtraAccion": "Exige renunciar a cualquier otra acción de descanso.",
+      "ExigeRenunciarACualquierOtraAccion2": "Exige renunciar a cualquier otra acción y estar en una abadía, santuario, capilla u otro lugar sagrado.",
+      "MarcaLaFichaDeUnEmpleado": "Marca la ficha de un empleado para subir su Lealtad.",
+      "DiasSinComer": "Días sin comer",
+      "Semanas": "Semanas",
+      "PagarConSusMonedasMonedas": "Pagar con sus {monedas} monedas",
+      "PerezaAntesDeDescansarSalvacionDe": "Pereza: antes de descansar, salvación de Resolución o no hace nada.",
+      "Faltan": "Faltan",
+      "ExitosParaExpulsarlo": "éxitos para expulsarlo.",
+      "ExitosNecesariosEe": "Éxitos necesarios (EE)",
+      "LibroDeDestierroImprescindible": "Libro de destierro: imprescindible",
+      "ConoceSuVerdaderoNombreVPara": "Conoce su verdadero nombre: (V) para exorcizar",
+      "InciensoPurificadorLaDesesperacionSeTira": "Incienso purificador: la desesperación se tira con normalidad",
+      "ElHuespedAyudaDesdeDentroV": "El huésped ayuda desde dentro: (V)",
+      "LasVestidurasDeExorcismoDanV": "Las vestiduras de exorcismo dan (V) a las salvaciones de Miedo.",
+      "SinInciensoPurificadorQuienFalleUna": "Sin incienso purificador, quien falle una tirada de desesperación acaba poseído.",
+      "Contra": "Contra",
+      "FueraDelAlcanceDelArma": "Fuera del alcance del arma.",
+      "MarcaUnaFichaAntesDeAtacar": "Marca una ficha antes de atacar para aplicar el daño con un botón.",
+      "Arma": "Arma",
+      "Circunstancias": "Circunstancias",
+      "VentajaODesventaja": "Ventaja o desventaja",
+      "Normal": "Normal",
+      "PuedeHerirADemonios": "Puede herir a demonios",
+      "PreparadaContraUnaCarga1d5": "Preparada contra una carga (+1d5)",
+      "LanzadaLanzada": "Lanzada ({lanzada})",
+      "Modificador": "Modificador",
+      "QuienLaVe": "Quién la ve",
+      "Saca": "Saca",
+      "BaseOMenos": "{base} o menos",
+      "Peregrinos": "Peregrinos",
+      "ResonanciaResonancia": "Resonancia: {resonancia}",
+      "Fatiga": "Fatiga",
+      "Sangrado": "Sangrado",
+      "AunNoHayPeregrinosConDueno": "Aún no hay peregrinos con dueño. Crea un actor y asígnalo a un jugador.",
+      "PedirUnaTirada": "Pedir una tirada",
+      "Rasgo": "Rasgo",
+      "Pedir": "Pedir",
+      "Camino": "Camino",
+      "MedioDelMasLento": "Medio del más lento",
+      "Paso": "Paso",
+      "KmKm": "{km} km",
+      "AlDia": "al día.",
+      "EmprenderLaJornada": "Emprender la jornada",
+      "Encuentros": "Encuentros",
+      "Donde": "¿Dónde?",
+      "DeNoche": "De noche",
+      "HayEncuentro": "¿Hay encuentro?",
+      "TipoDeLugar": "Tipo de lugar",
+      "TirarElTipo": "Tirar el tipo",
+      "Crear": "Crear",
+      "DemonioDeNivel": "Demonio de nivel",
+      "CrearDemonio": "Crear demonio",
+      "CrearEmpleado": "Crear empleado",
+      "Tablas": "Tablas",
+      "ManualPagPagina2": ". Manual, pág. {pagina}",
+      "Nivel": "Nivel",
+      "Aprendida": "Aprendida",
+      "Docta2": "Docta",
+      "PerdidaDeConfianzaSinBonificador": "Pérdida de confianza: sin bonificador",
+      "Reaccion": "Reacción",
+      "Salvacion": "Salvación",
+      "DanoLanzada": "Daño lanzada",
+      "AlcanceMinimo": "Alcance mínimo",
+      "AlcanceMaximo": "Alcance máximo",
+      "PaQueIgnora": "PA que ignora",
+      "PaExtraQueQuita": "PA extra que quita",
+      "BonoAlDano": "Bono al daño",
+      "AgilidadEnCombate": "Agilidad en combate",
+      "ElObjetivoSalvaOCae": "El objetivo salva o cae",
+      "HabilidadADistancia": "Habilidad a distancia",
+      "Manos": "Manos",
+      "Cantidad": "Cantidad",
+      "Coste": "Coste",
+      "Reglas": "Reglas",
+      "ExplotaConUn5": "Explota con un 5",
+      "SeRompeConDanoMaximo": "Se rompe con daño máximo",
+      "N50DeRomperseAlGolpear": "50 % de romperse al golpear",
+      "SePreparaContraUnaCarga": "Se prepara contra una carga",
+      "ConsagradaHiereALosDemonios": "Consagrada: hiere a los demonios",
+      "ConOleoMatademonios": "Con óleo matademonios",
+      "Especial": "Especial",
+      "PaActual": "PA actual",
+      "EsUnEscudo": "Es un escudo",
+      "Puesta": "Puesta",
+      "Inconvenientes": "Inconvenientes",
+      "CostePorSesion": "Coste por sesión",
+      "Sesiones": "Sesiones",
+      "UnaVezPorDia": "Una vez por día",
+      "Apariencia": "Apariencia",
+      "Forma": "Forma",
+      "Longitud": "Longitud",
+      "Duracion": "Duración",
+      "Santo": "Santo",
+      "Resonancia": "Resonancia",
+      "Curacion": "Curación",
+      "Poder": "Poder",
+      "RitualDiario": "Ritual diario",
+      "Bonificador": "Bonificador",
+      "TirarElRitual": "Tirar el ritual",
+      "TirarElBonificador": "Tirar el bonificador",
+      "Calidad": "Calidad",
+      "Gravedad": "Gravedad",
+      "AsaltosQueQuedan": "Asaltos que quedan",
+      "VentajaEnLabel": "Ventaja en {label}",
+      "DesventajaEnLabel": "Desventaja en {label}",
+      "BonificadoresMientrasEstaActivo": "Bonificadores mientras está activo",
+      "HabilidadMejorada": "Habilidad mejorada",
+      "Descripcion": "Descripción",
+      "Estados": "Estados",
+      "AplicarAhoraElSangradoYEl": "Aplicar ahora el sangrado y el fuego",
+      "SangradoSangrado": "Sangrado ({sangrado})",
+      "TPulsaParaQuitarlo": "{t} Pulsa para quitarlo.",
+      "PrimerosAuxiliosParaDetenerElSangrado": "Primeros auxilios para detener el sangrado",
+      "Atender": "Atender",
+      "CambiarElRetrato": "Cambiar el retrato",
+      "AntesOficio": ", antes {oficio}",
+      "NivelNivel": ". Nivel {nivel}.",
+      "SantoPatronSanto": "Santo patrón: {santo}",
+      "Acciones": "Acciones",
+      "Descansar": "Descansar",
+      "EstePeregrinoAunNoTieneHistoria": "Este peregrino aún no tiene historia.",
+      "CrearPeregrino": "Crear peregrino",
+      "Escribe5ParaRestarO5": "Escribe -5 para restar o +5 para sumar",
+      "SinRecibir": ", sin recibir",
+      "Recibida": ", recibida",
+      "TiradaDeDesesperacion1d20ContraEl": "Tirada de desesperación: 1d20 contra el Pesar",
+      "DesesperarRiesgo": "Desesperar ({riesgo} %)",
+      "PesarN": "Pesar {n}",
+      "FatigaN": "Fatiga {n}",
+      "Atributos": "Atributos",
+      "Base": "Base",
+      "Perd": "Perd.",
+      "SubirLabelPor1Pm": "Subir {label} por 1 PM",
+      "N1Por1Pm": "+1 por 1 PM",
+      "LabelBase": "{label}: base",
+      "LabelClase": "{label}: clase",
+      "LabelOtro": "{label}: otro",
+      "LabelPerdido": "{label}: perdido",
+      "Salvaciones": "Salvaciones",
+      "SalvacionesAlterables": "Salvaciones alterables",
+      "Actual": "Actual",
+      "Minimo": "Mínimo",
+      "TirarParaDominarlo": "Tirar para dominarlo",
+      "EliminarNombre": "Eliminar {nombre}",
+      "ArrastraUnVicioDesdeElCompendio": "Arrastra un vicio desde el compendio.",
+      "Experiencia": "Experiencia",
+      "PxPx": "{px} PX",
+      "DeSig": "de {sig}",
+      "SubirDeNivel": "Subir de nivel",
+      "PmPuntosDeMejoraPorGastar": "{pm} puntos de mejora por gastar.",
+      "N2ALaSaludMaxima5": "+2 a la Salud máxima (5 PM)",
+      "AprenderUnaHabilidad10Pm": "Aprender una habilidad (10 PM)",
+      "Px": "PX",
+      "Pm": "PM",
+      "SaludMax": "Salud máx.",
+      "HeridasMax": "Heridas máx.",
+      "PesarMin": "Pesar mín.",
+      "Armas": "Armas",
+      "VAlProximoAtaqueADistancia": "(V) al próximo ataque a distancia",
+      "Apuntando": "Apuntando",
+      "Apuntar": "Apuntar",
+      "AnadirArma": "Añadir arma",
+      "AtacarConNombre": "Atacar con {nombre}",
+      "Atacar": "Atacar",
+      "OleoMatademonios": "Óleo matademonios",
+      "Oleo": "Óleo",
+      "HiereALosDemonios": "Hiere a los demonios",
+      "Sagrada": "Sagrada",
+      "Guardar": "Guardar",
+      "Empunar": "Empuñar",
+      "SinArmas": "Sin armas.",
+      "AbrirElCompendio": "Abrir el compendio",
+      "AnadirProteccion": "Añadir protección",
+      "PaDeNombre": "PA de {nombre}",
+      "Quitarse": "Quitarse",
+      "Ponerse": "Ponerse",
+      "SinProteccion": "Sin protección.",
+      "Compendio": "Compendio",
+      "UnSegmentoMasDeNombrePor": "Un segmento más de {nombre} por 10 PM",
+      "UnSegmentoPor10Pm": "Un segmento por 10 PM",
+      "AbrirNombre": "Abrir {nombre}",
+      "SinHabilidades": "Sin habilidades.",
+      "InvocarAngel": "Invocar ángel",
+      "Exorcizar": "Exorcizar",
+      "Recitar": "Recitar",
+      "UsadoHoy": "Usado hoy",
+      "Disponible": "Disponible",
+      "Desactivar": "Desactivar",
+      "Activar": "Activar",
+      "Activo": "Activo",
+      "SinEfecto": "Sin efecto",
+      "ArrastraAquiPlegariasReliquiasSantuarios": "Arrastra aquí plegarias, reliquias, santuarios y tatuajes.",
+      "Equipo": "Equipo",
+      "AnadirObjeto": "Añadir objeto",
+      "Escribe35ParaPagarO35": "Escribe -35 para pagar o +35 para cobrar",
+      "ObjetosGrandesQuePuedesCargarCon": "Objetos grandes que puedes cargar con comodidad: Fuerza entre 10",
+      "GrandesDeCargaObjetosGrandes": "{grandes} de {carga} objetos grandes",
+      "UsarNombre": "Usar {nombre}",
+      "CantidadDeNombre": "Cantidad de {nombre}",
+      "LaBolsaEstaVacia": "La bolsa está vacía.",
+      "DanoDeDano": "{dano} de daño.",
+      "Historia": "Historia",
+      "AntiguaCarrera": "Antigua carrera",
+      "SantoPatron2": "Santo patrón",
+      "PorQueCambiasteDeOficio": "¿Por qué cambiaste de oficio?",
+      "Trasfondo": "Trasfondo",
+      "Beneficio": "Beneficio",
+      "Defecto": "Defecto",
+      "RehacerConElAsistente": "Rehacer con el asistente",
+      "EdadEdad": "Edad: {edad}.",
+      "PeregrinosPeregrino": "Peregrinos: peregrino",
+      "PeregrinosCriaturaYEmpleado": "Peregrinos: criatura y empleado",
+      "PeregrinosObjeto": "Peregrinos: objeto",
+      "AplicarElDanoACriaturasY": "Aplicar el daño a criaturas y empleados",
+      "CuandoUnAtaqueAciertaAUna": "Cuando un ataque acierta a una ficha marcada, el daño se aplica solo y se puede deshacer desde el chat. Los peregrinos siempre deciden cómo encajar el golpe.",
+      "AplicarSangradoYFuegoCadaAsalto": "Aplicar sangrado y fuego cada asalto",
+      "AlEmpezarCadaAsaltoDeCombate": "Al empezar cada asalto de combate, quien sangra o arde pierde Salud.",
+      "ImportarDeTuManual": "Importar de tu manual",
+      "ElegirPdf": "Elegir PDF",
+      "SacaDeTuPropioPdfLas": "Saca de tu propio PDF las láminas de las clases, el mapa y las aventuras. El sistema no incluye ninguna ilustración ni las aventuras.",
+      "MesaDelMaestresala": "Mesa del Maestresala",
+      "SeleccionaLaFichaDeTuPersonaje": "Selecciona la ficha de tu personaje.",
+      "NameNoTieneNombre": "{name} no tiene «{nombre}».",
+      "FatigaF": "Fatiga {f}",
+      "NameEnCombate": "{name} en combate",
+      "ArmaduraORopaPesada": "Armadura o ropa pesada",
+      "PlegariaSaludEnfermedad": "Plegaria Salud (enfermedad)",
+      "LasArmasComunesNoLoHieren": "Las armas comunes no lo hieren.",
+      "NameAbsorbeElGolpeYQueda": "{name} absorbe el golpe y queda hecho astillas.",
+      "Deshacer": "Deshacer",
+      "UnasDSemanasDeRecuperacion": "Unas {d} semanas de recuperación",
+      "PDePesar": "+{p} de Pesar.",
+      "TirarF": "Tirar {f}",
+      "TiradaDeMuerteEn1d10Minutos": "Tirada de muerte en 1d10 minutos",
+      "TiradaDeMuerte": "Tirada de muerte",
+      "EnLlamas": "En llamas",
+      "Iniciativa": "Iniciativa",
+      "ActuaAntesQueElEnemigo": "Actúa antes que el enemigo.",
+      "ActuaDespuesDelEnemigo": "Actúa después del enemigo.",
+      "FaltaLaIniciativaDeP": "Falta la iniciativa de {p}.",
+      "AguantaElAtaque": "Aguanta el ataque",
+      "AtacaraPrimeroEnElSiguienteAsalto": "Atacará primero en el siguiente asalto.",
+      "AguantarAtaqueActuarPrimeroElProximo": "Aguantar ataque: actuar primero el próximo asalto",
+      "SorprendidoNoActuaEnElPrimer": "Sorprendido: no actúa en el primer asalto",
+      "MarcarComoSorprendido": "Marcar como sorprendido",
+      "SorpresaTiradaDeMiedo": "Sorpresa: tirada de Miedo",
+      "Sorpresa": "Sorpresa",
+      "NuevoPeregrino": "Nuevo peregrino",
+      "KDeP": "{k} de {p}",
+      "HasElegidoDosVecesLaMisma": "Has elegido dos veces la misma habilidad. Cambia una o dale otro foco.",
+      "NameEmprendeElCamino": "{name} emprende el camino",
+      "Basica": "Básica",
+      "DescansoDeName": "Descanso de {name}",
+      "CuestaCosteMonedasYNameTiene": "Cuesta {coste} monedas y {name} tiene {monedas}.",
+      "RecuperaCuradoDeSalud": "Recupera {curado} de Salud.",
+      "DormirEnMalasCondiciones": "Dormir en malas condiciones",
+      "Infeccion": "Infección",
+      "ElDescansoNoLeHaceBien": "El descanso no le hace bien.",
+      "UnDiaDeCalma": "Un día de calma",
+      "UnDiaCompletoDeDescansoCon": "Un día completo de descanso, con comida y agua: queda en fatiga {fatiga}.",
+      "TodosLosImplicadosPierdenPDe": "Todos los implicados pierden {p} de Pesar.",
+      "AligerarMiCarga": "Aligerar mi carga",
+      "PuedeAnadirPesarADecisionDel": "Puede añadir Pesar a decisión del Maestresala.",
+      "NamePaPaDeMax": "{name}: PA {pa} de {max}.",
+      "RepararEquipo": "Reparar equipo",
+      "RepararName": "Reparar {name}",
+      "NombreLealtadLealtad": "{nombre}: Lealtad {lealtad}.",
+      "AbreLaPuertaAFuturosBonificadores": "Abre la puerta a futuros bonificadores y ayuda.",
+      "UnDiaSinComer": "Un día sin comer",
+      "N1DeResolucion": "-1 de Resolución.",
+      "HambreDiaDias": "Hambre, día {dias}",
+      "PierdeTotalDeSaludFuerzaY": "Pierde {total} de Salud, Fuerza y Cuerpo.",
+      "RecuperacionDeHeridas": "Recuperación de heridas",
+      "Recupera1HeridaAlCaboDe": "Recupera 1 Herida al cabo de {total} semanas.",
+      "Meditacion": "Meditación",
+      "TrasTotalDiasDeContemplacionY": "Tras {total} días de contemplación y horticultura, {n} de Pesar.",
+      "ProfundoEstudioReligioso": "Profundo estudio religioso",
+      "UnaSemanaDeEstudio": "Una semana de estudio",
+      "LaFeNoAumenta": "La Fe no aumenta.",
+      "TotalDeFe": "+{total} de Fe.",
+      "MejorarLaQue": "Mejorar la {que}",
+      "PNDeQue": "{p}{n} de {que}.",
+      "Abad": "Abad",
+      "Fraile": "Fraile",
+      "Monje": "Monje",
+      "Cantor": "Cantor",
+      "Obispo": "Obispo",
+      "Vicario": "Vicario",
+      "Inquisidor": "Inquisidor",
+      "LaPlegariaNoSurteEfecto": "La plegaria no surte efecto.",
+      "SeTardaPDuraP2": "Se tarda: {p}. Dura: {p2}.",
+      "TotalNivelesDeFatigaParaQuien": "+{total} niveles de fatiga para quien recita.",
+      "RecibirLaPlegaria": "Recibir la plegaria",
+      "CrisisDeFe": "Crisis de fe",
+      "NoPuedeBeneficiarseDePlegariasPronunciad": "No puede beneficiarse de plegarias pronunciadas.",
+      "DuermeTodaLaNocheYRecupera": "Duerme toda la noche y recupera {n} de Salud.",
+      "TuPersonajeNoConoceNingunaHabilidad": "Tu personaje no conoce ninguna habilidad.",
+      "HabilidadQueMejora": "Habilidad que mejora",
+      "InvocarAUnAngel": "Invocar a un ángel",
+      "AjenoAlClero": "Ajeno al clero",
+      "NadieAcude": "Nadie acude.",
+      "Dominio1NivelDeFatigaPara": "{dominio}. +1 nivel de fatiga para quien invoca.",
+      "PermaneceAsaltosAsaltos": "Permanece {asaltos} asaltos.",
+      "DadosD10DeDano": "+{dados}d10 de daño",
+      "PorElNivelDelInvocadorP": "Por el nivel del invocador: {p}.",
+      "ConDesventaja2": " con desventaja",
+      "QueFallaAutomaticamente": ", que falla automáticamente",
+      "QuienEsteATiroDeArco": "Quien esté a tiro de arco con Fe menor de {fe} hace una salvación de Miedo{p}{p2}.",
+      "PresenciarLaAparicion": "Presenciar la aparición",
+      "ContemplaLaGloria": "Contempla la gloria",
+      "SuFeFeBastaParaSostener": "Su Fe ({fe}) basta para sostener la mirada.",
+      "FallaLaSalvacionDeMiedo1": "Falla la salvación de Miedo: +1 de Pesar.",
+      "ContemplarLaGloria": "Contemplar la gloria",
+      "AngelDeLaDevastacion": "Ángel de la Devastación",
+      "MarcaLaFichaDelDemonioO": "Marca la ficha del demonio o del poseído.",
+      "ExorcizarANombre": "Exorcizar a {nombre}",
+      "LibroDeDestierro": "libro de destierro",
+      "SinElLibroDeDestierroNo": "Sin el libro de destierro no se puede exorcizar al espíritu.",
+      "ConoceSuVerdaderoNombre": "Conoce su verdadero nombre",
+      "ElHuespedAyudaDesdeDentro": "El huésped ayuda desde dentro",
+      "QuedanPExitosParaExpulsarlo": "Quedan {p} éxitos para expulsarlo.",
+      "ElDemonioPierdeSuAsidero": "El demonio pierde su asidero.",
+      "ElDemonioSeResiste": "El demonio se resiste.",
+      "ElDemonioAbandonaAName": "El demonio abandona a {name}.",
+      "ElDemonioContraataca": "El demonio contraataca",
+      "ResistirClave": "Resistir: {clave}",
+      "ResistirAlDemonio": "Resistir al demonio",
+      "RecibirRecibe": "Recibir {recibe}",
+      "ClaveParaResistir": "{clave} para resistir",
+      "EliminarP": "Eliminar {p}",
+      "EliminarNameDeName2": "¿Eliminar «{name}» de {name2}?",
+      "ExhaustoTodo": "Exhausto: todo",
+      "ClaseName": "Clase: {name}",
+      "CambiarLaClaseDeNameA": "¿Cambiar la clase de {name} a {name2}? Se sustituye la columna «Clase» de los atributos y salvaciones. Resolución, Fe, Heridas y habilidades no cambian.",
+      "TablaDeHeridas": "Tabla de Heridas",
+      "ResultadoVacioParaTirar": "Resultado (vacío para tirar)",
+      "NivelNivel2": "Nivel {nivel}",
+      "RecibePmPuntosDeMejora": "Recibe {pm} puntos de mejora.",
+      "AprenderUnaHabilidad": "Aprender una habilidad",
+      "CadaSegmentoCuesta10PmAprendiz": "Cada segmento cuesta 10 PM. Aprendiz y oficial piden 2 segmentos; maestro, 4. Solo salen las que cumplen el requisito.",
+      "FocoSiLoTiene": "Foco, si lo tiene",
+      "HacenFalta10PuntosDeMejora": "Hacen falta 10 puntos de mejora.",
+      "YaEsPBono": "Ya es {p} (+{bono}).",
+      "SinTirada": "Sin tirada",
+      "DanoDelArmaP": "daño del arma{p}",
+      "Ataque": "Ataque",
+      "Hablada": "Hablada",
+      "Escrita": "Escrita",
+      "NoSePudoCrearNombre": "No se pudo crear {nombre}.",
+      "EligeTuPdfDelJuegoBasico": "Elige tu PDF del juego básico de Peregrinos de la Ruina. Todo se recorta en este ordenador y se guarda en tu carpeta de datos.",
+      "ArchivoPdf": "Archivo PDF",
+      "LaminasDeLasCincoClasesPara": "Láminas de las cinco clases, para los retratos",
+      "MapaDelMundoComoEscena": "Mapa del mundo, como escena",
+      "LasNueveAventurasComoDiariosPara": "Las nueve aventuras, como diarios para el Maestresala",
+      "ReglasYBestiarioComoDiarios": "Reglas y bestiario, como diarios",
+      "NoSePudoGuardarNameComprueba": "No se pudo guardar {name}. Comprueba que tu usuario puede subir archivos.",
+      "AbriendoElManual": "Abriendo el manual",
+      "Laminas": "Láminas",
+      "Mapa": "Mapa",
+      "MapaDelMundo": "Mapa del mundo",
+      "PaginaP": "Página {p}",
+      "NameNoPareceElManualSe": "{name} no parece el manual: se esperaban {PAGINAS} páginas.",
+      "ManualImportado": "Manual importado.",
+      "QueMantieneAbiertaLaBoca": "¿Qué mantiene abierta la boca?",
+      "QueSeVeEnElInterior": "¿Qué se ve en el interior?",
+      "EncuentrosAleatorios": "Encuentros aleatorios",
+      "SenalesDePosesion": "Señales de posesión",
+      "AnimalPoseidoMejoras": "Animal poseído: mejoras",
+      "MortalidadDeLaPlaga": "Mortalidad de la plaga",
+      "TipoDeRitual": "Tipo de ritual",
+      "BonificadoresDelSantuario": "Bonificadores del santuario",
+      "PartesDeBestiaInfernal": "Partes de bestia infernal",
+      "UnaJornadaDeCamino": "Una jornada de camino",
+      "SalvacionDeCuerpo": "Salvación de Cuerpo",
+      "HayUnEncuentro": "Hay un encuentro",
+      "ElCaminoEstaTranquilo": "El camino está tranquilo",
+      "Noche": "noche",
+      "Dia": "día",
+      "TiraElTipoEnLaColumna": "Tira el tipo en la columna de {p}.",
+      "NombreDePDContraPct": "{nombre}, de {p}: {d} contra {pct} %.{p2}",
+      "ResonanciaDeLasReliquiasDelGrupo": "Resonancia de las reliquias del grupo: {p}. Súmala al porcentaje de encontrar espíritus en ruinas (54).",
+      "SalvacionDeRasgo": "Salvación de {rasgo}",
+      "ElMaestresalaPideUnaTirada": "El Maestresala pide una tirada.",
+      "TirarRasgo": "Tirar {rasgo}",
+      "UnaVisionDantesca": "Una visión dantesca",
+      "ElMaestresalaPideUnaTiradaDe": "El Maestresala pide una tirada de desesperación.",
+      "TiradaDeDesesperacion": "Tirada de desesperación",
+      "Posesion": "Posesión",
+      "PuedePoseerPersonasAnimalesUObjetos": "Puede poseer personas, animales u objetos.",
+      "VilCacofonia": "Vil cacofonía",
+      "AtaqueMentalFisicoYEspiritualEn": "Ataque mental, físico y espiritual en un único envite psíquico.",
+      "DemonioP": "Demonio ({p})",
+      "PuedeAlejarsePDeUnaBoca": "Puede alejarse {p} de una boca del Infierno en forma corpórea.",
+      "ForzarLaMarcha": "Forzar la marcha",
+      "AguantaElRitmo": "Aguanta el ritmo.",
+      "FatigaDeFatiga": "+{fatiga} de fatiga.",
+      "ElPercanceOcurreTrasElTotal": "El percance ocurre tras el {total} % de la distancia.",
+      "RecuperasLaConscienciaEn1d10Minutos": "Recuperas la consciencia en 1d10 minutos. Tu Salud máxima se reduce en 1 permanentemente.",
+      "RecuperasLaConscienciaEn2d10Minutos": "Recuperas la consciencia en 2d10 minutos. Tu Salud máxima se reduce en 1d5 permanentemente.",
+      "SangrientosEstertoresDeMuerte": "Sangrientos estertores de muerte.",
+      "MorirasEn1d5AsaltosSiNo": "Morirás en 1d5 asaltos si no te ayudan.",
+      "Critico": "Crítico",
+      "Exito": "Éxito",
+      "NoControlasAEstePersonaje": "No controlas a este personaje.",
+      "NameNoTieneClave": "{name} no tiene {clave}.",
+      "ApuntasteElAsaltoAnterior": "Apuntaste el asalto anterior",
+      "TatuajeAproximacionDiferida": "Tatuaje: aproximación diferida",
+      "SalvacionDeFeParaEvitarEl": "Salvación de Fe para evitar el Pesar",
+      "N1DePesarValue": "+1 de Pesar ({value}).",
+      "SoberbiaSalvacionDeResolucion": "Soberbia: salvación de Resolución",
+      "EnvidiaSalvacionDeResolucion": "Envidia: salvación de Resolución",
+      "Envidia": "Envidia",
+      "ConVentaja2": ", con ventaja",
+      "ConDesventaja3": ", con desventaja",
+      "NoTeQuedanUnidadesDeName": "No te quedan unidades de {name}.",
+      "ArmaN": "Arma: {n}.",
+      "OleoMatademonios1d5": "Óleo matademonios: +1d5.",
+      "PlegariaPoder1d5": "Plegaria Poder: +1d5.",
+      "NombreSeRompe": "{nombre}: se rompe.",
+      "LaPlegariaNameSeConsumeEn": "La plegaria {name} se consume en fuego.",
+      "EncajarTotal": "Encajar {total}",
+      "AstillarElEscudo": "Astillar el escudo",
+      "AplicarANombre": "Aplicar a {nombre}",
+      "AplicarALaFichaMarcada": "Aplicar a la ficha marcada",
+      "AguantaLaDesesperacion": "Aguanta la desesperación",
+      "SacaDContraUnPesarDe": "Saca {d} contra un Pesar de {pesar}.",
+      "SacaTiradaContraUnPesarDe": "Saca {tirada} contra un Pesar de {pesar}.",
+      "YDeFe": " y de Fe",
+      "XDePesarP": "+{x} de Pesar{p}.",
+      "XDePesar": "-{x} de Pesar.",
+      "HastaCurarseEstandoConvaleciente": "Hasta curarse estando convaleciente",
+      "AliadoProximo1DePesar": "Aliado próximo: +1 de Pesar",
+      "TirarLaEnfermedad": "Tirar la enfermedad",
+      "NuevoVicioNombreReaccion": "Nuevo vicio: {nombre}. {reaccion}",
+      "MarcaEnLaHojaLaHabilidad": "Marca en la hoja la habilidad cuyo bonificador pierdes.",
+      "QuienOigaLaBlasfemiaSalvacionDe": "Quien oiga la blasfemia: salvación de Fe",
+      "TotalDias": "{total} días",
+      "MortalRapida20AAtributosY": "Mortal rápida: -20 a atributos y salvaciones al día",
+      "MortalLenta1d10AAtributosY": "Mortal lenta: -1d10 a atributos y salvaciones al día",
+      "SintomasPT": "Síntomas: {p}. {t}",
+      "SintomasP": "Síntomas: {p}.",
+      "CustodiaContraEnfermedadVolverATirar": "Custodia contra enfermedad: volver a tirar",
+      "UnAliadoQuePaseUnAsalto": "Un aliado que pase un asalto atendiendo a {name} conoce el resultado.",
+      "TiradaDeMuerteEnSecreto": "Tirada de muerte en secreto",
+      "ResultadoTotal": "Resultado: {total}.",
+      "RevelarYAplicar": "Revelar y aplicar",
+      "MuerteDado": "Muerte: {dado}",
+      "NameRecuperaLaConscienciaEnTotal": "{name} recupera la consciencia en {total} minutos.",
+      "NameSeJuegaLaVidaCon": "{name} se juega la vida con una salvación de Cuerpo.",
+      "EntreLaVidaYLaMuerte": "Entre la vida y la muerte",
+      "MarcaAntesLaFichaQueRecibe": "Marca antes la ficha que recibe el daño.",
+      "YNPx": " y +{n} PX",
+      "PNDePesarP2": "{p}{n} de Pesar{p2}.",
+      "SuPesarNoCambia": "Su Pesar no cambia.",
+      "NoCaerEnElPesar": "No caer en el pesar",
+      "CaeAlSuelo": "Cae al suelo.",
+      "NDeK": "-{n} de {k}.",
+      "NDePesar": "+{n} de Pesar.",
+      "DominaSuVicio": "Domina su vicio.",
+      "AlgoHaFalladoPuedesInformarDel": "Algo ha fallado. Puedes informar del error desde los ajustes del sistema.",
+      "TextoDuraTotalUnidad": "{texto} Dura {total} {unidad}.",
+      "DuermeTotalHorasTotal2DeSalud": "Duerme {total} horas: +{total2} de Salud y {p} de Pesar.",
+      "EvitaLaInfeccionYRestauraN": "Evita la infección y restaura {n} de Salud.",
+      "DetieneElSangradoSinTiradaA": "Detiene el sangrado sin tirada, a cambio de 1d5 de daño.",
+      "NameIgnoraLaInvulnerabilidadDeUn": "{name} ignora la invulnerabilidad de un demonio y hace 1d5 extra de daño durante un combate.",
+      "ComeUnaRacion": "Come una ración.",
+      "GulaSalvacionDeResolucion": "Gula: salvación de Resolución",
+      "ConMasDeDosCopasEn": "Con más de dos copas en una hora, salvación de Cuerpo o acaba borracho.",
+      "MasDeDosCopasCuerpo": "Más de dos copas: Cuerpo",
+      "AguantarLaBebida": "Aguantar la bebida",
+      "AdiccionSalvacionDeResolucion": "Adicción: salvación de Resolución",
+      "NoQuedaName": "No queda {name}.",
+      "NameNoHaceFaltaAhora": "{name} no hace falta ahora.",
+      "RecuperaNDeSalud": "Recupera {n} de Salud.",
+      "Medicina": "Medicina",
+      "AtenderName": "Atender: {name}",
+      "LaHeridaSigueAbierta": "La herida sigue abierta.",
+      "ElSangradoSeDetiene": "El sangrado se detiene."
+    },
+    "Datos": {
+      "_": {
+        "PeregrinosDeLaRuina": "Peregrinos de la Ruina",
+        "Matematicas": "Matemáticas",
+        "AritmeticaParaCuentasInventariosEconomia": "Aritmética para cuentas, inventarios, economía doméstica y pronósticos.",
+        "NegociarSobreTodoEnComprasY": "Negociar, sobre todo en compras y ventas.",
+        "SaberLocal": "Saber local",
+        "HistoriaRelatosYCuentosDeLa": "Historia, relatos y cuentos de la zona.",
+        "Cartografia": "Cartografía",
+        "TrazarInterpretarYUsarMapas": "Trazar, interpretar y usar mapas.",
+        "ConducirOGobernarUnVehiculoPor": "Conducir o gobernar un vehículo por tierra o por agua. Indica cuál en el foco.",
+        "CazarYPescar": "Cazar y pescar",
+        "RastrosYHabitosDeLaFauna": "Rastros y hábitos de la fauna, y cómo matarla y limpiarla.",
+        "PlantarCuidarYCosecharNocionesDe": "Plantar, cuidar y cosechar; nociones de ganadería.",
+        "Herbologia": "Herbología",
+        "EncontrarRecolectarYEmplearPlantasMedici": "Encontrar, recolectar y emplear plantas medicinales.",
+        "PrimerosAuxilios": "Primeros auxilios",
+        "LimpiarYTratarHeridasYParar": "Limpiar y tratar heridas, y parar el sangrado.",
+        "LeerYEscribir": "Leer y escribir",
+        "LaLenguaDeLaRegionLeida": "La lengua de la región, leída y escrita.",
+        "Herreria": "Herrería",
+        "MartilloForjaYYunqueElFoco": "Martillo, forja y yunque. El foco indica el tipo de trabajo del metal.",
+        "TiroConArco": "Tiro con arco",
+        "DispararFlechasYManejarArcos": "Disparar flechas y manejar arcos.",
+        "EntrenamientoConArmas": "Entrenamiento con armas",
+        "ArmasYCombateCuerpoACuerpo": "Armas y combate cuerpo a cuerpo.",
+        "ManejarAnimales": "Manejar animales",
+        "HabitosYNecesidadesDeLosAnimales": "Hábitos y necesidades de los animales domésticos.",
+        "Cortesia": "Cortesía",
+        "SutilezasDeLaCorteYTrato": "Sutilezas de la corte y trato con nobles y realeza.",
+        "EngranajesMecanismosYPequenasConstruccio": "Engranajes, mecanismos y pequeñas construcciones.",
+        "DestrezaContorsionYManiobrasAgiles": "Destreza, contorsión y maniobras ágiles.",
+        "UnArteConcretoDeSuHistoria": "Un arte concreto de su historia laboral, indicado en el foco. Sube a oficial y a maestro.",
+        "Artesania": "Artesanía",
+        "UnOficioManualConcretoIndicadoEn": "Un oficio manual concreto, indicado en el foco. Sube a oficial y a maestro.",
+        "MatematicasAvanzadas": "Matemáticas avanzadas",
+        "TrigonometriaYGeometriaParaProblemasComp": "Trigonometría y geometría para problemas complejos.",
+        "Regatear": "Regatear",
+        "SaberLoQueValenLasCosas": "Saber lo que valen las cosas y negociar tratos mayores.",
+        "HechosYGentesDeUnArea": "Hechos y gentes de un área mayor.",
+        "Orientacion": "Orientación",
+        "Pilotar": "Pilotar",
+        "UsarMapasYHerramientasParaUbicarse": "Usar mapas y herramientas para ubicarse y elegir rumbo.",
+        "Agricultura": "Agricultura",
+        "PresasPlantasClimaYRefugios": "Presas, plantas, clima y refugios.",
+        "SabiduriaAntigua": "Sabiduría antigua",
+        "ConexionesOcultasDelMundoNaturalY": "Conexiones ocultas del mundo natural y lo sobrenatural.",
+        "MezclarQuimicosYHierbasParaCrear": "Mezclar químicos y hierbas para crear pociones médicas.",
+        "DiagnosticarEnfermedadesYProponerRemedio": "Diagnosticar enfermedades y proponer remedios.",
+        "Religion": "Religión",
+        "EnsenanzasEstructuraDogmaYRamasDe": "Enseñanzas, estructura, dogma y ramas de la Iglesia.",
+        "MetalesAleacionesYComoProducirlos": "Metales, aleaciones y cómo producirlos.",
+        "Punteria": "Puntería",
+        "EntrenamientoAvanzadoConArcosYOtras": "Entrenamiento avanzado con arcos y otras armas a distancia.",
+        "EntrenamientoMilitar": "Entrenamiento militar",
+        "EstilosDeCombateYEscaramuzas": "Estilos de combate y escaramuzas.",
+        "LeerYHablarUnaLenguaExtranjera": "Leer y hablar una lengua extranjera o antigua, indicada en el foco.",
+        "RelacionesInterpersonalesEInternacionale": "Relaciones interpersonales e internacionales.",
+        "Construccion": "Construcción",
+        "ProyectosAGranEscalaEdificiosY": "Proyectos a gran escala: edificios y armas de asedio.",
+        "RobarAtracarYColocarMercanciaRobada": "Robar, atracar y colocar mercancía robada.",
+        "Ingenieria": "Ingeniería",
+        "MaterialesFormasDeConstruccionYMatematic": "Materiales, formas de construcción y matemáticas.",
+        "GremioDeMercaderes": "Gremio de mercaderes",
+        "SerMiembroDeUnGremioY": "Ser miembro de un gremio y conocer sus reglas.",
+        "HistoriaDelMundo": "Historia del mundo",
+        "PueblosLugaresYEventosDelPasado": "Pueblos, lugares y eventos del pasado.",
+        "Astronomia": "Astronomía",
+        "EstrellasCuerposCelestesYSusMovimientos": "Estrellas, cuerpos celestes y sus movimientos.",
+        "EsoterismoMistico": "Esoterismo místico",
+        "LeerPortentosYPresagiosPorLa": "Leer portentos y presagios por la astronomía y otros medios mágicos.",
+        "Botica": "Botica",
+        "Metalurgia": "Metalurgia",
+        "PropiedadesSecretasDeLosMaterialesY": "Propiedades secretas de los materiales y sus combinaciones.",
+        "Cirugia": "Cirugía",
+        "AbrirElCuerpoParaArreglarY": "Abrir el cuerpo para arreglar y curar males internos.",
+        "Teologia": "Teología",
+        "HistoriaReligiosaLoDivinoLosSantos": "Historia religiosa, lo divino, los santos y los ángeles.",
+        "TacticasDeGuerra": "Tácticas de guerra",
+        "EstrategiaAGranEscalaUnidadesPosiciones": "Estrategia a gran escala: unidades, posiciones y terreno.",
+        "LenguasAntiguas": "Lenguas antiguas",
+        "UnaLenguaOlvidadaQueYaNo": "Una lengua olvidada que ya no se habla.",
+        "TratarConLaGenteEInspirarla": "Tratar con la gente e inspirarla, de un par de personas a un ejército.",
+        "LeyesSecularesYCanonicasTribunalesY": "Leyes seculares y canónicas, tribunales y gobierno.",
+        "MundoCriminal": "Mundo criminal",
+        "Diplomacia": "Diplomacia",
+        "Bandidaje": "Bandidaje",
+        "OrganizacionesCriminalesSusContactosYLas": "Organizaciones criminales, sus contactos y las artes del latrocinio.",
+        "TirasTodasLasSalvacionesConDesventaja": "Tiras todas las salvaciones con desventaja cuando te tientan en situaciones amatorias.",
+        "CuandoElGrupoDescansaSalvacionDe": "Cuando el grupo descansa, salvación de Resolución o decides no hacer nada.",
+        "NoPuedesDestrabarteDeUnCombate": "No puedes destrabarte de un combate sin una salvación de Resolución.",
+        "CuandoTeDesesperasLosCompanerosQue": "Cuando te desesperas, los compañeros que puedan oírte hacen salvaciones de Fe.",
+        "ConUnFalloCriticoEnUna": "Con un fallo crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella.",
+        "CuandoUnCompaneroTieneUnExito": "Cuando un compañero tiene un éxito crítico en una tirada de habilidad, salvación de Resolución o pierdes 1 punto de ella.",
+        "CuandoGastasDineroOEntregasAlgo": "Cuando gastas dinero o entregas algo de valor, salvación de Resolución o pierdes 1 punto de ella.",
+        "Adiccion": "Adicción",
+        "CuandoUsasDrogasOBebesAlcohol": "Cuando usas drogas o bebes alcohol, salvación de Resolución o te tomas otra dosis.",
+        "CuandoEstasComiendoSalvacionDeResolucion": "Cuando estás comiendo, salvación de Resolución o consumes una ración extra.",
+        "Cobardia": "Cobardía",
+        "NoPuedesTrabarteEnCombateSi": "No puedes trabarte en combate si no pasas una salvación de Resolución.",
+        "FabricanteDeArmaduras": "Fabricante de armaduras",
+        "Astrologo": "Astrólogo",
+        "FabricanteDeArcos": "Fabricante de arcos",
+        "FabricanteDeVelas": "Fabricante de velas",
+        "Medico": "Médico",
+        "Bufon": "Bufón",
+        "Cartografo": "Cartógrafo",
+        "Acrobata": "Acróbata",
+        "Musico": "Músico",
+        "Musica": "música",
+        "EntrenadorDeAnimales": "Entrenador de animales",
+        "MozoDeCuadra": "Mozo de cuadra",
+        "Sacristan": "Sacristán",
+        "CazadorDeRatas": "Cazador de ratas",
+        "ConductorDeCarromato": "Conductor de carromato",
+        "HerreroDeReliquias": "Herrero de reliquias",
+        "GrabadorDeReliquias": "Grabador de reliquias",
+        "DesarticuladorDeReliquias": "Desarticulador de reliquias",
+        "GuardiaDeCaravana": "Guardia de caravana",
+        "InscriptorDeOraciones": "Inscriptor de oraciones",
+        "SacerdoteGuerrero": "Sacerdote guerrero",
+        "PerseguidorDeDemonios": "Perseguidor de demonios",
+        "EspadaCortante": "Espada (cortante)",
+        "ArmaduraDeCuero": "Armadura de cuero",
+        "OdreAgua": "Odre (agua)",
+        "ArcoLargo": "Arco largo",
+        "CotaDeMalla": "Cota de malla",
+        "CapaEncerada": "Capa encerada",
+        "LibroAndrajoso": "Libro andrajoso",
+        "HachaDeBatalla": "Hacha de batalla",
+        "AnilloDePlata": "Anillo de plata",
+        "RelicarioSencillo": "Relicario (sencillo)",
+        "ChalecoDeCalidad": "Chaleco de calidad",
+        "CarrilloDeMano": "Carrillo de mano",
+        "GorraDeCuero": "Gorra de cuero",
+        "GuantesDeCuero": "Guantes de cuero",
+        "RopaDeLino": "Ropa de lino",
+        "GanchoMetalicoDecorativo": "Gancho metálico decorativo",
+        "UrnaDeBarroGrande": "Urna de barro grande",
+        "CofrePequeno": "Cofre pequeño",
+        "RopaDeViaje": "Ropa de viaje",
+        "EstatuillaDeSantoDeHueso": "Estatuilla de santo de hueso",
+        "Tunicas": "Túnicas",
+        "FlautaDeMadera": "Flauta de madera",
+        "Baston": "Bastón",
+        "VasijaDeCobre": "Vasija de cobre",
+        "TunicaDeCalidad": "Túnica de calidad",
+        "CuadernoDeBocetos": "Cuaderno de bocetos",
+        "Lapiz": "Lápiz",
+        "TunicaDeViaje": "Túnica de viaje",
+        "BalanzaYPesas": "Balanza y pesas",
+        "LibroDePoemas": "Libro de poemas",
+        "RopaRaida": "Ropa raída",
+        "EsferaArmilar": "Esfera armilar",
+        "RopaDeLana": "Ropa de lana",
+        "PergaminosEnBlanco": "Pergaminos en blanco",
+        "RopaBonita": "Ropa bonita",
+        "TintaYPluma": "Tinta y pluma",
+        "AguaBendita": "Agua bendita",
+        "LibroDeDestierro": "Libro de destierro",
+        "InciensoPurificador": "Incienso purificador",
+        "Habito": "Hábito",
+        "Filosueno": "Filosueño",
+        "IncensarioSencillo": "Incensario (sencillo)",
+        "TunicasDeCalidad": "Túnicas de calidad",
+        "LibroDeCanticos": "Libro de cánticos",
+        "InciensoCeremonial": "Incienso ceremonial",
+        "VasijaDeEncurtidos": "Vasija de encurtidos",
+        "Cuerda15M": "Cuerda (15 m)",
+        "TunicaDeCanamo": "Túnica de cáñamo",
+        "Latigo": "Látigo",
+        "Patatas3Kg": "Patatas (3 kg)",
+        "DelantalDeCuero": "Delantal de cuero",
+        "YescaYPedernal": "Yesca y pedernal",
+        "Nabos2Kg": "Nabos (2 kg)",
+        "RopaTosca": "Ropa tosca",
+        "RuedaDeQueso5Kg": "Rueda de queso (5 kg)",
+        "ChalecoDeLana": "Chaleco de lana",
+        "SalchichaSeca": "Salchicha seca",
+        "Ganzuas": "Ganzúas",
+        "PolvoDeCarbon": "Polvo de carbón",
+        "GanchoDeEscalada": "Gancho de escalada",
+        "HerramientasDeLadron": "Herramientas de ladrón",
+        "RopaNegra": "Ropa negra",
+        "KitDeDisfraz": "Kit de disfraz",
+        "TunicaDeSacerdote": "Túnica de sacerdote",
+        "LimaDeMetal": "Lima de metal",
+        "KitDeTrampas": "Kit de trampas",
+        "SinAlientoDALasAcciones": "Sin aliento: (D) a las acciones hasta pasar una salvación de Cuerpo.",
+        "MoratonesDAlUsarEsaExtremidad": "Moratones: (D) al usar esa extremidad 1d5 días.",
+        "ManoOPieRoto": "Mano o pie roto.",
+        "ExtremidadRota": "Extremidad rota.",
+        "ContusionDEnTiradasMentales": "Contusión: (D) en tiradas mentales.",
+        "CostillasRotasYOrganosDanados": "Costillas rotas y órganos dañados.",
+        "HemorragiaInterna": "Hemorragia interna.",
+        "FracturaDeColumnaOCraneo": "Fractura de columna o cráneo.",
+        "LaSangreResbalaSeTeCaen": "La sangre resbala: se te caen los objetos de las manos.",
+        "CegadoPorLaSangreDEn": "Cegado por la sangre: (D) en combate hasta limpiarse.",
+        "LaceracionSangrado1": "Laceración: sangrado (1).",
+        "LaceracionSangrado2": "Laceración: sangrado (2).",
+        "ManoOPieCercenadoSangrado3": "Mano o pie cercenado: sangrado (3).",
+        "LaceracionYFracturaSangrado4": "Laceración y fractura: sangrado (4).",
+        "ExtremidadCercenadaSangrado5": "Extremidad cercenada: sangrado (5).",
+        "LaceracionArterialSangrado6": "Laceración arterial: sangrado (6).",
+        "LaceracionEnPechoOCabeza": "Laceración en pecho o cabeza.",
+        "PuncionSangrado1": "Punción: sangrado (1).",
+        "PuncionSangrado2": "Punción: sangrado (2).",
+        "PuncionEnElOjoSangrado2": "Punción en el ojo: sangrado (2).",
+        "PuncionSangrado3YFragmentos": "Punción: sangrado (3) y fragmentos.",
+        "PuncionSuciaSangrado3EInfeccion": "Punción sucia: sangrado (3) e infección.",
+        "PuncionYExtremidadFracturadaSangrado4": "Punción y extremidad fracturada: sangrado (4).",
+        "PuncionProfundaYCostillasRotasSangrado": "Punción profunda y costillas rotas: sangrado (5).",
+        "PuncionPulmonarSangrado6": "Punción pulmonar: sangrado (6).",
+        "PuncionEnCorazonOCraneo": "Punción en corazón o cráneo.",
+        "QuemaduraDe1ErGrado1": "Quemadura de 1.er grado: +1 Pesar.",
+        "QuemaduraDe2Grado2Pesar": "Quemadura de 2.º grado: +2 Pesar.",
+        "QuemaduraDe2GradoEnExtremidad": "Quemadura de 2.º grado en extremidad: (D) al usarla 1d5 días.",
+        "QuemaduraDe3ErGradoDel": "Quemadura de 3.er grado del 25 %: (D) a las tiradas de Cuerpo y Agilidad hasta curarte.",
+        "QuemaduraDe3ErGradoDel2": "Quemadura de 3.er grado del 50 %: (D) a las acciones físicas hasta curarte.",
+        "QuemaduraDe3ErGradoDel3": "Quemadura de 3.er grado del 75 %: (D) a las acciones físicas hasta curarte.",
+        "EnLlamas2d10": "En llamas: 2d10.",
+        "EnLlamas3d10": "En llamas: 3d10.",
+        "QuemadurasDe3ErGradoEn": "Quemaduras de 3.er grado en el 100 %.",
+        "NauseasDEnLaSiguienteAccion": "Náuseas: (D) en la siguiente acción.",
+        "EsguinceDAlUsarEsaExtremidad": "Esguince: (D) al usar esa extremidad 1d5+2 días.",
+        "DedoRotoYSangrado2": "Dedo roto y sangrado (2).",
+        "ExtremidadRotaYSangrado3": "Extremidad rota y sangrado (3).",
+        "ExtremidadRotaYSangrado4": "Extremidad rota y sangrado (4).",
+        "DanoInternoSangrado5": "Daño interno: sangrado (5).",
+        "ExtremidadCercenadaSangrado6": "Extremidad cercenada: sangrado (6).",
+        "EmpalamientoSangrado7": "Empalamiento: sangrado (7).",
+        "EvisceracionSangrado8": "Evisceración: sangrado (8).",
+        "DanoCorporalMasivoMuerto": "Daño corporal masivo: ¡muerto!",
+        "SalvacionDeCuerpoOPierdes1d10": "Salvación de Cuerpo o pierdes 1d10 de Agilidad. Objetivo adicional por cada nivel impar.",
+        "LatigoColaOTentaculoTiradaDe": "Látigo, cola o tentáculo. Tirada de Agilidad o dejas caer el arma o escudo (brazo) o te derriba (pierna).",
+        "BolaDeFuego": "Bola de fuego",
+        "N2d10DeDanoATodosLos": "2d10 de daño a todos los que estén a tiro de piedra. Salvación de Cuerpo o prendes en llamas.",
+        "N1d10DeDanoLaMitadCon": "1d10 de daño, la mitad con una salvación de Cuerpo. +1d5 por nivel del demonio y objetivo adicional por cada nivel impar.",
+        "AAdyacentesYATiroDe": "A adyacentes y a tiro de piedra: 1d10 de daño, la mitad con una salvación de Miedo, y +1d5 de Pesar.",
+        "MoscasAranasOEscarabajos1d5De": "Moscas, arañas o escarabajos: 1d5 de daño por asalto y (D) a Combate y Agilidad. Objetivo adicional por cada nivel impar.",
+        "N1d5DeDanoAPaY": "1d5 de daño a PA y Salud por asalto (+1d5 por nivel). Tirada de Fuerza para escapar. Objetivo adicional por cada nivel impar.",
+        "SalvacionDeFeOPierdes1d10": "Salvación de Fe o pierdes 1d10 de Presencia. Objetivo adicional por cada nivel impar.",
+        "ContraMetalesPierdes1d5DePa": "Contra metales: pierdes 1d5 de PA o el daño de un arma se reduce en 1d5. Objetivo adicional por cada nivel impar.",
+        "ToqueQueAbsorbeLaVitalidadSalvacion": "Toque que absorbe la vitalidad. Salvación de Fe o recibes una Herida (1d5+2 en la tabla).",
+        "N1d10DeDanoLaMitadCon2": "1d10 de daño, la mitad con una salvación de Cuerpo. Objetivo adicional por cada nivel impar.",
+        "ChorroPorManosBocaUOjos": "Chorro por manos, boca u ojos: 2d5 de daño. Uno adicional por cada nivel impar.",
+        "SalvacionDeResolucionORecibes1d5": "Salvación de Resolución o recibes 1d5 de daño y pierdes 1d10 de Fuerza. Objetivo adicional por cada nivel impar.",
+        "TiradaDeIntelectoOLesDas": "Tirada de Intelecto o les das crédito. Tira 1d10: con 1-5 te marchas, con 6-10 atacas a los aliados.",
+        "SalvacionDeCorduraOTePierdes": "Salvación de Cordura o te pierdes 2d10 minutos en una pesadilla: solo gritas, lloras o pides clemencia.",
+        "Rafaga": "Ráfaga",
+        "OlaDeAireCaliente1d5De": "Ola de aire caliente: 1d5 de daño (+1d5 por nivel) y tirada de Agilidad o te derriba un asalto.",
+        "N1d5DeDanoSalvacionDeResolucion": "1d5 de daño. Salvación de Resolución para actuar tragado; 1d10 de daño cada asalto hasta salir.",
+        "PolvoDeSemillaRoja": "Polvo de semilla roja",
+        "VEnTiradasDeFuerzaY": "(V) en tiradas de Fuerza y Combate.",
+        "ResinaDeSaviaAspera": "Resina de savia áspera",
+        "VEnTiradasContraAtaquesDe": "(V) en tiradas contra ataques de vil cacofonía: márcala en el diálogo.",
+        "VEnTiradasDeIntelecto": "(V) en tiradas de Intelecto.",
+        "SusurrosDeTumba": "Susurros de tumba",
+        "VALasSalvacionesDeFe": "(V) a las salvaciones de Fe y Resolución, pero falla automáticamente las de Miedo y Cordura."
+      },
+      "ATRIBUTOS": {
+        "fuerza": "Fuerza",
+        "agilidad": "Agilidad",
+        "intelecto": "Intelecto",
+        "combate": "Combate",
+        "presencia": "Presencia"
+      },
+      "SALVACIONES": {
+        "cuerpo": "Cuerpo",
+        "miedo": "Miedo",
+        "cordura": "Cordura"
+      },
+      "ALTERABLES": {
+        "resolucion": "Resolución",
+        "fe": "Fe"
+      },
+      "NIVELES": {
+        "aprendiz": {
+          "label": "Aprendiz"
+        },
+        "oficial": {
+          "label": "Oficial"
+        },
+        "maestro": {
+          "label": "Maestro"
+        }
+      },
+      "CON_FOCO": {
+        "0": "Arte",
+        "1": "Artesanía"
+      },
+      "CLASES": {
+        "guerrero": {
+          "label": "Guerrero",
+          "texto": "Entrenado para combatir, por oficio o por necesidad.",
+          "iniciales": {
+            "0": {
+              "0": "Entrenamiento con armas",
+              "1": "Tiro con arco"
+            }
+          },
+          "porque": {
+            "0": "Encontraste armas y armadura en un cadáver y te las quedaste.",
+            "1": "Oíste demasiados cuentos de gloria y se convirtió en tu sueño.",
+            "2": "Siempre quisiste pelear y se te daba bien.",
+            "3": "Necesitabas vengar el asesinato de un ser querido. ¿Quién fue?",
+            "4": "Te reclutaron."
+          }
+        },
+        "mercader": {
+          "label": "Mercader",
+          "texto": "Tendero, buhonero errante o comerciante de la Ruta del Demonio.",
+          "iniciales": {
+            "0": {
+              "0": "Matemáticas"
+            }
+          },
+          "porque": {
+            "0": "Huiste con unos actores, pero no tenías otros talentos.",
+            "1": "Aprendiste el oficio de un pariente. ¿Quién era?",
+            "2": "Encontraste un carro con mercancías y empezaste una nueva vida.",
+            "3": "Era el oficio de tus padres, que murieron en una plaga.",
+            "4": "Te gusta tratar con la gente y hacer contactos."
+          }
+        },
+        "erudito": {
+          "label": "Erudito",
+          "texto": "Formado en artes y ciencias, con una habilidad docta a nivel maestro.",
+          "iniciales": {
+            "0": {
+              "0": "Leer y escribir"
+            },
+            "1": {
+              "0": "Matemáticas"
+            }
+          },
+          "porque": {
+            "0": "Un benefactor secreto pagó tus estudios.",
+            "1": "Fuiste autodidacta.",
+            "2": "El Maestro mismo te iluminó por voluntad divina.",
+            "3": "Fuiste aprendiz de un maestro erudito para saldar una deuda.",
+            "4": "Tu ficha salió en la lotería de un gremio de sabios."
+          }
+        },
+        "clerigo": {
+          "label": "Clérigo",
+          "texto": "Iniciado en la fe, conoce oraciones que alteran la realidad e invocan a santos y ángeles.",
+          "iniciales": {
+            "0": {
+              "0": "Leer y escribir"
+            },
+            "1": {
+              "0": "Religión"
+            }
+          },
+          "porque": {
+            "0": "Un ángel con el que te encontraste te inspiró.",
+            "1": "Asumiste la vida religiosa al morir todos los clérigos de tu pueblo.",
+            "2": "Temías por el destino de tu alma. ¿Por qué?",
+            "3": "Tu amo y señor te forzó a ingresar en el servicio religioso.",
+            "4": "Tras una tragedia que azotó a tu familia, solo la Iglesia se apiadó de vosotros."
+          }
+        },
+        "campesino": {
+          "label": "Campesino",
+          "texto": "Labriegos y artesanos: la base de la sociedad.",
+          "porque": {
+            "0": "Despertaste sin recuerdos de tu vida anterior.",
+            "1": "Un proceso legal, secular o religioso, te forzó a trabajar con las manos.",
+            "2": "Tu forma anterior de ganarte la vida fue destruida por completo. ¿Cómo?",
+            "3": "Odiabas tu trabajo anterior. ¿Por qué?",
+            "4": "Es una penitencia autoimpuesta para escapar de un pasado pecaminoso."
+          }
+        }
+      },
+      "VICIO_RESTA": {
+        "0": "Soberbia",
+        "1": "Envidia",
+        "2": "Avaricia"
+      },
+      "TRASFONDOS": {
+        "0": {
+          "texto": "Te abandonaron en los bosques de niño.",
+          "beneficio": "Habilidad de supervivencia"
+        },
+        "1": {
+          "texto": "Asesinaste a un amigo de la infancia por accidente.",
+          "beneficio": "+5 a Resolución y Cordura",
+          "defecto": "+1 al Pesar mínimo"
+        },
+        "2": {
+          "texto": "Te pillaron robando y te pusieron en el cepo.",
+          "beneficio": "+5 a Agilidad y Resolución",
+          "defecto": "Tatuaje de ladrón en una oreja"
+        },
+        "3": {
+          "texto": "Fuiste expulsado del clero por tus ideas y enseñanzas heréticas.",
+          "beneficio": "+5 a Intelecto y Fe",
+          "defecto": "La inquisición te busca"
+        },
+        "4": {
+          "texto": "Te hiciste bandido para poder sobrevivir.",
+          "beneficio": "+5 a Fuerza y Agilidad",
+          "defecto": "Algunos saben que fuiste un bandido"
+        },
+        "5": {
+          "texto": "Eres un noble caído en desgracia por las maniobras de una familia rival.",
+          "defecto": "Esa familia sigue confabulando"
+        },
+        "6": {
+          "texto": "Uno de tus padres fue un caballero de la Iglesia.",
+          "defecto": "Un demonio te conoce"
+        },
+        "7": {
+          "texto": "Dejaste tu familia de joven para ser aprendiz.",
+          "beneficio": "Una habilidad de artesanía sube a oficial"
+        },
+        "8": {
+          "texto": "Te encerraron por un crimen que quizá cometiste o no.",
+          "beneficio": "+5 a Combate y Miedo",
+          "defecto": "Algunos saben que fuiste un convicto"
+        },
+        "9": {
+          "texto": "Tus padres eran profesores."
+        },
+        "10": {
+          "texto": "Fuiste poseído o exorcizado previamente.",
+          "beneficio": "+5 a Fuerza y Miedo"
+        },
+        "11": {
+          "texto": "Te criaron actores ambulantes.",
+          "beneficio": "+5 a Presencia y Agilidad"
+        },
+        "12": {
+          "texto": "Eres un sectario o sacerdote oscuro reformado.",
+          "beneficio": "Sabes información de sectas esotéricas",
+          "defecto": "Algunos saben que fuiste un sectario"
+        },
+        "13": {
+          "texto": "Uno de tus padres era sirviente de una familia noble.",
+          "beneficio": "Empiezas con 100 monedas más",
+          "defecto": "Se rumorea que robabais"
+        },
+        "14": {
+          "texto": "Unos bandidos mataron a tu cónyuge o familia.",
+          "beneficio": "+5 a Miedo y Resolución",
+          "defecto": "+1 al Pesar mínimo"
+        },
+        "15": {
+          "texto": "Fuiste el escudero de un caballero famoso.",
+          "beneficio": "+5 a Combate y Cuerpo"
+        },
+        "16": {
+          "texto": "Sobreviviste a una plaga.",
+          "beneficio": "Inmune a las plagas"
+        },
+        "17": {
+          "texto": "De niño sobreviviste a una hambruna.",
+          "beneficio": "+5 a Resolución y Fe"
+        },
+        "18": {
+          "texto": "Eres veterano de la guerra de la Resurgencia (debes ser mayor de 35).",
+          "beneficio": "+5 a Combate y Miedo",
+          "defecto": "+1 al Pesar mínimo"
+        },
+        "19": {
+          "texto": "Fuiste testigo de la posesión demoníaca de un familiar.",
+          "beneficio": "+5 a Intelecto y Fe"
+        }
+      },
+      "TIPOS_DANO": {
+        "contundente": "Contundente",
+        "cortante": "Cortante",
+        "perforante": "Perforante",
+        "fuego": "Fuego y explosivos",
+        "masivo": "Masivo"
+      },
+      "ALCANCES": {
+        "piedra": {
+          "0": "A tiro de piedra"
+        },
+        "arco": {
+          "0": "A tiro de arco"
+        },
+        "fuera": {
+          "0": "Fuera de alcance"
+        }
+      },
+      "ARMAS": {
+        "0": {
+          "n": "Arco largo",
+          "hab": "Tiro con arco",
+          "e": "A distancia. Ignora 3 de PA."
+        },
+        "1": {
+          "n": "Arma de asta",
+          "e": "(D) en tiradas de Agilidad en combate. Ignora 2 de PA."
+        },
+        "2": {
+          "e": "A distancia. Ignora 2 de PA. No es necesaria la habilidad Tiro con arco."
+        },
+        "3": {
+          "n": "Bastón",
+          "e": "(V) en tiradas de Agilidad en combate."
+        },
+        "4": {
+          "e": "Cuerpo a cuerpo y a distancia. Explota: si sale un 5, vuelve a tirar el daño."
+        },
+        "5": {
+          "e": "Se rompe si hace daño máximo. El coste es de cinco."
+        },
+        "6": {
+          "n": "Espada (cortante)",
+          "e": "+1 de daño."
+        },
+        "7": {
+          "n": "Espada (perforante)",
+          "e": "Ignora 1 de PA."
+        },
+        "8": {
+          "e": "Se rompe si hace daño máximo."
+        },
+        "9": {
+          "n": "Guadaña de guerra",
+          "e": "(D) en tiradas de Agilidad en combate. Ignora 1 de PA."
+        },
+        "10": {
+          "n": "Hacha de batalla",
+          "e": "Ignora 2 de PA."
+        },
+        "11": {
+          "n": "Hacha de mano",
+          "e": "Ignora 1 de PA. Sirve como arma arrojadiza a tiro de piedra (42)."
+        },
+        "13": {
+          "n": "Lanza de caballería",
+          "e": "Descabalga: el oponente debe pasar una tirada de Combate o cae. 50 % de posibilidades de romperse al golpear."
+        },
+        "14": {
+          "e": "1d10 cuerpo a cuerpo y 1d5 lanzada. Se puede preparar contra un oponente que cargue: 1d5 de daño adicional. A una mano si se usa con escudo."
+        },
+        "15": {
+          "n": "Látigo",
+          "e": "El objetivo cae si falla una tirada de Agilidad. Un asalto para levantarse."
+        },
+        "16": {
+          "n": "Martillo de guerra",
+          "e": "-1 de PA extra al golpear (contundente) o ignora 2 de PA (perforante)."
+        },
+        "17": {
+          "e": "-1 de PA extra al golpear."
+        }
+      },
+      "GRAVEDAD": {
+        "1": "Menor",
+        "2": "Menor",
+        "3": "Menor",
+        "4": "Mayor",
+        "5": "Mayor",
+        "6": "Mayor",
+        "7": "Letal",
+        "8": "Letal",
+        "9": "Mortal"
+      },
+      "DESESPERACION": {
+        "0": {
+          "n": "Fuerzas recobradas",
+          "t": "(V) a todas las tiradas los siguientes 2d10 minutos. Reduce tu Pesar en 1d5."
+        },
+        "1": {
+          "n": "Intranquilo",
+          "t": "Recibes 1 de Pesar."
+        },
+        "2": {
+          "n": "Histérico",
+          "t": "Recibes 2 de Pesar. Los aliados próximos reciben 1 de Pesar."
+        },
+        "3": {
+          "n": "Neurótico",
+          "t": "Todas las acciones tienen (D) los próximos 1d10 minutos. Tu mínimo de Pesar sube en 1 permanentemente."
+        },
+        "4": {
+          "n": "Profecía",
+          "t": "Recibes 1d5 de Pesar y Fe."
+        },
+        "5": {
+          "n": "Crisis de fe",
+          "t": "No puedes beneficiarte de plegarias pronunciadas."
+        },
+        "6": {
+          "t": "Recibes una enfermedad: tira en la tabla de la p. 35."
+        },
+        "7": {
+          "n": "Pérdida de confianza",
+          "t": "Pierdes el bonificador de una habilidad de tu elección."
+        },
+        "8": {
+          "n": "Marcado",
+          "t": "Un diablillo incitador se te engancha durante 1d5 días y empieza a torcer tu mente.",
+          "dura": "1d5 días"
+        },
+        "9": {
+          "t": "Todos los críticos se convierten en pifias."
+        },
+        "10": {
+          "t": "Recibes el estado exhausto."
+        },
+        "11": {
+          "n": "Pérdida de resolución",
+          "t": "Todas las salvaciones de Resolución tienen (D)."
+        },
+        "12": {
+          "n": "Pérdida de fe",
+          "t": "Todas las salvaciones de Fe tienen (D)."
+        },
+        "13": {
+          "n": "Melancolía",
+          "t": "No respondes y te derrumbas durante 2d10 minutos. Reduce tu Pesar en 1d10."
+        },
+        "14": {
+          "n": "Mala conciencia",
+          "t": "Haz una salvación de Miedo cada asalto durante una aparición angélica."
+        },
+        "15": {
+          "t": "Haces las tiradas de desesperación con (D)."
+        },
+        "16": {
+          "n": "Vicio adicional",
+          "t": "Tira en la tabla de vicios y recibes uno que no tuvieras ya."
+        },
+        "17": {
+          "n": "Te conocen",
+          "t": "Es más probable que atraigas demonios porque ahora saben tu nombre."
+        },
+        "18": {
+          "n": "Ataque al corazón",
+          "t": "Tus Heridas máximas se reducen en 1, quedas exhausto y tu Pesar mínimo aumenta permanentemente en 1."
+        },
+        "19": {
+          "n": "Poseído",
+          "t": "Una presencia maligna se retuerce en tu cuerpo, mente y alma. Es necesario un exorcismo en los siguientes 1d5 días.",
+          "dura": "1d5 días"
+        }
+      },
+      "ESTADOS": {
+        "derribado": {
+          "label": "Derribado",
+          "t": "En el suelo (31)."
+        },
+        "cegado": {
+          "label": "Cegado",
+          "t": "(D) en tiradas de Combate (31, 75)."
+        },
+        "paralizado": {
+          "label": "Paralizado",
+          "t": "No puede actuar."
+        },
+        "sorprendido": {
+          "label": "Sorprendido",
+          "t": "No actúa en el primer asalto (29)."
+        },
+        "llamas": {
+          "label": "En llamas",
+          "t": "1d10 de daño por asalto hasta que se extinga (34)."
+        },
+        "borracho": {
+          "label": "Borracho",
+          "t": "(D) a tiradas de atributo físicas y (V) a salvaciones de Miedo y Cordura (34)."
+        },
+        "infectado": {
+          "label": "Infección",
+          "t": "Recuperar Salud pide una salvación de Cuerpo con (D). A los tres días, (D) en tiradas mentales. A los cinco, 1d10 de daño al día (34)."
+        },
+        "envenenado": {
+          "label": "Envenenado",
+          "t": "Según el veneno."
+        },
+        "hambriento": {
+          "label": "Hambre",
+          "t": "Desde el cuarto día sin comer: (D) salvo Fe y Resolución (32)."
+        },
+        "deshidratado": {
+          "label": "Deshidratado",
+          "t": "(D) a Agilidad, Intelecto, Cordura y Cuerpo (32)."
+        },
+        "insolacion": {
+          "label": "Insolación",
+          "t": "(D) salvo Fe y Resolución. Una Herida cada hora sin refugio (33)."
+        },
+        "hipotermia": {
+          "label": "Hipotermia",
+          "t": "(D) salvo Fe y Resolución. Una Herida cada hora sin refugio (33)."
+        },
+        "poseido": {
+          "label": "Poseído",
+          "t": "Necesita un exorcismo (28, 48)."
+        },
+        "dormido": {
+          "label": "Dormido",
+          "t": "Dormido o inconsciente."
+        },
+        "comatoso": {
+          "label": "Comatoso",
+          "t": "Un rasgo ha llegado a 0. Si cae un segundo, el paciente muere (32, 35)."
+        },
+        "invisible": {
+          "label": "Invisible",
+          "t": "Hace falta Fe suficiente para verlo."
+        }
+      },
+      "VIAJE": {
+        "carro": {
+          "0": "En carro"
+        },
+        "carreta": {
+          "0": "En carreta"
+        }
+      },
+      "PASOS": {
+        "rapido": {
+          "0": "Rápido"
+        }
+      },
+      "COMPLICACIONES": {
+        "0": {
+          "pie": "Cansado: +1 en la tirada del día siguiente.",
+          "carro": "Traqueteo: +1 a la tirada del día siguiente.",
+          "carreta": "Traqueteo: +1 a la tirada del día siguiente.",
+          "montura": "Irritable: +1 a la tirada del día siguiente.",
+          "tiempo": "Ignóralo o pierde 1 hora durante el descanso."
+        },
+        "1": {
+          "pie": "Ampollas: +2 a la tirada del día siguiente.",
+          "carro": "Reparación menor: +2 a la tirada del día siguiente.",
+          "carreta": "Reparación menor: +2 a la tirada del día siguiente.",
+          "montura": "Cuidados adicionales: +2 a la tirada del día siguiente.",
+          "tiempo": "Ignóralo o pierde 2 horas durante el descanso."
+        },
+        "2": {
+          "pie": "Pie torcido (1d5 días de reposo).",
+          "carro": "Rueda rota (necesita reparaciones).",
+          "carreta": "Rueda rota (necesita reparaciones).",
+          "montura": "La montura se tuerce una pata (1d5 días de reposo)."
+        },
+        "3": {
+          "pie": "Esguince (2d5 días de reposo).",
+          "carro": "Avería grave (necesita reparaciones).",
+          "carreta": "Avería grave (necesita reparaciones).",
+          "montura": "La montura tiene un esguince (2d5 días de reposo)."
+        },
+        "4": {
+          "pie": "Pierna o brazo roto (huesos, p. 37).",
+          "carro": "Eje roto (necesita repuesto).",
+          "carreta": "Eje roto (necesita repuesto).",
+          "montura": "La montura se rompe el tobillo (hay que reemplazarla)."
+        },
+        "5": {
+          "pie": "Tira en la tabla de heridas (p. 31).",
+          "carro": "Carro destruido.",
+          "carreta": "Carreta destruida.",
+          "montura": "La montura muere."
+        }
+      },
+      "ENCUENTROS": {
+        "lugares": {
+          "cavernas": "Cavernas",
+          "consagradas": "Ruinas consagradas",
+          "mazmorras": "Mazmorras",
+          "ruinas": "Ruinas",
+          "boca": "Boca del Infierno"
+        },
+        "tipos": {
+          "0": "Animal",
+          "1": "Bandido",
+          "2": "Demonio",
+          "3": "Espíritu",
+          "4": "Soldado",
+          "5": "No muerto"
+        },
+        "donde": {
+          "ciudad": {
+            "3": "Gente vendiendo, viviendo, necesitando o robando."
+          },
+          "camino": {
+            "3": "Viajeros y cavernas"
+          },
+          "aldea": {
+            "3": "Gente viviendo vidas sencillas."
+          },
+          "salvaje": {
+            "0": "Territorios salvajes"
+          }
+        }
+      },
+      "ENFERMEDAD": {
+        "sintomas": {
+          "0": "Diarrea",
+          "1": "Dolor corporal",
+          "2": "Dolor de cabeza",
+          "3": "Estreñimiento",
+          "4": "Fiebre",
+          "5": "Infección",
+          "6": "Llagas",
+          "7": "Náuseas",
+          "8": "Sarpullidos",
+          "9": "Tos"
+        },
+        "nombre": {
+          "3": {
+            "0": "Forúnculos"
+          }
+        },
+        "efecto": {
+          "molestias": {
+            "label": "Molestias",
+            "t": "2 de fatiga, que no se cura hasta recuperarse."
+          },
+          "seria": {
+            "label": "Seria",
+            "t": "3 de fatiga, que no se cura hasta recuperarse."
+          },
+          "debilitante": {
+            "label": "Debilitante",
+            "t": "4 de fatiga, que no se cura hasta recuperarse."
+          },
+          "mortal": {
+            "label": "Mortal",
+            "t": "Exhausto; no se cura. Al llegar un rasgo a 0, coma; con dos a 0, muerte."
+          }
+        }
+      },
+      "TITULOS": {
+        "0": "Vasallo",
+        "1": "Soldado",
+        "2": "Senescal",
+        "3": "Mariscal",
+        "4": "Duque",
+        "5": "Príncipe",
+        "6": "Rey"
+      },
+      "ATAQUE_EXORCISMO": {
+        "0": {
+          "1": "Vil cacofonía contra Miedo"
+        },
+        "1": {
+          "1": "Vil cacofonía contra Cordura"
+        },
+        "2": {
+          "1": "Vil cacofonía contra Resolución"
+        },
+        "3": {
+          "1": "Tirada de Fuerza contra quien le sujete las extremidades"
+        },
+        "4": {
+          "1": "Tirada de Fuerza contra quien le sujete la cabeza"
+        }
+      },
+      "EMPLEADOS": {
+        "0": {
+          "5": "Fugitivo buscado"
+        },
+        "1": {
+          "5": "Deudas de juego"
+        },
+        "3": {
+          "5": "Noble de incógnito"
+        },
+        "4": {
+          "0": "Ermitaño",
+          "5": "No cualificado"
+        },
+        "5": {
+          "5": "Ladrón"
+        },
+        "6": {
+          "5": "Asesino en un encargo"
+        },
+        "7": {
+          "5": "Sectario oscuro"
+        },
+        "8": {
+          "5": "Poseído por un demonio"
+        },
+        "11": {
+          "0": "Mozo de cuadra",
+          "5": "Habla con los demonios"
+        },
+        "12": {
+          "0": "Músico",
+          "5": "Habla con los ángeles"
+        },
+        "13": {
+          "5": "Cazador de recompensas"
+        },
+        "14": {
+          "5": "Sus padres necesitan dinero"
+        },
+        "15": {
+          "5": "Espía de la inquisición"
+        },
+        "16": {
+          "5": "Sirviente del Traidor"
+        },
+        "17": {
+          "5": "Prisionero fugado"
+        },
+        "18": {
+          "5": "Ángel disfrazado"
+        },
+        "19": {
+          "5": "Escapó de los Infiernos"
+        }
+      },
+      "SANTOS": {
+        "0": {
+          "0": "Binjeer el Benevolente",
+          "1": "Curación",
+          "2": "Sangre victoriosa",
+          "3": "+3d5 de curación por vial"
+        },
+        "1": {
+          "0": "Peityr el Tallista",
+          "1": "Carpintería",
+          "3": "+5 a carpintería"
+        },
+        "2": {
+          "0": "Merthwyn el Cantor",
+          "1": "Canción"
+        },
+        "3": {
+          "0": "Ulek el Ahogado",
+          "2": "Varios huesos"
+        },
+        "4": {
+          "0": "Fedalin de Merone",
+          "1": "Lengua escrita",
+          "2": "Húmero (en un cetro metálico)",
+          "3": "+1d5 de daño a los demonios"
+        },
+        "5": {
+          "0": "Dunast el Herrero",
+          "1": "Herrería",
+          "3": "+5 a herrería",
+          "5": {
+            "hab": "Herrería"
+          }
+        },
+        "6": {
+          "1": "Navegación",
+          "3": "+5 a pilotar por mar"
+        },
+        "7": {
+          "0": "Dyszmare el Inocente",
+          "1": "Peregrinaciones y viajes",
+          "2": "Falanges del pie",
+          "3": "Vuelve a tirar un resultado de viaje"
+        },
+        "8": {
+          "0": "Canterina la Bella"
+        },
+        "9": {
+          "0": "Rakhil de Bufarla",
+          "1": "Lenguaje y verdad",
+          "2": "Huesos carpianos"
+        },
+        "10": {
+          "0": "El Bendito Tomarre",
+          "1": "Sacrificio y humildad",
+          "2": "Cuenco de cobre"
+        },
+        "11": {
+          "2": "Puntas de flecha",
+          "3": "+5 a tiro con arco",
+          "5": {
+            "hab": "Tiro con arco"
+          }
+        },
+        "12": {
+          "2": "Mano derecha"
+        },
+        "13": {
+          "1": "Maternidad y nacimiento",
+          "2": "Placenta seca"
+        },
+        "14": {
+          "2": "Cúbito"
+        },
+        "15": {
+          "1": "Secretos y fórmulas",
+          "2": "Globo ocular en líquido",
+          "3": "+5 a sabiduría antigua",
+          "5": {
+            "hab": "Sabiduría antigua"
+          }
+        },
+        "16": {
+          "0": "Tuelan y Tuelash",
+          "1": "Batallas y luchas",
+          "2": "Dientes y mandíbula"
+        },
+        "17": {
+          "2": "Pluma negra"
+        },
+        "18": {
+          "1": "Minas y lugares profundos",
+          "2": "Clavícula",
+          "3": "+5 a una salvación contra Miedo"
+        },
+        "19": {
+          "3": "+5 a Resolución"
+        }
+      },
+      "RITUALES": {
+        "0": "Quemar incienso.",
+        "1": "Recitar una oración.",
+        "2": "Lectura devocional diaria.",
+        "3": "Construir un santuario en miniatura con piedrecitas.",
+        "4": "Construir un tótem con ramas y hierba.",
+        "5": "Escribir palabras y quemar el papel.",
+        "6": "Orar sobre una comida e ingerirla.",
+        "7": "Dibujar un glifo sagrado en una piedra pequeña.",
+        "8": "Meditación matutina.",
+        "9": "Ofrenda de sangre propia."
+      },
+      "BONOS_SANTUARIO": {
+        "0": "La Resolución mínima sube a 5.",
+        "1": "La Fe mínima sube a 5.",
+        "2": "Bonificador de +5 a una habilidad relacionada con el dominio del santo.",
+        "3": "Cada noche recupera 1d5 puntos extra de Salud.",
+        "4": "El mínimo de un atributo al azar sube 5 puntos.",
+        "5": "El mínimo de una salvación al azar sube 5 puntos.",
+        "6": "Te recuperas de una enfermedad no mortal en la mitad del tiempo.",
+        "7": "Restas 1 de las tiradas de desesperación.",
+        "8": "Viajas 3 km más rápido de lo normal.",
+        "9": "Restas 1 de las tiradas en la tabla de Heridas."
+      },
+      "ANGELES": {
+        "0": {
+          "n": "Ángel de la Curación",
+          "dominio": "Sanación y bienestar"
+        },
+        "1": {
+          "n": "Ángel de la Devastación",
+          "dominio": "Aniquilación"
+        },
+        "2": {
+          "n": "Ángel de la Ira",
+          "dominio": "Guerra y batallas"
+        },
+        "3": {
+          "n": "Ángel de los Misterios",
+          "dominio": "Conocimiento oculto y secretos"
+        },
+        "4": {
+          "n": "Ángel del Peregrinaje",
+          "dominio": "Viaje y movimiento"
+        },
+        "5": {
+          "n": "Ángel de la Protección",
+          "dominio": "Protección y custodia"
+        },
+        "6": {
+          "n": "Ángel de la Ruina",
+          "dominio": "Destrucción y renacimiento"
+        }
+      },
+      "LOCALIZACION": {
+        "0": "la cabeza",
+        "1": "el torso",
+        "2": "el torso",
+        "3": "el torso",
+        "4": "el torso",
+        "5": "el torso",
+        "6": "el brazo izquierdo",
+        "7": "el brazo derecho",
+        "8": "la pierna izquierda",
+        "9": "la pierna derecha"
+      },
+      "CLASES_ESTADO": {
+        "herida": "Herida",
+        "enfermedad": "Enfermedad",
+        "desesperacion": "Desesperación",
+        "bendicion": "Bendición",
+        "otro": "Otro"
+      },
+      "CATEGORIAS": {
+        "animal": "Animales y bestias",
+        "gente": "Gente",
+        "demonio": "Demonios",
+        "infernal": "Soldados y bestias infernales",
+        "jinete": "Jinetes del vicio",
+        "espiritu": "Espíritus y fantasmas",
+        "angel": "Ángeles",
+        "aventura": "Aventuras"
+      },
+      "TIPOS_ITEM": {
+        "vicio": "Vicio",
+        "arma": "Arma",
+        "armadura": "Armadura",
+        "equipo": "Equipo",
+        "tatuaje": "Tatuaje de poder",
+        "plegaria": "Plegaria",
+        "reliquia": "Reliquia",
+        "santuario": "Santuario",
+        "protesis": "Prótesis",
+        "poder": "Poder"
+      },
+      "EFECTO_PODER": {
+        "Mentiras": {
+          "falla": "Les da crédito: tira 1d10. Con 1-5 te marchas; con 6-10 atacas a los aliados."
+        },
+        "Pesadilla": {
+          "falla": "Perdido 2d10 minutos en una pesadilla."
+        },
+        "Tragar": {
+          "falla": "No puede actuar dentro del estómago."
+        }
+      },
+      "HABLADAS": {
+        "0": {
+          "n": "No hay motivo para temer",
+          "l": "Mientras se recita",
+          "e": "Da ventaja a las salvaciones de Miedo.",
+          "dura": "Mientras se recite"
+        },
+        "1": {
+          "n": "No caigáis en el pesar",
+          "e": "Con una salvación de Fe exitosa evita recibir Pesar."
+        },
+        "2": {
+          "n": "Recios eran sus corazones",
+          "e": "+10 temporal a la Resolución."
+        },
+        "3": {
+          "n": "Hay solaz en la calidez de las escrituras",
+          "e": "Un objetivo que se ofrezca duerme profundamente toda una noche (+5 a Salud)."
+        },
+        "4": {
+          "n": "Fuertes de manos y corazón"
+        },
+        "5": {
+          "n": "Auxilio en la palabra sagrada",
+          "dura": "Media hora"
+        },
+        "6": {
+          "n": "Abundante en sabiduría y conocimiento",
+          "dura": "Media hora"
+        },
+        "7": {
+          "n": "Una mente hábil es una herramienta santa",
+          "e": "+10 temporal a una habilidad conocida."
+        },
+        "8": {
+          "n": "Que esta luz sea un faro de verdad",
+          "e": "Muestra entidades invisibles y suma 1d5 niveles de fatiga a quien la recite.",
+          "dura": "Media hora"
+        }
+      },
+      "ESCRITAS": {
+        "0": {
+          "e": "Resta 1 de las tiradas de desesperación."
+        },
+        "1": {
+          "e": "Inflige 1d5 puntos de daño extra a los demonios."
+        },
+        "2": {
+          "e": "Suma 5 a Fe."
+        },
+        "3": {
+          "e": "Mejora una habilidad en 5 puntos: escribe cuál."
+        },
+        "4": {
+          "n": "Protección",
+          "e": "+1 a PA a menos que la cinta sea destruida."
+        },
+        "5": {
+          "n": "Reliquia",
+          "c": "Gratis",
+          "e": "Contiene los poderes de la reliquia por la que se intercambió."
+        },
+        "6": {
+          "e": "Ventaja en una tirada de enfermedad."
+        },
+        "7": {
+          "e": "Permite infligir daño a un demonio."
+        }
+      },
+      "MODS": {
+        "pa": "Protección",
+        "salud": "Salud máxima"
+      },
+      "PESAR": {
+        "0": "Actuar (cantar, tocar, narrar)",
+        "1": "Rezar o dar un sermón o discurso inspirador",
+        "2": "Cocinar o comer una gran comida",
+        "3": "Compartir una bebida fuerte o fumar",
+        "4": "Sexo consensuado"
+      },
+      "NUEVO": {
+        "arma": "Arma nueva",
+        "armadura": "Protección nueva",
+        "equipo": "Objeto nuevo",
+        "plegaria": "Plegaria nueva",
+        "reliquia": "Reliquia nueva",
+        "tatuaje": "Tatuaje nuevo",
+        "santuario": "Santuario nuevo",
+        "protesis": "Prótesis nueva"
+      },
+      "DIARIOS": {
+        "0": {
+          "0": "Manual: reglas"
+        },
+        "1": {
+          "0": "Manual: bestiario"
+        },
+        "2": {
+          "0": "Aventura: La capilla del Amanecer"
+        },
+        "3": {
+          "0": "Aventura: Mal despertar"
+        },
+        "4": {
+          "0": "Aventura: El festival de san Sangreshín"
+        },
+        "5": {
+          "0": "Aventura: Aquí vienen los salvadores"
+        },
+        "6": {
+          "0": "Aventura: La Señora de los Dolores"
+        },
+        "7": {
+          "0": "Aventura: Madre"
+        },
+        "8": {
+          "0": "Aventura: Dulces sueños"
+        },
+        "9": {
+          "0": "Aventura: Hermanas de piedra"
+        },
+        "10": {
+          "0": "Aventura: El pozo del deseo"
+        }
+      },
+      "PROTECCIONES": {
+        "1": {
+          "0": "Armadura de cuero"
+        },
+        "2": {
+          "0": "Cota de malla",
+          "3": "(D) en tiradas de natación. Ruidosa."
+        },
+        "3": {
+          "0": "Armadura de placas",
+          "3": "(D) en tiradas de natación. Ruidosa. Lleva un asalto más moverse entre alcances."
+        },
+        "4": {
+          "3": "No pierde PA salvo que se decida absorber todo el daño de un ataque, lo que lo hace astillas."
+        }
+      },
+      "EQUIPO": {
+        "0": {
+          "0": "Abrojos (bolsa)"
+        },
+        "1": {
+          "0": "Antorchas (5)"
+        },
+        "2": {
+          "0": "Bolsa de monedas"
+        },
+        "3": {
+          "0": "Capa encerada"
+        },
+        "4": {
+          "0": "Cepo de oso"
+        },
+        "5": {
+          "0": "Cofre pequeño"
+        },
+        "6": {
+          "0": "Cuerda (15 m)"
+        },
+        "7": {
+          "0": "Gancho de escalada"
+        },
+        "8": {
+          "0": "Herramientas de ladrón"
+        },
+        "9": {
+          "0": "Herramientas de oficio"
+        },
+        "10": {
+          "0": "Incensario (elaborado)"
+        },
+        "11": {
+          "0": "Incensario (sencillo)"
+        },
+        "12": {
+          "0": "Instrumento (de cuerda)"
+        },
+        "13": {
+          "0": "Instrumento (flauta simple)"
+        },
+        "14": {
+          "0": "Instrumento (tambor)"
+        },
+        "15": {
+          "0": "Kit de trampas"
+        },
+        "16": {
+          "0": "Libro en blanco (sencillo)"
+        },
+        "17": {
+          "0": "Libro en blanco (bueno)"
+        },
+        "18": {
+          "0": "Libro en blanco (elaborado)"
+        },
+        "19": {
+          "0": "Linterna (básica)"
+        },
+        "20": {
+          "0": "Linterna (ojo de buey)"
+        },
+        "22": {
+          "0": "Odre (agua)"
+        },
+        "23": {
+          "0": "Odre (vino o cerveza barata)"
+        },
+        "24": {
+          "0": "Odre (vino o cerveza buena)"
+        },
+        "25": {
+          "0": "Pértiga (3 m)"
+        },
+        "26": {
+          "0": "Pluma, tintero, pergamino"
+        },
+        "27": {
+          "0": "Raciones (7)",
+          "4": "Siete raciones."
+        },
+        "28": {
+          "0": "Relicario (sencillo)"
+        },
+        "29": {
+          "0": "Relicario (bueno)"
+        },
+        "30": {
+          "0": "Relicario (elaborado)"
+        },
+        "32": {
+          "0": "Trampa de lazo"
+        },
+        "33": {
+          "0": "Turíbulo",
+          "4": "Permite usar un incienso durante el combate. Puede requerir una tirada de Agilidad para que el humo llegue a los aliados y no a los enemigos."
+        },
+        "34": {
+          "0": "Velas (5)"
+        },
+        "35": {
+          "0": "Yesca y pedernal"
+        },
+        "36": {
+          "0": "Incienso ceremonial",
+          "4": "Un incienso ceremonial de aroma placentero."
+        },
+        "37": {
+          "0": "Filosueño",
+          "4": "Sueño reparador durante 3d5 horas: reduce el Pesar en 2 y recupera 2d10 de Salud."
+        },
+        "38": {
+          "0": "Polvo de semilla roja",
+          "4": "(V) en tiradas de Fuerza y Combate durante 1d5 asaltos."
+        },
+        "39": {
+          "0": "Incienso purificador",
+          "4": "Se usa durante los exorcismos (48)."
+        },
+        "40": {
+          "0": "Resina de savia áspera",
+          "4": "(V) en tiradas contra ataques de vil cacofonía durante 1d5 asaltos."
+        },
+        "41": {
+          "4": "Otorga (V) a tiradas de Intelecto durante 2d10 minutos."
+        },
+        "42": {
+          "0": "Susurros de tumba",
+          "4": "Estado trascendental durante 1d5 horas: (V) a las salvaciones de Fe y Resolución, pero falla automáticamente las de Miedo y Cordura."
+        },
+        "43": {
+          "0": "Óleo matademonios (x5)",
+          "2": "Untos y óleos",
+          "4": "Ignora la invulnerabilidad de un demonio y añade 1d5 al daño del arma. Dura todo un combate."
+        },
+        "44": {
+          "0": "Hasot (x5)",
+          "2": "Untos y óleos",
+          "4": "Causa 1d5 de daño, pero detiene inmediatamente el sangrado sin una tirada de habilidad."
+        },
+        "45": {
+          "0": "Mirrosh (x5)",
+          "2": "Untos y óleos",
+          "4": "Se aplica a las vendas. Evita la infección y restaura 2d5 de Salud."
+        },
+        "46": {
+          "0": "Bova de tiro",
+          "2": "Animales y vehículos"
+        },
+        "47": {
+          "0": "Bova de monta",
+          "2": "Animales y vehículos"
+        },
+        "48": {
+          "0": "Bova de guerra",
+          "2": "Animales y vehículos"
+        },
+        "49": {
+          "2": "Animales y vehículos"
+        },
+        "50": {
+          "2": "Animales y vehículos"
+        },
+        "51": {
+          "2": "Animales y vehículos"
+        },
+        "52": {
+          "2": "Animales y vehículos"
+        },
+        "53": {
+          "0": "Carrillo de mano",
+          "2": "Animales y vehículos"
+        },
+        "54": {
+          "0": "Libro de destierro",
+          "4": "Permite exorcizar al espíritu."
+        },
+        "55": {
+          "0": "Agua bendita",
+          "4": "(V) a 1 prueba de Fuerza durante un exorcismo."
+        },
+        "56": {
+          "0": "Vestiduras de exorcismo",
+          "4": "(V) a las salvaciones de Miedo durante un exorcismo."
+        }
+      },
+      "ALIAS": {
+        "Mirrosh": "Mirrosh (x5)",
+        "Antorcha": "Antorchas (5)",
+        "Flauta de madera": "Instrumento (flauta simple)",
+        "Vela": "Velas (5)",
+        "Tinta y pluma": "Pluma, tintero, pergamino"
+      }
+    }
   }
 }

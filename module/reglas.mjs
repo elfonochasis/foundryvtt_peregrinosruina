@@ -1,5 +1,6 @@
 /** Reglas puras, sin Foundry: se prueban en tests/reglas.test.mjs. Entre paréntesis, la página del manual. */
 import * as C from "./config.mjs";
+import { t } from "./i18n.mjs";
 
 /** El d100 va de 00 a 99 (27). */
 export const d100 = r => r % 100;
@@ -49,9 +50,9 @@ export function enAlcance(pasos, [min, max]) {
 
 /** Tirada de muerte, 1d10 (30). */
 export const muerte = d => (d === 1 ? "consciente" : d <= 6 ? "salvacion" : "estertores");
-export const saldoMuerte = r => (r.critico ? { t: "Recuperas la consciencia en 1d10 minutos. Tu Salud máxima se reduce en 1 permanentemente.", dados: "1d10", salud: "1" }
-  : r.exito ? { t: "Recuperas la consciencia en 2d10 minutos. Tu Salud máxima se reduce en 1d5 permanentemente.", dados: "2d10", salud: "1d5" }
-    : r.pifia ? { t: "Sangrientos estertores de muerte.", muere: true } : { t: "Morirás en 1d5 asaltos si no te ayudan.", dados: "1d5" });
+export const saldoMuerte = r => (r.critico ? { t: t("peregrinosruina.UI.RecuperasLaConscienciaEn1d10Minutos"), dados: "1d10", salud: "1" }
+  : r.exito ? { t: t("peregrinosruina.UI.RecuperasLaConscienciaEn2d10Minutos"), dados: "2d10", salud: "1d5" }
+    : r.pifia ? { t: t("peregrinosruina.UI.SangrientosEstertoresDeMuerte"), muere: true } : { t: t("peregrinosruina.UI.MorirasEn1d5AsaltosSiNo"), dados: "1d5" });
 
 /** Requisito de una habilidad: basta un camino del árbol, salvo que no tenga (13). Arte y Artesanía suben sobre sí mismas. */
 export function cumpleRequisito(nombre, tiene) {
@@ -116,7 +117,7 @@ export function peregrino(e) {
   const deOficio = oficio.habilidades.includes(e.oficioHabilidad) ? e.oficioHabilidad : oficio.habilidades[0];
   mete(deOficio, C.habilidad(deOficio).nivel, oficio.foco);
   if (tras.habilidad) mete(tras.habilidad, C.habilidad(tras.habilidad).nivel);
-  if (tras.artesania) { const h = habs.find(x => x.nombre === "Artesanía"); if (h) { if (h.nivel === "aprendiz") h.nivel = "oficial"; } else mete("Artesanía", "oficial"); }
+  if (tras.artesania) { const h = habs.find(x => x.nombre === "Artesanía"); if (h) { if (h.nivel === "aprendiz") h.nivel = "oficial"; } else mete(t("peregrinosruina.Datos._.Artesania"), "oficial"); }
 
   return {
     system: {

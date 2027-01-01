@@ -3,6 +3,7 @@ import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { ACCIONES, desesperacion, tirar } from "./tirada.mjs";
 import { aviso, miPersonaje, tira } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ID } = C;
@@ -15,7 +16,7 @@ export const refrescarMesa = foundry.utils.debounce(() => { if (abierta?.rendere
 
 export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
-    id: "pr-mesa", classes: [ID, "pr-hoja", "pr-mesa"], tag: "form", window: { title: "Mesa del Maestresala", icon: "fa-solid fa-book-skull", resizable: true }, position: { width: 560, height: 760 }, form: { submitOnChange: false, closeOnSubmit: false },
+    id: "pr-mesa", classes: [ID, "pr-hoja", "pr-mesa"], tag: "form", window: { title: "peregrinosruina.UI.MesaDelMaestresala", icon: "fa-solid fa-book-skull", resizable: true }, position: { width: 560, height: 760 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: {
       abrir: (ev, el) => fromUuidSync(el.dataset.uuid)?.sheet.render({ force: true }),
       viajar: Mesa.#viajar, hayEncuentro: Mesa.#hayEncuentro, tipoEncuentro: Mesa.#tipoEncuentro, pedir: Mesa.#pedir, desesperar: Mesa.#desesperar, empleado: Mesa.#empleado, demonio: Mesa.#demonio,
@@ -32,7 +33,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
       v: this.v, gm: game.user.isGM, medios: mapa(C.VIAJE), pasos: mapa(C.PASOS), lugares: C.ENCUENTROS.lugares, dondes: mapa(C.ENCUENTROS.donde), rasgos: C.RASGOS,
       km: C.VIAJE[this.v.medio][Object.keys(C.PASOS).indexOf(this.v.paso) + 1], resonancia: resonancia(), niveles: Object.fromEntries(C.TITULOS.map((t, i) => [i + 1, `${i + 1}. ${t}`])),
       grupo: g.map(a => ({ uuid: a.uuid, nombre: a.name, img: a.img, clase: C.CLASES[a.system.clase].label, s: a.system, estados: a.estados.length, sangra: a.system.sangrado })),
-      tablas: ["¿Qué mantiene abierta la boca?", "¿Qué se ve en el interior?", "Encuentros aleatorios", "Señales de posesión", "Animal poseído: mejoras", "Mortalidad de la plaga", "Tipo de ritual", "Bonificadores del santuario", "Partes de bestia infernal"]
+      tablas: [tr("peregrinosruina.UI.QueMantieneAbiertaLaBoca"), tr("peregrinosruina.UI.QueSeVeEnElInterior"), tr("peregrinosruina.UI.EncuentrosAleatorios"), tr("peregrinosruina.UI.SenalesDePosesion"), tr("peregrinosruina.UI.AnimalPoseidoMejoras"), tr("peregrinosruina.UI.MortalidadDeLaPlaga"), tr("peregrinosruina.UI.TipoDeRitual"), tr("peregrinosruina.UI.BonificadoresDelSantuario"), tr("peregrinosruina.UI.PartesDeBestiaInfernal")]
     };
   }
 
@@ -50,7 +51,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
     const { medio, paso } = this.v;
     const [nombre, fatiga, dado] = C.PASOS[paso];
     const km = C.VIAJE[medio][Object.keys(C.PASOS).indexOf(paso) + 1];
-    return aviso(null, "Una jornada de camino", `${C.VIAJE[medio][0]}, a paso ${nombre.toLowerCase()}: ${km} km.`, { pag: 43, botones: dado ? [{ accion: "jornada", icono: "fa-person-hiking", texto: "Salvación de Cuerpo", medio, fatiga, dado, para: "todos" }] : [] });
+    return aviso(null, tr("peregrinosruina.UI.UnaJornadaDeCamino"), `${C.VIAJE[medio][0]}, a paso ${nombre.toLowerCase()}: ${km} km.`, { pag: 43, botones: dado ? [{ accion: "jornada", icono: "fa-person-hiking", texto: tr("peregrinosruina.UI.SalvacionDeCuerpo"), medio, fatiga, dado, para: "todos" }] : [] });
   }
 
   static async #hayEncuentro() {
@@ -60,7 +61,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
     const d = R.d100(r.total);
     const hay = d < pct;
     if (hay && lugar) this.v.lugar = lugar;
-    await aviso(null, hay ? "Hay un encuentro" : "El camino está tranquilo", `${nombre}, de ${this.v.noche ? "noche" : "día"}: ${d} contra ${pct} %.${hay ? ` ${lugar ? `Tira el tipo en la columna de ${que.toLowerCase()}.` : que}` : ""}`, { rolls: [r], pag: 59, modo: "gm" });
+    await aviso(null, hay ? tr("peregrinosruina.UI.HayUnEncuentro") : tr("peregrinosruina.UI.ElCaminoEstaTranquilo"), tr("peregrinosruina.UI.NombreDePDContraPct", { nombre, p: this.v.noche ? tr("peregrinosruina.UI.Noche") : tr("peregrinosruina.UI.Dia"), d, pct, p2: hay ? ` ${lugar ? tr("peregrinosruina.UI.TiraElTipoEnLaColumna", { p: que.toLowerCase() }) : que}` : "" }), { rolls: [r], pag: 59, modo: "gm" });
     return this.render();
   }
 
@@ -68,15 +69,15 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
     const r = await tira("1d100");
     const d = R.d100(r.total);
     const tipo = R.encuentro(d, this.v.lugar);
-    const lineas = resonancia() ? [`Resonancia de las reliquias del grupo: ${resonancia()}. Súmala al porcentaje de encontrar espíritus en ruinas (54).`] : [];
+    const lineas = resonancia() ? [tr("peregrinosruina.UI.ResonanciaDeLasReliquiasDelGrupo", { p: resonancia() })] : [];
     return aviso(null, tipo, `${C.ENCUENTROS.lugares[this.v.lugar]}: ${d}.`, { rolls: [r], lineas, pag: 59, modo: "gm" });
   }
 
   static #pedir() {
-    return aviso(null, `Salvación de ${C.RASGOS[this.v.rasgo]}`, "El Maestresala pide una tirada.", { botones: [{ accion: "salvar", icono: "fa-dice-d20", texto: `Tirar ${C.RASGOS[this.v.rasgo]}`, clave: this.v.rasgo, para: "todos" }] });
+    return aviso(null, tr("peregrinosruina.UI.SalvacionDeRasgo", { rasgo: C.RASGOS[this.v.rasgo] }), tr("peregrinosruina.UI.ElMaestresalaPideUnaTirada"), { botones: [{ accion: "salvar", icono: "fa-dice-d20", texto: tr("peregrinosruina.UI.TirarRasgo", { rasgo: C.RASGOS[this.v.rasgo] }), clave: this.v.rasgo, para: "todos" }] });
   }
   static #desesperar() {
-    return aviso(null, "Una visión dantesca", "El Maestresala pide una tirada de desesperación.", { pag: 26, botones: [{ accion: "desesperar", icono: "fa-cloud-showers-heavy", texto: "Tirada de desesperación", para: "todos" }] });
+    return aviso(null, tr("peregrinosruina.UI.UnaVisionDantesca"), tr("peregrinosruina.UI.ElMaestresalaPideUnaTiradaDe"), { pag: 26, botones: [{ accion: "desesperar", icono: "fa-cloud-showers-heavy", texto: tr("peregrinosruina.UI.TiradaDeDesesperacion"), para: "todos" }] });
   }
 
   static async #empleado() {
@@ -90,10 +91,10 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
     const n = this.v.nivel, d = R.demonio(n), titulo = C.TITULOS[n - 1];
     const libres = [...C.PODERES], poderes = [];
     while (poderes.length < d.poderes) { const r = await tira(`1d${libres.length}`); poderes.push(libres.splice(r.total - 1, 1)[0]); }
-    const especiales = [{ nombre: "Posesión", texto: "Puede poseer personas, animales u objetos." }, ...(d.cacofonia ? [{ nombre: "Vil cacofonía", texto: "Ataque mental, físico y espiritual en un único envite psíquico.", salva: "resolucion", dano: "1d5" }] : []), ...poderes.map(p => ({ nombre: p.nombre, texto: p.efecto, salva: p.salva, dano: p.dano }))];
-    const a = await Actor.implementation.create({ name: `Demonio (${titulo.toLowerCase()})`, type: "criatura", img: C.icono("act-demonio"), system: {
+    const especiales = [{ nombre: tr("peregrinosruina.UI.Posesion"), texto: tr("peregrinosruina.UI.PuedePoseerPersonasAnimalesUObjetos") }, ...(d.cacofonia ? [{ nombre: tr("peregrinosruina.UI.VilCacofonia"), texto: tr("peregrinosruina.UI.AtaqueMentalFisicoYEspiritualEn"), salva: "resolucion", dano: "1d5" }] : []), ...poderes.map(p => ({ nombre: p.nombre, texto: p.efecto, salva: p.salva, dano: p.dano }))];
+    const a = await Actor.implementation.create({ name: tr("peregrinosruina.UI.DemonioP", { p: titulo.toLowerCase() }), type: "criatura", img: C.icono("act-demonio"), system: {
       categoria: "demonio", nivel: n, combate: d.combate, instinto: d.instinto, pa: { value: d.pa, max: d.pa }, heridas: { value: d.heridas, max: d.heridas }, salud: { value: d.salud, max: d.salud }, ee: { value: d.ee, max: d.ee }, invulnerable: true,
-      ataques: [{ nombre: "Ataque", formula: `${d.dados}d10`, tipo: "masivo" }], especiales, pagina: "64", notas: `<p>Puede alejarse ${C.DISTANCIA_BOCA[n - 1]} de una boca del Infierno en forma corpórea.</p>` } });
+      ataques: [{ nombre: tr("peregrinosruina.UI.Ataque"), formula: `${d.dados}d10`, tipo: "masivo" }], especiales, pagina: "64", notas: `<p>${tr("peregrinosruina.UI.PuedeAlejarsePDeUnaBoca", { p: C.DISTANCIA_BOCA[n - 1] })}</p>` } });
     return a.sheet.render({ force: true });
   }
 }
@@ -101,20 +102,20 @@ const mapa = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v[0]]
 
 ACCIONES.jornada = async (m, d) => {
   const pj = miPersonaje();
-  if (!pj) return ui.notifications.warn("Selecciona la ficha de tu personaje.");
-  return tirar(pj, "cuerpo", { titulo: "Forzar la marcha", tras: async res => {
-    if (res.exito) return { lineas: ["Aguanta el ritmo."] };
+  if (!pj) return ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje"));
+  return tirar(pj, "cuerpo", { titulo: tr("peregrinosruina.UI.ForzarLaMarcha"), tras: async res => {
+    if (res.exito) return { lineas: [tr("peregrinosruina.UI.AguantaElRitmo")] };
     await pj.cambiarFatiga(d.fatiga);
     const r = await tira(d.dado);
     const c = R.complicacion(r.total, d.medio);
-    const lineas = [`+${d.fatiga} de fatiga.`, c.texto, c.tiempo].filter(Boolean), rolls = [r];
-    if (c.percance) { const p = await tira("1d100"); rolls.push(p); lineas.push(`El percance ocurre tras el ${p.total} % de la distancia.`); }
+    const lineas = [tr("peregrinosruina.UI.FatigaDeFatiga", { fatiga: d.fatiga }), c.texto, c.tiempo].filter(Boolean), rolls = [r];
+    if (c.percance) { const p = await tira("1d100"); rolls.push(p); lineas.push(tr("peregrinosruina.UI.ElPercanceOcurreTrasElTotal", { total: p.total })); }
     if (d.medio === "pie" && r.total === 10) await pj.heridaDeTabla("contundente");
     return { lineas, rolls };
   } });
 };
 ACCIONES.desesperar = async () => {
   const pj = miPersonaje();
-  if (!pj) return ui.notifications.warn("Selecciona la ficha de tu personaje.");
+  if (!pj) return ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje"));
   return desesperacion(pj);
 };

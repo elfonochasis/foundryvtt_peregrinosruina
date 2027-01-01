@@ -2,6 +2,7 @@ import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { MODS } from "./datos.mjs";
 import { nota, tira } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const { ID, icono } = C;
 const ARTE = { peregrino: "act-peregrino", criatura: "act-criatura", empleado: "act-empleado" };
@@ -42,7 +43,7 @@ export class PRActor extends Actor {
     if (this.esPeregrino) {
       const f = this.system.fatiga;
       if (f >= 7) mete(-1, "Exhausto");
-      else if (C.FATIGA.slice(0, f).some(g => g.includes(clave))) mete(-1, `Fatiga ${f}`);
+      else if (C.FATIGA.slice(0, f).some(g => g.includes(clave))) mete(-1, tr("peregrinosruina.UI.FatigaF", { f }));
     }
     for (const [id, e] of Object.entries(C.ESTADOS)) if (this.statuses?.has(id)) {
       if (e.d?.includes(clave)) mete(-1, e.label);
@@ -53,9 +54,9 @@ export class PRActor extends Actor {
       if (i.system.ventaja[clave]) mete(1, i.name);
     }
     if (this.esPeregrino) {
-      if (clave === "agilidad" && game.combat?.combatants.some(c => c.actorId === this.id)) for (const a of this.itemTypes.arma) if (a.system.equipada && a.system.agilidad) mete(a.system.agilidad, `${a.name} en combate`);
-      if (natacion && this.itemTypes.armadura.some(a => a.system.equipada && a.system.pa.max > 1)) mete(-1, "Armadura o ropa pesada");
-      if (clave === "cuerpo" && this.escrita("salud")) mete(1, "Plegaria Salud (enfermedad)", false);
+      if (clave === "agilidad" && game.combat?.combatants.some(c => c.actorId === this.id)) for (const a of this.itemTypes.arma) if (a.system.equipada && a.system.agilidad) mete(a.system.agilidad, tr("peregrinosruina.UI.NameEnCombate", { name: a.name }));
+      if (natacion && this.itemTypes.armadura.some(a => a.system.equipada && a.system.pa.max > 1)) mete(-1, tr("peregrinosruina.UI.ArmaduraORopaPesada"));
+      if (clave === "cuerpo" && this.escrita("salud")) mete(1, tr("peregrinosruina.UI.PlegariaSaludEnfermedad"), false);
       for (const t of this.itemTypes.tatuaje) if (t.system.ventaja && t.system.activo && !t.system.usado) lista.push({ signo: 1, motivo: t.name, puesto: false, tatuaje: t.id });
     }
     return lista;
@@ -133,7 +134,7 @@ export class PRActor extends Actor {
     const res = { origen, total: dano.total, tipo: C.TIPOS_DANO[dano.tipo], notas: [] };
     const deshacer = {};
     if (this.system.invulnerable && !dano.sagrada) {
-      res.notas.push("Las armas comunes no lo hieren.");
+      res.notas.push(tr("peregrinosruina.UI.LasArmasComunesNoLoHieren"));
       return this.#cuentaDano(res, { responde });
     }
     if (this.type === "empleado") { // Un impacto, una Herida (56).
@@ -148,7 +149,7 @@ export class PRActor extends Actor {
       const escudo = astillar ? this.itemTypes.armadura.find(i => i.system.escudo && i.system.equipada && i.system.pa.value) : null;
       if (escudo) {
         await escudo.update({ "system.pa.value": 0, "system.equipada": false });
-        neto = 0; res.notas.push(`${escudo.name} absorbe el golpe y queda hecho astillas.`);
+        neto = 0; res.notas.push(tr("peregrinosruina.UI.NameAbsorbeElGolpeYQueda", { name: escudo.name }));
       } else {
         const i = R.impacto({ dano: dano.total, pa: antes.pa, ignora: dano.ignora });
         neto = i.neto; res.pa = i.efectiva;
@@ -181,7 +182,7 @@ export class PRActor extends Actor {
   }
 
   #cuentaDano(res, { deshacer = {}, responde } = {}) {
-    const botones = Object.keys(deshacer).length && !this.esPeregrino ? [{ accion: "deshacer", icono: "fa-rotate-left", texto: "Deshacer", para: "gm" }] : [];
+    const botones = Object.keys(deshacer).length && !this.esPeregrino ? [{ accion: "deshacer", icono: "fa-rotate-left", texto: tr("peregrinosruina.UI.Deshacer"), para: "gm" }] : [];
     return nota(this, "dano", { ...res, nombre: this.name, botones }, { deshacer: { uuid: this.uuid, cambios: Object.entries(deshacer) }, responde });
   }
 
@@ -196,13 +197,13 @@ export class PRActor extends Actor {
     const h = C.HERIDAS[tipo][d - 1];
     const gravedad = C.GRAVEDAD[d - 1];
     const extra = [];
-    if (h.s || h.d || d > 1) await this.ponerEstado({ nombre: h.t.split(":")[0].replace(/\.$/, ""), clase: "herida", texto: h.t, d: h.d, sangrado: h.s ?? 0, gravedad, duracion: d > 1 ? `Unas ${d} semanas de recuperación` : "" });
-    if (h.p) { await this.cambiarPesar(h.p); extra.push(`+${h.p} de Pesar.`); }
+    if (h.s || h.d || d > 1) await this.ponerEstado({ nombre: h.t.split(":")[0].replace(/\.$/, ""), clase: "herida", texto: h.t, d: h.d, sangrado: h.s ?? 0, gravedad, duracion: d > 1 ? tr("peregrinosruina.UI.UnasDSemanasDeRecuperacion", { d }) : "" });
+    if (h.p) { await this.cambiarPesar(h.p); extra.push(tr("peregrinosruina.UI.PDePesar", { p: h.p })); }
     if (h.e && (h.e !== "dead" || !this.esPeregrino || d === 10)) await this.toggleStatusEffect(h.e, { active: true });
     if (h.f && this.esPeregrino) await this.toggleStatusEffect("llamas", { active: true });
     const botones = [];
-    if (h.f) botones.push({ accion: "dano", icono: "fa-fire", texto: `Tirar ${h.f}`, formula: h.f, tipo: "fuego", para: "dueno" });
-    if (this.esPeregrino && h.e !== "dead" && (d >= 8 || agotadas)) botones.push({ accion: "muerte", icono: "fa-skull", texto: d >= 8 && d < 10 ? "Tirada de muerte en 1d10 minutos" : "Tirada de muerte", para: "dueno" });
+    if (h.f) botones.push({ accion: "dano", icono: "fa-fire", texto: tr("peregrinosruina.UI.TirarF", { f: h.f }), formula: h.f, tipo: "fuego", para: "dueno" });
+    if (this.esPeregrino && h.e !== "dead" && (d >= 8 || agotadas)) botones.push({ accion: "muerte", icono: "fa-skull", texto: d >= 8 && d < 10 ? tr("peregrinosruina.UI.TiradaDeMuerteEn1d10Minutos") : tr("peregrinosruina.UI.TiradaDeMuerte"), para: "dueno" });
     return nota(this, "herida", { nombre: this.name, d, texto: h.t, gravedad, tipo: C.TIPOS_DANO[tipo], critico, agotadas, extra, botones }, { actor: this.uuid }, { rolls: roll ? [roll] : [] });
   }
 
@@ -215,7 +216,7 @@ export class PRActor extends Actor {
     }
     if (this.statuses.has("llamas")) {
       const roll = await tira("1d10");
-      await this.recibirDano({ total: roll.total, tipo: "fuego", directo: true, sagrada: true }, { origen: "En llamas" });
+      await this.recibirDano({ total: roll.total, tipo: "fuego", directo: true, sagrada: true }, { origen: tr("peregrinosruina.UI.EnLlamas") });
     }
   }
 

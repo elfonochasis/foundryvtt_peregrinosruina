@@ -1,6 +1,7 @@
 import { ID } from "./config.mjs";
 import { tirar } from "./tirada.mjs";
 import { aviso } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 /** Iniciativa (29): quien pasa la tirada de Agilidad actúa antes que el enemigo; quien falla, después. */
 export class PRCombat extends Combat {
@@ -11,7 +12,7 @@ export class PRCombat extends Combat {
       if (!c?.isOwner || !c.actor) continue;
       let initiative = c.actor.system.primero ? 3 : 1;
       if (c.actor.type !== "criatura") {
-        const r = await tirar(c.actor, c.actor.esPeregrino ? "agilidad" : "instinto", { titulo: "Iniciativa", rapido: true, tras: x => ({ lineas: [x.exito ? "Actúa antes que el enemigo." : "Actúa después del enemigo."] }) });
+        const r = await tirar(c.actor, c.actor.esPeregrino ? "agilidad" : "instinto", { titulo: tr("peregrinosruina.UI.Iniciativa"), rapido: true, tras: x => ({ lineas: [x.exito ? tr("peregrinosruina.UI.ActuaAntesQueElEnemigo") : tr("peregrinosruina.UI.ActuaDespuesDelEnemigo")] }) });
         if (!r) continue;
         initiative = r.exito ? 2 : 0;
       }
@@ -35,7 +36,7 @@ export class PRCombat extends Combat {
   async startCombat() {
     await this.rollInitiative(this.combatants.filter(c => c.initiative === null && c.actor?.type === "criatura").map(c => c.id));
     const faltan = this.combatants.filter(c => c.initiative === null).map(c => c.name);
-    if (faltan.length) ui.notifications.info(`Falta la iniciativa de ${faltan.join(", ")}.`);
+    if (faltan.length) ui.notifications.info(tr("peregrinosruina.UI.FaltaLaIniciativaDeP", { p: faltan.join(", ") }));
     await super.startCombat();
     return this.#saltarSorprendidos();
   }
@@ -52,7 +53,7 @@ export class PRCombat extends Combat {
 
   async aguantar(c) {
     await c.setFlag(ID, "aguanta", this.round + 1);
-    return aviso(c.actor, "Aguanta el ataque", "Atacará primero en el siguiente asalto.", { pag: 29 });
+    return aviso(c.actor, tr("peregrinosruina.UI.AguantaElAtaque"), tr("peregrinosruina.UI.AtacaraPrimeroEnElSiguienteAsalto"), { pag: 29 });
   }
 }
 
@@ -91,11 +92,11 @@ export function vestirRastreador(app, html) {
       b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); accion(); });
       controles.prepend(b);
     };
-    if (c.isOwner && combate.started && combate.combatant?.id === c.id) boton("fa-shield-heart", "Aguantar ataque: actuar primero el próximo asalto", c.getFlag(ID, "aguanta") === combate.round + 1, () => combate.aguantar(c));
+    if (c.isOwner && combate.started && combate.combatant?.id === c.id) boton("fa-shield-heart", tr("peregrinosruina.UI.AguantarAtaqueActuarPrimeroElProximo"), c.getFlag(ID, "aguanta") === combate.round + 1, () => combate.aguantar(c));
     if (game.user.isGM && combate.round <= 1) {
       const s = !!c.getFlag(ID, "sorprendido");
-      boton("fa-eye-slash", s ? "Sorprendido: no actúa en el primer asalto" : "Marcar como sorprendido", s, () => c.setFlag(ID, "sorprendido", !s));
-      if (!s && c.actor?.esPeregrino) boton("fa-person-circle-question", "Sorpresa: tirada de Miedo", false, async () => { const r = await tirar(c.actor, "miedo", { titulo: "Sorpresa", rapido: true }); if (r && !r.exito) await c.setFlag(ID, "sorprendido", true); });
+      boton("fa-eye-slash", s ? tr("peregrinosruina.UI.SorprendidoNoActuaEnElPrimer") : tr("peregrinosruina.UI.MarcarComoSorprendido"), s, () => c.setFlag(ID, "sorprendido", !s));
+      if (!s && c.actor?.esPeregrino) boton("fa-person-circle-question", tr("peregrinosruina.UI.SorpresaTiradaDeMiedo"), false, async () => { const r = await tirar(c.actor, "miedo", { titulo: tr("peregrinosruina.UI.Sorpresa"), rapido: true }); if (r && !r.exito) await c.setFlag(ID, "sorprendido", true); });
     }
   }
 }

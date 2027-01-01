@@ -1,1 +1,1 @@
-<article class="pr-tarjeta pr-nota"><header><h3>{{titulo}}</h3></header>{{#if texto}}<p>{{texto}}</p>{{/if}}{{#each lineas}}<p>{{this}}</p>{{/each}}{{> "systems/peregrinosruina/templates/chat-botones.hbs"}}{{#if pag}}<footer>Pág. {{pag}}</footer>{{/if}}</article>
+<article class="pr-tarjeta pr-nota"><header><h3>{{titulo}}</h3></header>{{#if texto}}<p>{{texto}}</p>{{/if}}{{#each lineas}}<p>{{this}}</p>{{/each}}{{> "systems/peregrinosruina/templates/chat-botones.hbs"}}{{#if pag}}<footer>{{localize "peregrinosruina.UI.PagPag" pag=pag}}</footer>{{/if}}</article>

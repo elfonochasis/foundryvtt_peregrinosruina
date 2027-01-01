@@ -1,5 +1,6 @@
 /** Datos de objetos a partir de las tablas: los usan la creación y los compendios. Sin dependencias de Foundry. */
 import * as C from "./config.mjs";
+import { registraDatos } from "./i18n.mjs";
 const { icono } = C;
 export const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const p = (t, pag) => ({ descripcion: t ? `<p>${t}</p>` : "", ...(pag ? { pagina: String(pag) } : {}) });
@@ -58,3 +59,5 @@ export const habilidad = ({ nombre, nivel, foco = "" }) => {
   const h = C.habilidad(nombre);
   return { name: nombre, type: "habilidad", img: icono(`hab-${slug(nombre)}`), system: { ...p(h.texto, h.nivel === "aprendiz" ? 14 : 15), nivel: nivel ?? h.nivel, foco, docta: h.docta } };
 };
+
+registraDatos({ PROTECCIONES, EQUIPO, ALIAS });

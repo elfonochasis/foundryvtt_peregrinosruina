@@ -3,10 +3,11 @@ import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { modoActual, opcionesDeModo } from "./modos.mjs";
 import { aviso, miPersonaje, nota, objetivo, pintar, pregunta, tira } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const { ID } = C;
 export const etiqueta = clave => ({ ...C.RASGOS, instinto: "Instinto", lealtad: "Lealtad" })[clave] ?? clave;
-const RESULTADO = r => (r.critico ? ["critico", "Crítico"] : r.exito ? ["exito", "Éxito"] : r.pifia ? ["pifia", "Pifia"] : ["fallo", "Fallo"]);
+const RESULTADO = r => (r.critico ? ["critico", tr("peregrinosruina.UI.Critico")] : r.exito ? ["exito", tr("peregrinosruina.UI.Exito")] : r.pifia ? ["pifia", "Pifia"] : ["fallo", "Fallo"]);
 
 /** Distancia en pasos entre dos fichas, o null si no se puede medir. */
 export function medir(a, b) {
@@ -18,7 +19,7 @@ export function medir(a, b) {
 function habilidadDeArma(actor, arma) {
   if (!actor.esPeregrino || !arma) return null;
   const distancia = arma.system.alcance.min !== "adyacente";
-  const orden = distancia ? ["Puntería", ...(arma.system.habilidad ? [arma.system.habilidad] : [])] : ["Entrenamiento militar", "Entrenamiento con armas"];
+  const orden = distancia ? [tr("peregrinosruina.Datos._.Punteria"), ...(arma.system.habilidad ? [arma.system.habilidad] : [])] : [tr("peregrinosruina.Datos._.EntrenamientoMilitar"), tr("peregrinosruina.Datos._.EntrenamientoConArmas")];
   return orden.map(n => actor.itemTypes.habilidad.find(h => h.name === n && h.system.aprendida)).find(Boolean) ?? null;
 }
 
@@ -27,16 +28,16 @@ function habilidadDeArma(actor, arma) {
  * o: {habilidad, ataque, rapido, titulo, fuentes, extra, tras, natacion, modo}. `tras(resultado)` añade líneas y botones a la tarjeta.
  */
 export async function tirar(actor, clave, o = {}) {
-  if (!actor?.isOwner) return ui.notifications.warn("No controlas a este personaje.");
+  if (!actor?.isOwner) return ui.notifications.warn(tr("peregrinosruina.UI.NoControlasAEstePersonaje"));
   const base = actor.system.total?.[clave];
-  if (base === undefined) return ui.notifications.warn(`${actor.name} no tiene ${etiqueta(clave)}.`);
+  if (base === undefined) return ui.notifications.warn(tr("peregrinosruina.UI.NameNoTieneClave", { name: actor.name, clave: etiqueta(clave) }));
   const atk = o.ataque;
   const fuentes = [...actor.fuentes(clave, o), ...(o.fuentes ?? [])];
-  if (atk?.distancia && actor.getFlag(ID, "apuntando")) fuentes.push({ signo: 1, motivo: "Apuntaste el asalto anterior", puesto: true });
+  if (atk?.distancia && actor.getFlag(ID, "apuntando")) fuentes.push({ signo: 1, motivo: tr("peregrinosruina.UI.ApuntasteElAsaltoAnterior"), puesto: true });
   const blanco = atk ? objetivo() : null;
   const pasos = blanco ? medir(actor.getActiveTokens?.()[0], blanco.token) : null;
   // «Aproximación diferida»: el demonio que ve el tatuaje ataca con (D) (24).
-  if (blanco && actor.esDemoniaco && blanco.actor.itemTypes.tatuaje?.some(t => t.system.activo && /aproximaci/i.test(t.name))) fuentes.push({ signo: -1, motivo: "Tatuaje: aproximación diferida", puesto: true });
+  if (blanco && actor.esDemoniaco && blanco.actor.itemTypes.tatuaje?.some(t => t.system.activo && /aproximaci/i.test(t.name))) fuentes.push({ signo: -1, motivo: tr("peregrinosruina.UI.TatuajeAproximacionDiferida"), puesto: true });
   const habs = clave in C.ATRIBUTOS && actor.esPeregrino ? actor.itemTypes.habilidad.filter(h => h.system.aprendida && !h.system.perdida) : [];
   const propuesta = o.habilidad ?? habilidadDeArma(actor, atk?.arma);
 
@@ -74,19 +75,19 @@ export async function tirar(actor, clave, o = {}) {
   if (atk) await resolverAtaque(actor, atk, res, v, blanco, { rolls, lineas, botones, flags });
 
   if (actor.esPeregrino && !res.exito) {
-    if (actor.estado("evitaPesar") && !o.sinEvitar) botones.push({ accion: "evitarPesar", icono: "fa-dove", texto: "Salvación de Fe para evitar el Pesar", para: "dueno", una: true });
-    else { const n = await actor.cambiarPesar(1); if (n) lineas.push(`+1 de Pesar (${actor.system.pesar.value}).`); }
-    if (res.pifia) botones.push({ accion: "desesperacion", icono: "fa-cloud-showers-heavy", texto: "Tirada de desesperación", exorcismo: !!o.exorcismo, para: "dueno", una: true });
+    if (actor.estado("evitaPesar") && !o.sinEvitar) botones.push({ accion: "evitarPesar", icono: "fa-dove", texto: tr("peregrinosruina.UI.SalvacionDeFeParaEvitarEl"), para: "dueno", una: true });
+    else { const n = await actor.cambiarPesar(1); if (n) lineas.push(tr("peregrinosruina.UI.N1DePesarValue", { value: actor.system.pesar.value })); }
+    if (res.pifia) botones.push({ accion: "desesperacion", icono: "fa-cloud-showers-heavy", texto: tr("peregrinosruina.UI.TiradaDeDesesperacion"), exorcismo: !!o.exorcismo, para: "dueno", una: true });
   }
-  if (hab && res.pifia && actor.itemTypes.vicio.some(x => x.name === "Soberbia")) botones.push({ accion: "vicio", icono: "fa-chess-king", texto: "Soberbia: salvación de Resolución", vicio: "Soberbia", para: "dueno", una: true });
-  if (hab && res.critico) botones.push({ accion: "vicio", icono: "fa-eye", texto: "Envidia: salvación de Resolución", vicio: "Envidia", para: "envidia" });
+  if (hab && res.pifia && actor.itemTypes.vicio.some(x => x.name === "Soberbia")) botones.push({ accion: "vicio", icono: "fa-chess-king", texto: tr("peregrinosruina.UI.SoberbiaSalvacionDeResolucion"), vicio: "Soberbia", para: "dueno", una: true });
+  if (hab && res.critico) botones.push({ accion: "vicio", icono: "fa-eye", texto: tr("peregrinosruina.UI.EnvidiaSalvacionDeResolucion"), vicio: tr("peregrinosruina.UI.Envidia"), para: "envidia" });
   const mas = await o.tras?.(res);
   if (mas) { lineas.push(...(mas.lineas ?? [])); botones.push(...(mas.botones ?? [])); rolls.push(...(mas.rolls ?? [])); Object.assign(flags, mas.flags); }
 
   const [cl, texto] = RESULTADO(res);
   const descartado = s ? lecturas[1 - i].dado : null;
   await nota(actor, "tirada", {
-    titulo: o.titulo ?? (hab ? hab.name + (hab.system.foco ? ` (${hab.system.foco})` : "") : etiqueta(clave)), subtitulo: atk || hab || o.titulo ? etiqueta(clave) : (clave in C.ATRIBUTOS ? "Atributo" : "Salvación"),
+    titulo: o.titulo ?? (hab ? hab.name + (hab.system.foco ? ` (${hab.system.foco})` : "") : etiqueta(clave)), subtitulo: atk || hab || o.titulo ? etiqueta(clave) : (clave in C.ATRIBUTOS ? tr("peregrinosruina.UI.Atributo") : tr("peregrinosruina.UI.Salvacion")),
     dado: String(res.dado).padStart(2, "0"), objetivo: res.objetivo, descartado: descartado === null ? null : String(descartado).padStart(2, "0"),
     clase: cl, resultado: texto, ventaja: s > 0, desventaja: s < 0, motivos: puestas.map(f => f.motivo), bono, mod: v.mod, falla,
     ataque: flags.ataque ? { ...flags.ataque, tipo: C.TIPOS_DANO[flags.ataque.tipo] } : null, blanco: blanco?.nombre, lineas, botones
@@ -103,7 +104,7 @@ function vistaPrevia(html, base) {
     const bono = Number(form.querySelector("[name=habilidad] option:checked")?.dataset.bono) || 0;
     const signos = [...form.querySelectorAll("[name=fuente]:checked")].map(x => Number(x.dataset.signo));
     const s = R.sentido([...signos, Number(d.get("suelta")) || 0]);
-    salida.textContent = `${Math.max(0, base + bono + (Number(d.get("mod")) || 0))} o menos${s ? (s > 0 ? ", con ventaja" : ", con desventaja") : ""}`;
+    salida.textContent = `${Math.max(0, base + bono + (Number(d.get("mod")) || 0))} o menos${s ? (s > 0 ? tr("peregrinosruina.UI.ConVentaja2") : tr("peregrinosruina.UI.ConDesventaja3")) : ""}`;
   };
   form.addEventListener("input", calcula);
   form.addEventListener("change", calcula);
@@ -130,7 +131,7 @@ export function ataqueDeCriatura(actor, a) {
 }
 
 export function atacar(actor, arma, o = {}) {
-  if (arma.system.cantidad < 1) return ui.notifications.warn(`No te quedan unidades de ${arma.name}.`);
+  if (arma.system.cantidad < 1) return ui.notifications.warn(tr("peregrinosruina.UI.NoTeQuedanUnidadesDeName", { name: arma.name }));
   return tirar(actor, "combate", { titulo: arma.name, ataque: ataqueDeArma(actor, arma), ...o });
 }
 
@@ -140,7 +141,7 @@ async function resolverAtaque(actor, atk, res, v, blanco, { rolls, lineas, boton
     const w = C.ARMAS.find(x => x.n === (v.arma || "Espada (cortante)"));
     a = { ...atk, nombre: w.n, formula: [w.d, atk.formula].filter(Boolean).join(" + "), ignora: w.ign ?? 0, merma: w.merma ?? 0, bono: w.bono ?? 0, explota: w.explota, martillo: w.martillo, salva: w.salva };
     v.tipo = w.t[0];
-    lineas.push(`Arma: ${w.n}.`);
+    lineas.push(tr("peregrinosruina.UI.ArmaN", { n: w.n }));
   }
   if (!res.exito) return;
   let formula = v.lanzada && a.lanzada ? a.lanzada : a.formula;
@@ -150,8 +151,8 @@ async function resolverAtaque(actor, atk, res, v, blanco, { rolls, lineas, boton
   const consagrada = v.consagrada;
   const partes = [formula, a.bono || null, v.carga ? "1d5" : null];
   if (demonio && consagrada) {
-    if (a.oleo) { partes.push("1d5"); lineas.push("Óleo matademonios: +1d5."); }
-    if (actor.escrita?.("poder")) { partes.push("1d5"); lineas.push("Plegaria Poder: +1d5."); }
+    if (a.oleo) { partes.push("1d5"); lineas.push(tr("peregrinosruina.UI.OleoMatademonios1d5")); }
+    if (actor.escrita?.("poder")) { partes.push("1d5"); lineas.push(tr("peregrinosruina.UI.PlegariaPoder1d5")); }
     const rel = reliquiaDeDano(actor);
     if (rel) { partes.push("1d5"); lineas.push(`${rel.name}: +1d5.`); }
   }
@@ -166,21 +167,21 @@ async function resolverAtaque(actor, atk, res, v, blanco, { rolls, lineas, boton
   // Armas que se rompen
   const primero = dano.dice[0];
   if ((a.rompeMax && primero?.results.every(r => r.result === primero.faces)) || (a.rompe50 && (await tira("1d100")).total <= 50)) {
-    lineas.push(`${a.nombre}: se rompe.`);
+    lineas.push(tr("peregrinosruina.UI.NombreSeRompe", { nombre: a.nombre }));
     if (a.arma) await a.arma.update({ "system.cantidad": a.arma.system.cantidad - 1, ...(a.arma.system.cantidad <= 1 ? { "system.equipada": false } : {}) });
   }
   // Cada uso de una plegaria escrita puede consumirla (49).
   if (demonio && consagrada) for (const clave of ["poder", "sagrado"]) {
     const p = actor.escrita?.(clave);
     if (!p || (clave === "sagrado" && (a.oleo || actor.escrita("poder")))) continue;
-    if (R.d100((await tira("1d100")).total) === 99) { lineas.push(`La plegaria ${p.name} se consume en fuego.`); await p.delete(); }
+    if (R.d100((await tira("1d100")).total) === 99) { lineas.push(tr("peregrinosruina.UI.LaPlegariaNameSeConsumeEn", { name: p.name })); await p.delete(); }
   }
   if (blanco) {
     if (blanco.actor.esPeregrino) {
-      botones.push({ accion: "aplicar", icono: "fa-shield-halved", texto: `Encajar ${dano.total}`, para: "objetivo", una: true });
-      if (blanco.actor.itemTypes.armadura.some(i => i.system.escudo && i.system.equipada && i.system.pa.value)) botones.push({ accion: "aplicar", icono: "fa-burst", texto: "Astillar el escudo", astillar: true, para: "objetivo", una: true });
-    } else botones.push({ accion: "aplicar", icono: "fa-droplet", texto: `Aplicar a ${blanco.nombre}`, para: "objetivo", una: true });
-  } else botones.push({ accion: "aplicar", icono: "fa-crosshairs", texto: "Aplicar a la ficha marcada", para: "gm" });
+      botones.push({ accion: "aplicar", icono: "fa-shield-halved", texto: tr("peregrinosruina.UI.EncajarTotal", { total: dano.total }), para: "objetivo", una: true });
+      if (blanco.actor.itemTypes.armadura.some(i => i.system.escudo && i.system.equipada && i.system.pa.value)) botones.push({ accion: "aplicar", icono: "fa-burst", texto: tr("peregrinosruina.UI.AstillarElEscudo"), astillar: true, para: "objetivo", una: true });
+    } else botones.push({ accion: "aplicar", icono: "fa-droplet", texto: tr("peregrinosruina.UI.AplicarANombre", { nombre: blanco.nombre }), para: "objetivo", una: true });
+  } else botones.push({ accion: "aplicar", icono: "fa-crosshairs", texto: tr("peregrinosruina.UI.AplicarALaFichaMarcada"), para: "gm" });
 }
 
 /* ---------------- Desesperación (26, 28) ---------------- */
@@ -193,7 +194,7 @@ export async function desesperacion(actor, { exorcismo = false } = {}) {
   const dados = roll.dice[0].results.map(r => r.result);
   const d = Math.min(...dados);
   const cae = R.desespera(d, pesar);
-  if (!cae) return aviso(actor, "Aguanta la desesperación", `Saca ${d} contra un Pesar de ${pesar}.`, { rolls: [roll], pag: 26 });
+  if (!cae) return aviso(actor, tr("peregrinosruina.UI.AguantaLaDesesperacion"), tr("peregrinosruina.UI.SacaDContraUnPesarDe", { d, pesar }), { rolls: [roll], pag: 26 });
   const n = exorcismo ? 20 : Math.max(1, d - (resta ? 1 : 0));
   return efectoDesesperacion(actor, n, { rolls: [roll], tirada: d, pesar });
 }
@@ -202,31 +203,31 @@ export async function efectoDesesperacion(actor, n, { rolls = [], tirada = null,
   const e = C.DESESPERACION[n - 1];
   const lineas = [], botones = [];
   const da = async f => { const r = await tira(f); rolls.push(r); return r.total; };
-  if (tirada !== null) lineas.push(`Saca ${tirada} contra un Pesar de ${pesar}.`);
+  if (tirada !== null) lineas.push(tr("peregrinosruina.UI.SacaTiradaContraUnPesarDe", { tirada, pesar }));
   if (e.min) await actor.update({ "system.pesar.min": actor.system.pesar.min + e.min, "system.pesar.value": Math.max(actor.system.pesar.value, actor.system.pesar.min + e.min) });
-  if (e.sube) { const x = await da(e.sube); await actor.cambiarPesar(x); if (e.fe) await actor.cambiarAlterable("fe", x); lineas.push(`+${x} de Pesar${e.fe ? " y de Fe" : ""}.`); }
+  if (e.sube) { const x = await da(e.sube); await actor.cambiarPesar(x); if (e.fe) await actor.cambiarAlterable("fe", x); lineas.push(tr("peregrinosruina.UI.XDePesarP", { x, p: e.fe ? tr("peregrinosruina.UI.YDeFe") : "" })); }
   // Bajar por la tabla no es una actividad de descanso, así que no da PX.
-  if (e.baja) { const x = await da(e.baja); await actor.cambiarPesar(-x, { experiencia: false }); lineas.push(`-${x} de Pesar.`); }
+  if (e.baja) { const x = await da(e.baja); await actor.cambiarPesar(-x, { experiencia: false }); lineas.push(tr("peregrinosruina.UI.XDePesar", { x })); }
   if (e.fatiga) await actor.update({ "system.fatiga": 7 });
   if (e.heridas) { const max = Math.max(1, actor.system.heridas.max + e.heridas); await actor.update({ "system.heridas.max": max, "system.heridas.value": Math.min(max, actor.system.heridas.value) }); }
   if (e.e) await actor.toggleStatusEffect(e.e, { active: true });
-  let dura = e.dura ?? (e.q ? "Hasta curarse estando convaleciente" : "");
+  let dura = e.dura ?? (e.q ? tr("peregrinosruina.UI.HastaCurarseEstandoConvaleciente") : "");
   const m = /^(\d+d\d+) (.+)$/.exec(dura);
   if (m) dura = `${await da(m[1])} ${m[2]}`;
   if (e.dura || e.q) await actor.ponerEstado({ nombre: e.n, clase: "desesperacion", texto: e.t, d: e.d, v: e.v, duracion: dura, clave: { 6: "crisis", 10: "desesperado", 16: "atribulado" }[n] ?? "" });
-  if (e.aliados) botones.push({ accion: "pesar", icono: "fa-cloud", texto: "Aliado próximo: +1 de Pesar", delta: 1, para: "todos" });
-  if (e.enfermedad) botones.push({ accion: "enfermar", icono: "fa-virus", texto: "Tirar la enfermedad", para: "dueno", una: true });
+  if (e.aliados) botones.push({ accion: "pesar", icono: "fa-cloud", texto: tr("peregrinosruina.UI.AliadoProximo1DePesar"), delta: 1, para: "todos" });
+  if (e.enfermedad) botones.push({ accion: "enfermar", icono: "fa-virus", texto: tr("peregrinosruina.UI.TirarLaEnfermedad"), para: "dueno", una: true });
   if (e.vicio) {
     const libres = C.VICIOS.filter(x => !actor.itemTypes.vicio.some(y => y.name === x.nombre));
     if (libres.length) {
       const r = await tira(`1d${libres.length}`); rolls.push(r);
       const x = libres[r.total - 1];
       await actor.createEmbeddedDocuments("Item", [itemVicio(x)]);
-      lineas.push(`Nuevo vicio: ${x.nombre}. ${x.reaccion}`);
+      lineas.push(tr("peregrinosruina.UI.NuevoVicioNombreReaccion", { nombre: x.nombre, reaccion: x.reaccion }));
     }
   }
-  if (n === 8) lineas.push("Marca en la hoja la habilidad cuyo bonificador pierdes.");
-  if (actor.itemTypes.vicio.some(x => x.name === "Blasfemia")) botones.push({ accion: "salvar", icono: "fa-comment-slash", texto: "Quien oiga la blasfemia: salvación de Fe", clave: "fe", para: "todos" });
+  if (n === 8) lineas.push(tr("peregrinosruina.UI.MarcaEnLaHojaLaHabilidad"));
+  if (actor.itemTypes.vicio.some(x => x.name === "Blasfemia")) botones.push({ accion: "salvar", icono: "fa-comment-slash", texto: tr("peregrinosruina.UI.QuienOigaLaBlasfemiaSalvacionDe"), clave: "fe", para: "todos" });
   return nota(actor, "desesperacion", { n, nombre: e.n, texto: e.t, duracion: dura, lineas, botones }, {}, { rolls });
 }
 export const itemVicio = x => ({ name: x.nombre, type: "vicio", img: C.icono(`vicio-${x.nombre.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "")}`), system: { reaccion: x.reaccion, tira: x.tira ?? "" } });
@@ -241,12 +242,12 @@ export async function enfermar(actor) {
   const sintomas = [...new Set(cuales.dice[0].results.map(x => C.ENFERMEDAD.sintomas[x.result - 1]))];
   const nombre = R.nombreEnfermedad(a - 1, b - 1);
   let dura, lineas = [];
-  if (e.dias) dura = `${(await tira(e.dias)).total} días`;
-  else { const rapida = (await tira("1d100")).total <= 70; dura = rapida ? "Mortal rápida: -20 a atributos y salvaciones al día" : "Mortal lenta: -1d10 a atributos y salvaciones al día"; }
-  await actor.ponerEstado({ nombre, clase: "enfermedad", gravedad: e.label, duracion: dura, texto: `Síntomas: ${sintomas.join(", ").toLowerCase()}. ${e.t}`, clave: gravedad });
+  if (e.dias) dura = tr("peregrinosruina.UI.TotalDias", { total: (await tira(e.dias)).total });
+  else { const rapida = (await tira("1d100")).total <= 70; dura = rapida ? tr("peregrinosruina.UI.MortalRapida20AAtributosY") : tr("peregrinosruina.UI.MortalLenta1d10AAtributosY"); }
+  await actor.ponerEstado({ nombre, clase: "enfermedad", gravedad: e.label, duracion: dura, texto: tr("peregrinosruina.UI.SintomasPT", { p: sintomas.join(", ").toLowerCase(), t: e.t }), clave: gravedad });
   if (actor.esPeregrino) await actor.update({ "system.fatiga": Math.max(actor.system.fatiga, Math.min(7, e.fatiga === 7 ? 7 : actor.system.fatiga + e.fatiga)) });
-  lineas.push(`Síntomas: ${sintomas.join(", ").toLowerCase()}.`, `${e.label}. ${e.t}`, dura);
-  const botones = actor.itemTypes.tatuaje?.some(t => /enfermedad/i.test(t.name) && t.system.activo && !t.system.usado) ? [{ accion: "repetirEnfermedad", icono: "fa-rotate", texto: "Custodia contra enfermedad: volver a tirar", nombre, para: "dueno", una: true }] : [];
+  lineas.push(tr("peregrinosruina.UI.SintomasP", { p: sintomas.join(", ").toLowerCase() }), `${e.label}. ${e.t}`, dura);
+  const botones = actor.itemTypes.tatuaje?.some(t => /enfermedad/i.test(t.name) && t.system.activo && !t.system.usado) ? [{ accion: "repetirEnfermedad", icono: "fa-rotate", texto: tr("peregrinosruina.UI.CustodiaContraEnfermedadVolverATirar"), nombre, para: "dueno", una: true }] : [];
   return aviso(actor, nombre, "", { lineas, botones, rolls: [r, cuales], pag: 35 });
 }
 
@@ -254,22 +255,22 @@ export async function enfermar(actor) {
 
 async function tiradaDeMuerte(actor) {
   const r = await tira("1d10");
-  await aviso(actor, "Tirada de muerte", `Un aliado que pase un asalto atendiendo a ${actor.name} conoce el resultado.`, { pag: 30 });
-  return aviso(actor, "Tirada de muerte en secreto", `Resultado: ${r.total}.`, { rolls: [r], modo: "blind", pag: 30, botones: [{ accion: "revelarMuerte", icono: "fa-eye", texto: "Revelar y aplicar", dado: r.total, para: "gm", una: true }] });
+  await aviso(actor, tr("peregrinosruina.UI.TiradaDeMuerte"), tr("peregrinosruina.UI.UnAliadoQuePaseUnAsalto", { name: actor.name }), { pag: 30 });
+  return aviso(actor, tr("peregrinosruina.UI.TiradaDeMuerteEnSecreto"), tr("peregrinosruina.UI.ResultadoTotal", { total: r.total }), { rolls: [r], modo: "blind", pag: 30, botones: [{ accion: "revelarMuerte", icono: "fa-eye", texto: tr("peregrinosruina.UI.RevelarYAplicar"), dado: r.total, para: "gm", una: true }] });
 }
 
 async function revelarMuerte(actor, dado) {
   const que = R.muerte(dado);
-  if (que === "consciente") return aviso(actor, `Muerte: ${dado}`, `${actor.name} recupera la consciencia en ${(await tira("2d10")).total} minutos.`, { pag: 30 });
+  if (que === "consciente") return aviso(actor, tr("peregrinosruina.UI.MuerteDado", { dado }), tr("peregrinosruina.UI.NameRecuperaLaConscienciaEnTotal", { name: actor.name, total: (await tira("2d10")).total }), { pag: 30 });
   if (que === "estertores") {
     await actor.toggleStatusEffect("dead", { active: true, overlay: true });
-    return aviso(actor, `Muerte: ${dado}`, "Sangrientos estertores de muerte.", { pag: 30 });
+    return aviso(actor, tr("peregrinosruina.UI.MuerteDado", { dado }), tr("peregrinosruina.UI.SangrientosEstertoresDeMuerte"), { pag: 30 });
   }
-  return aviso(actor, `Muerte: ${dado}`, `${actor.name} se juega la vida con una salvación de Cuerpo.`, { pag: 30, botones: [{ accion: "salvarMuerte", icono: "fa-heart-crack", texto: "Salvación de Cuerpo", para: "dueno", una: true }] });
+  return aviso(actor, tr("peregrinosruina.UI.MuerteDado", { dado }), tr("peregrinosruina.UI.NameSeJuegaLaVidaCon", { name: actor.name }), { pag: 30, botones: [{ accion: "salvarMuerte", icono: "fa-heart-crack", texto: tr("peregrinosruina.UI.SalvacionDeCuerpo"), para: "dueno", una: true }] });
 }
 
 const salvarMuerte = actor => tirar(actor, "cuerpo", {
-  titulo: "Entre la vida y la muerte",
+  titulo: tr("peregrinosruina.UI.EntreLaVidaYLaMuerte"),
   tras: async res => {
     const x = R.saldoMuerte(res);
     const lineas = [x.t], rolls = [];
@@ -289,7 +290,7 @@ export const ACCIONES = {
   async aplicar(m, d) {
     const a = m.getFlag(ID, "ataque");
     const destino = actorDe(a.objetivo) ?? objetivo()?.actor;
-    if (!destino) return ui.notifications.warn("Marca antes la ficha que recibe el daño.");
+    if (!destino) return ui.notifications.warn(tr("peregrinosruina.UI.MarcaAntesLaFichaQueRecibe"));
     return destino.recibirDano(a, { astillar: d.astillar, origen: a.nombre, responde: a.objetivo ? m.id : null });
   },
   async deshacer(m) {
@@ -314,21 +315,21 @@ export const ACCIONES = {
     const r = await tira(d.formula);
     return actor.recibirDano({ total: r.total, tipo: d.tipo, directo: d.directo ?? true, sagrada: true }, { origen: m.speaker.alias });
   },
-  pesar: (m, d) => conPJ(async pj => { const n = await pj.cambiarPesar(d.delta); return aviso(pj, "Pesar", n ? `${n > 0 ? "+" : ""}${n} de Pesar${n < 0 ? ` y +${-n} PX` : ""}.` : "Su Pesar no cambia."); }),
-  evitarPesar: (m, d, actor) => tirar(actor, "fe", { titulo: "No caer en el pesar", rapido: true, sinEvitar: true }),
+  pesar: (m, d) => conPJ(async pj => { const n = await pj.cambiarPesar(d.delta); return aviso(pj, "Pesar", n ? tr("peregrinosruina.UI.PNDePesarP2", { p: n > 0 ? "+" : "", n, p2: n < 0 ? tr("peregrinosruina.UI.YNPx", { n: -n }) : "" }) : tr("peregrinosruina.UI.SuPesarNoCambia")); }),
+  evitarPesar: (m, d, actor) => tirar(actor, "fe", { titulo: tr("peregrinosruina.UI.NoCaerEnElPesar"), rapido: true, sinEvitar: true }),
   async vicio(m, d, actor) {
     const pj = d.vicio === "Envidia" ? miPersonaje() : actor;
     return pj && salvarVicio(pj, C.VICIOS.find(x => x.nombre === d.vicio));
   },
   async salvar(m, d) {
     const actor = d.objetivo ? actorDe(d.objetivo) : miPersonaje();
-    if (!actor) return ui.notifications.warn("Selecciona la ficha de tu personaje.");
+    if (!actor) return ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje"));
     // Las criaturas usan el Instinto en lugar de los rasgos que no tienen (56, 61).
     const clave = d.clave in actor.system.total ? d.clave : "instinto";
     return tirar(actor, clave, { titulo: d.titulo, extra: 0, tras: res => consecuencias(actor, d, res) });
   }
 };
-const conPJ = f => { const pj = miPersonaje(); return pj ? f(pj) : ui.notifications.warn("Selecciona la ficha de tu personaje."); };
+const conPJ = f => { const pj = miPersonaje(); return pj ? f(pj) : ui.notifications.warn(tr("peregrinosruina.UI.SeleccionaLaFichaDeTuPersonaje")); };
 
 /** Aplica lo que pasa al fallar (o no) una salvación pedida desde una tarjeta. */
 async function consecuencias(actor, d, res) {
@@ -340,24 +341,24 @@ async function consecuencias(actor, d, res) {
     if (n) { await actor.recibirDano({ total: n, tipo: d.tipo ?? "masivo", directo: true, sagrada: true }, { origen: d.titulo ?? "" }); }
   }
   if (!res.exito) {
-    if (d.cae) { await actor.toggleStatusEffect("derribado", { active: true }); lineas.push("Cae al suelo."); }
+    if (d.cae) { await actor.toggleStatusEffect("derribado", { active: true }); lineas.push(tr("peregrinosruina.UI.CaeAlSuelo")); }
     if (d.estado) await actor.toggleStatusEffect(d.estado, { active: true });
-    if (d.pierde) for (const [k, f] of Object.entries(d.pierde)) if (actor.esPeregrino) { const n = await da(f); await actor.perder(k, n); lineas.push(`-${n} de ${etiqueta(k)}.`); }
+    if (d.pierde) for (const [k, f] of Object.entries(d.pierde)) if (actor.esPeregrino) { const n = await da(f); await actor.perder(k, n); lineas.push(tr("peregrinosruina.UI.NDeK", { n, k: etiqueta(k) })); }
     if (d.herida) {
       await actor.update({ "system.heridas.value": Math.max(0, actor.system.heridas.value - 1) });
       await actor.heridaDeTabla("masivo", { resultado: Math.min(10, await da(d.herida)), agotadas: !actor.system.heridas.value });
     }
     if (d.falla) lineas.push(d.falla);
   }
-  if (d.pesar && actor.esPeregrino) { const n = await da(d.pesar); await actor.cambiarPesar(n); lineas.push(`+${n} de Pesar.`); }
+  if (d.pesar && actor.esPeregrino) { const n = await da(d.pesar); await actor.cambiarPesar(n); lineas.push(tr("peregrinosruina.UI.NDePesar", { n })); }
   return { lineas, rolls };
 }
 
 export const salvarVicio = (actor, vicio) => tirar(actor, vicio.tira ?? "resolucion", {
   titulo: vicio.nombre,
   tras: async res => {
-    if (res.exito) return { lineas: ["Domina su vicio."] };
-    if (C.VICIO_RESTA.includes(vicio.nombre)) { await actor.cambiarAlterable("resolucion", -1); return { lineas: ["-1 de Resolución."] }; }
+    if (res.exito) return { lineas: [tr("peregrinosruina.UI.DominaSuVicio")] };
+    if (C.VICIO_RESTA.includes(vicio.nombre)) { await actor.cambiarAlterable("resolucion", -1); return { lineas: [tr("peregrinosruina.UI.N1DeResolucion")] }; }
     return { lineas: [vicio.reaccion] };
   }
 });
@@ -389,7 +390,7 @@ export function prepararMensaje(mensaje, html) {
       if (b.dataset.una && r && mensaje.isOwner && game.messages.has(mensaje.id)) await mensaje.setFlag(ID, `hecho.${b.dataset.pr}`, true);
     } catch (err) {
       console.error("Peregrinos de la Ruina |", err);
-      ui.notifications.error("Algo ha fallado. Puedes informar del error desde los ajustes del sistema.");
+      ui.notifications.error(tr("peregrinosruina.UI.AlgoHaFalladoPuedesInformarDel"));
     } finally { b.disabled = false; }
   });
 }

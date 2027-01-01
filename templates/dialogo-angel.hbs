@@ -1,2 +1,2 @@
-<fieldset class="pr-angeles"><legend>¿A quién llamas?</legend>{{#each angeles}}<label class="pr-kit"><input type="radio" name="angel" value="{{@index}}" {{#if @first}}checked{{/if}}><span><strong>{{corto}}</strong><small>{{dominio}}. Fe de los espectadores: {{fe}}.</small></span></label>{{/each}}</fieldset>
-<label class="pr-check"><input type="checkbox" name="clero" {{checked clero}}> Pertenece al clero (sin desventaja)</label>
+<fieldset class="pr-angeles"><legend>{{localize "peregrinosruina.UI.AQuienLlamas"}}</legend>{{#each angeles}}<label class="pr-kit"><input type="radio" name="angel" value="{{@index}}" {{#if @first}}checked{{/if}}><span><strong>{{corto}}</strong><small>{{localize "peregrinosruina.UI.DominioFeDeLosEspectadoresFe" dominio=dominio fe=fe}}</small></span></label>{{/each}}</fieldset>
+<label class="pr-check"><input type="checkbox" name="clero" {{checked clero}}> {{localize "peregrinosruina.UI.PerteneceAlCleroSinDesventaja"}}</label>
